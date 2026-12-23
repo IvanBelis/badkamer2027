@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badkamer 2027 — Ontwerpoverzicht</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-soft: #efece6;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --border: #dfd9ce;
+      --accent: #8c6a4a;
+      --accent-dark: #6f5236;
+      --accent-soft: #f3ece4;
+      --badge-h: #2d5a4c;
+      --badge-h-bg: #e7f1ed;
+      --badge-n: #7b4e2d;
+      --badge-n-bg: #f6ebe3;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.08);
+      --shadow-hover: 0 16px 38px rgba(31, 36, 33, 0.13);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .progress-pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #decbb8;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-h { background: var(--badge-h-bg); color: var(--badge-h); }
+    .badge-n { background: var(--badge-n-bg); color: var(--badge-n); }
+    .badge-style { background: var(--surface-soft); color: var(--text); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #e3d3c2; }
+
+    /* Shared Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--text);
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: #c8bfb0;
+      text-decoration: none;
+    }
+
+    .btn-accent {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #decbb8;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      background: #e9dccd;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Formatted Markdown / Fiche styles */
+    .fiche-content h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .fiche-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .fiche-content h4 {
+      margin: 16px 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+    }
+
+    .fiche-content p {
+      margin: 8px 0 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .fiche-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #e4ddd2;
+    }
+
+    .fiche-list,
+    .fiche-ol {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .fiche-list li,
+    .fiche-ol li {
+      margin-bottom: 6px;
+    }
+
+    .fiche-list ul {
+      margin: 6px 0 4px;
+      padding-left: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 16px;
+    }
+
+    .fiche-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fiche-table th,
+    .fiche-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .fiche-table th {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .fiche-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1180px;
+      width: 100%;
+      background: #171918;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3f1ed;
+      display: flex;
+      flex-direction: column;
+      max-height: 94vh;
+    }
+
+    .lightbox-media {
+      position: relative;
+      background: #0d0e0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      max-height: 76vh;
+      overflow: auto;
+      padding: 10px;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .lightbox-media img.is-svg {
+      background: #f8fafc;
+      padding: 12px;
+      max-height: 74vh;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20, 22, 20, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lb-nav:hover {
+      background: rgba(45, 48, 45, 0.95);
+    }
+
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(20, 22, 20, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lb-close:hover {
+      background: rgba(45, 48, 45, 0.98);
+    }
+
+    .lightbox-caption {
+      padding: 15px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-caption-text {
+      flex: 1 1 320px;
+    }
+
+    .lightbox-caption h2 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .lightbox-caption p {
+      margin: 4px 0 0;
+      color: #c7c3ba;
+      font-size: 0.87rem;
+    }
+
+    .lb-angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lb-angle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f1ed;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lb-angle-btn:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-angle-btn.active {
+      background: #fff;
+      color: #1f2421;
+      border-color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #efeae1 0%, #fbf9f5 58%, #e9efe9 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 0 36px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 780px;
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    .facts-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .fact {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .fact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .fact-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .fact-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    main {
+      padding: 36px 0 60px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Phase Cards */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .phase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .phase-media {
+      background: #e9e4db;
+    }
+
+    .phase-hero-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: var(--surface);
+      padding-top: 3px;
+    }
+
+    .phase-strip img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .phase-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .phase-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .phase-title {
+      margin: 0;
+      font-size: 1.38rem;
+      letter-spacing: -0.015em;
+    }
+
+    .phase-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .phase-points {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .phase-points li + li {
+      margin-top: 5px;
+    }
+
+    .phase-cta {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Existing Situation Section */
+    .existing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+    }
+
+    .info-card p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .wall-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .wall-list li {
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .wish-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .wish-list li + li {
+      margin-top: 6px;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plan-card-head h3 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .plan-preview {
+      background: #f8fafc;
+      padding: 14px;
+      cursor: zoom-in;
+      display: flex;
+      justify-content: center;
+    }
+
+    .plan-preview img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+    }
+
+    .plan-card-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .phases-grid,
+      .existing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <nav class="top-nav" aria-label="Hoofdnavigatie">
+    <div class="container top-nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Badkamer 2027</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="index.html">Overzicht</a>
+        <a class="nav-link" href="design-brainstorm.html">Design Brainstorm</a>
+        <a class="nav-link" href="design-details.html">Design Details</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Badkamer verbouwing 2027</span>
+      <h1>Badkamer 2027 — Ontwerpoverzicht</h1>
+      <p class="hero-sub">
+        Overzicht van beide ontwerpfasen voor de verbouwing van de zolderbadkamer: van de brede verkenning met 20 stijl- en indelingsalternatieven tot de gedetailleerde technische uitwerking inclusief 2D-plattegrond en meerhoekige visualisaties.
+      </p>
+      <div class="facts-bar">
+        <div class="fact">
+          <div class="fact-label">Afmetingen</div>
+          <div class="fact-value">324,5 &times; 240 cm</div>
+          <div class="fact-note">Oppervlakte: 7,79 m&sup2;</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Plafondprofiel</div>
+          <div class="fact-value">245 cm &rarr; 60 cm</div>
+          <div class="fact-note">61,6 cm vlak plafond, schuin dak ~46&deg;</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Stahoogte &ge; 200 cm</div>
+          <div class="fact-value">Tot ~105 cm</div>
+          <div class="fact-note">Gemeten vanaf Muur 1 (deurwand)</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Vaste punten</div>
+          <div class="fact-value">Deur &amp; dakraam</div>
+          <div class="fact-note">Deur 81 &times; 200 (Muur 1) &middot; Dakraam 70 &times; 90 (Muur 4)</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Uitgangspunten</div>
+          <div class="fact-value">Kalkvriendelijk &amp; warm</div>
+          <div class="fact-note">Geen zwart, geen ontharder, warme houttint, 1 brede lavabo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Kies een ontwerpfase</h2>
+          <p>Elke fase opent als een volledige, interactieve single-page overzichtspagina.</p>
+        </div>
+      </div>
+
+      <section class="phases-grid" aria-label="Ontwerpfasen">
+        <article class="phase-card">
+          <a href="design-brainstorm.html" class="phase-media" aria-label="Open Design Brainstorm">
+            <img class="phase-hero-img" src="assets/brainstorm/alt-01-h1a-japandi.jpg" alt="Design Brainstorm — Alternatief 01 Japandi" />
+            <div class="phase-strip">
+              <img src="assets/brainstorm/alt-04-n1b-biophilic-spa.jpg" alt="Alternatief 04 Biophilic Spa" loading="lazy" />
+              <img src="assets/brainstorm/alt-08-h2b-mid-century.jpg" alt="Alternatief 08 Mid-century" loading="lazy" />
+              <img src="assets/brainstorm/alt-19-n5a-biophilic-spa.jpg" alt="Alternatief 19 Ovaal bad" loading="lazy" />
+            </div>
+          </a>
+          <div class="phase-body">
+            <div class="phase-badges">
+              <span class="badge badge-accent">Fase 1 &middot; Verkenning</span>
+              <span class="badge badge-h">20 alternatieven &middot; 22 foto's</span>
+            </div>
+            <h3 class="phase-title">Design Brainstorm</h3>
+            <p class="phase-desc">
+              Brede idee&euml;nfase waarin 10 verschillende indelingen (5 op basis van de huidige opstelling en 5 volledig nieuwe varianten) zijn uitgewerkt in 8 kalkvriendelijke stijlen.
+            </p>
+            <ul class="phase-points">
+              <li>Filter op huidige vs. nieuwe indeling, bad vs. inloopdouche en stijl</li>
+              <li>Inclusief alle 20 volledige ontwerpfiches direct leesbaar in een venster</li>
+              <li>Grootbeeld-lightbox met navigatie en extra kijkhoeken bij Alternatief 01</li>
+            </ul>
+            <div class="phase-cta">
+              <a class="btn-primary" href="design-brainstorm.html">Open Design Brainstorm &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="phase-card">
+          <a href="design-details.html" class="phase-media" aria-label="Open Design Details">
+            <img class="phase-hero-img" src="assets/details/voorstel-01-h1a-japandi-hoek1.jpg" alt="Design Details — Voorstel 01 Japandi Optie 1a Hoek 1" />
+            <div class="phase-strip">
+              <img src="assets/details/voorstel-01-h1a-japandi-hoek1.jpg" alt="Voorstel 01 Hoek 1" loading="lazy" />
+              <img src="assets/details/voorstel-01-h1a-japandi-hoek2.jpg" alt="Voorstel 01 Hoek 2" loading="lazy" />
+              <img src="assets/details/voorstel-01-h1a-japandi-hoek3.jpg" alt="Voorstel 01 Hoek 3" loading="lazy" />
+            </div>
+          </a>
+          <div class="phase-body">
+            <div class="phase-badges">
+              <span class="badge badge-accent">Fase 2 &middot; Uitwerking</span>
+              <span class="badge badge-n">1 uitgewerkt voorstel &middot; 3 hoeken &middot; 2D-plan</span>
+            </div>
+            <h3 class="phase-title">Design Details</h3>
+            <p class="phase-desc">
+              Technische en visuele uitwerking van de geselecteerde voorkeursrichting. Momenteel staat <strong>Voorstel 01 (H1-A Japandi &middot; Optie 1a)</strong> volledig uitgewerkt met exacte maatvoering.
+            </p>
+            <ul class="phase-points">
+              <li>3 geco&ouml;rdineerde camerahoeken in hoge resolutie met interactieve gallery</li>
+              <li>2D-plattegrond &amp; zij-aanzicht met vergelijkingsknop t.o.v. bestaande toestand</li>
+              <li>Volledige maatvoering, materiaalkeuze, slimme details en techniek inline</li>
+            </ul>
+            <div class="phase-cta">
+              <a class="btn-primary" href="design-details.html">Open Design Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head">
+        <div>
+          <h2>Bestaande toestand &amp; wensen</h2>
+          <p>Referentiematen en ori&euml;ntatie zoals gebruikt in beide ontwerpfasen (Muur 1 boven, Muur 4 onder op plan).</p>
+        </div>
+      </div>
+
+      <section class="existing-grid" aria-label="Bestaande situatie en wensen">
+        <div class="info-card">
+          <h3>Ori&euml;ntatie wanden</h3>
+          <ul class="wall-list">
+            <li><strong>Muur 1 (boven / deurwand &middot; H = 245 cm):</strong> Deur links (draait naar buiten, scharnier tegen Muur 2), huidige dubbele wastafel (120 cm) in het midden, kopse kant bad rechts.</li>
+            <li><strong>Muur 2 (links / kastwand &middot; 240 cm):</strong> Huidig klein kastje (80 &times; 40 cm) met los elektrisch kacheltje ernaast.</li>
+            <li><strong>Muur 3 (rechts / badwand &middot; 240 cm):</strong> Bad (169 &times; 74 cm) met regendouche aan zijde Muur 1 en plateau (71 &times; 74 cm) richting Muur 4.</li>
+            <li><strong>Muur 4 (onder / raamwand &middot; H = 60 cm):</strong> Lage wand met radiator (100 &times; 51 cm) en stopcontact, onder het dakraam (70 &times; 90 cm, onderkant 153 cm) in het schuine dakvlak.</li>
+          </ul>
+
+          <h3>Belangrijkste verbouwingswensen</h3>
+          <ul class="wish-list">
+            <li>Moderne, rustige uitstraling met warme houtaccenten en lichte tegels/wandafwerking (niet spierwit).</li>
+            <li>Voorkeur voor combinatie van <strong>ligbad en regendouche</strong>, rekening houdend met de schuine daklijn.</li>
+            <li><strong>Enkele brede lavabo</strong> is voldoende, met ruime opbergmogelijkheden en handdoekverwarming.</li>
+            <li>Optioneel mechanische afzuiging op plek van het bestaande rooster (hoek Muur 1/3) en infraroodverwarming.</li>
+            <li><strong>Kalkvriendelijke materialen:</strong> geen zwarte kranen, lavabo of profielen; geen waterontharder i.v.m. aquaria.</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-card-head">
+            <h3>Bestaande 2D-plattegrond &amp; zij-aanzicht</h3>
+            <button type="button" class="btn-secondary" id="openExistingPlanBtn">Vergroot plan</button>
+          </div>
+          <div class="plan-preview" id="existingPlanTrigger" role="button" tabindex="0" aria-label="Vergroot bestaande 2D-plattegrond">
+            <img src="assets/plans/badkamer-2d-bestaand.svg" alt="Bestaande 2D-plattegrond en zij-aanzicht van de badkamer" />
+          </div>
+          <div class="plan-card-foot">
+            <span>Rechthoek 324,5 &times; 240 cm &middot; Alle maten in cm</span>
+            <span>Klik om te vergroten</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Badkamer verbouwing 2027 &middot; Ontwerpdocumentatie voor GitHub Pages</span>
+      <span><a href="design-brainstorm.html">Design Brainstorm (20)</a> &middot; <a href="design-details.html">Design Details (1)</a></span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-media">
+        <button type="button" class="lb-close" id="lbClose">Sluiten (Esc)</button>
+        <img id="lbImg" class="is-svg" src="assets/plans/badkamer-2d-bestaand.svg" alt="Bestaande 2D-plattegrond en zij-aanzicht" />
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-caption-text">
+          <h2>Bestaande toestand — Plattegrond &amp; zij-aanzicht</h2>
+          <p>324,5 &times; 240 cm (7,79 m&sup2;) &middot; Vlak plafond 245 cm tot 61,6 cm, knieschot 60 cm op Muur 4.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lbClose = document.getElementById("lbClose");
+    const openBtn = document.getElementById("openExistingPlanBtn");
+    const trigger = document.getElementById("existingPlanTrigger");
+
+    function openLightbox() {
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    openBtn.addEventListener("click", openLightbox);
+    trigger.addEventListener("click", openLightbox);
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

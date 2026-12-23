@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badkamer 2027 — Design Details</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-soft: #efece6;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --border: #dfd9ce;
+      --accent: #8c6a4a;
+      --accent-dark: #6f5236;
+      --accent-soft: #f3ece4;
+      --badge-h: #2d5a4c;
+      --badge-h-bg: #e7f1ed;
+      --badge-n: #7b4e2d;
+      --badge-n-bg: #f6ebe3;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.08);
+      --shadow-hover: 0 16px 38px rgba(31, 36, 33, 0.13);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .progress-pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #decbb8;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-h { background: var(--badge-h-bg); color: var(--badge-h); }
+    .badge-n { background: var(--badge-n-bg); color: var(--badge-n); }
+    .badge-style { background: var(--surface-soft); color: var(--text); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #e3d3c2; }
+
+    /* Shared Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--text);
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: #c8bfb0;
+      text-decoration: none;
+    }
+
+    .btn-accent {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #decbb8;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      background: #e9dccd;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Formatted Markdown / Fiche styles */
+    .fiche-content h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .fiche-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .fiche-content h4 {
+      margin: 16px 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+    }
+
+    .fiche-content p {
+      margin: 8px 0 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .fiche-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #e4ddd2;
+    }
+
+    .fiche-list,
+    .fiche-ol {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .fiche-list li,
+    .fiche-ol li {
+      margin-bottom: 6px;
+    }
+
+    .fiche-list ul {
+      margin: 6px 0 4px;
+      padding-left: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 16px;
+    }
+
+    .fiche-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fiche-table th,
+    .fiche-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .fiche-table th {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .fiche-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1180px;
+      width: 100%;
+      background: #171918;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3f1ed;
+      display: flex;
+      flex-direction: column;
+      max-height: 94vh;
+    }
+
+    .lightbox-media {
+      position: relative;
+      background: #0d0e0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      max-height: 76vh;
+      overflow: auto;
+      padding: 10px;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .lightbox-media img.is-svg {
+      background: #f8fafc;
+      padding: 12px;
+      max-height: 74vh;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20, 22, 20, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lb-nav:hover {
+      background: rgba(45, 48, 45, 0.95);
+    }
+
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(20, 22, 20, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lb-close:hover {
+      background: rgba(45, 48, 45, 0.98);
+    }
+
+    .lightbox-caption {
+      padding: 15px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-caption-text {
+      flex: 1 1 320px;
+    }
+
+    .lightbox-caption h2 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .lightbox-caption p {
+      margin: 4px 0 0;
+      color: #c7c3ba;
+      font-size: 0.87rem;
+    }
+
+    .lb-angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lb-angle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f1ed;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lb-angle-btn:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-angle-btn.active {
+      background: #fff;
+      color: #1f2421;
+      border-color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+    }
+
+    header.phase-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 26px 0 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    main {
+      padding: 28px 0 60px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .proposal-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .proposal-wrap + .proposal-wrap {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 2px solid var(--border);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Visual Gallery */
+    .main-stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #e9e4db;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .main-stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .main-stage:hover img {
+      transform: scale(1.02);
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stage-pill {
+      background: rgba(20, 22, 20, 0.76);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(5px);
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px 14px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .thumb-btn {
+      appearance: none;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .thumb-btn:hover {
+      border-color: #c8b8a4;
+      transform: translateY(-1px);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+    }
+
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .thumb-btn span {
+      display: block;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Summary Card */
+    .summary-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 1.42rem;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .summary-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .specs-box {
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.86rem;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+    }
+
+    .spec-label {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .highlights {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.89rem;
+    }
+
+    .highlights li + li {
+      margin-top: 6px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    /* 2D Plan Comparison Card */
+    .plan-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .plan-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .plan-header p {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .plan-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .plan-stage {
+      background: #f8fafc;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .plan-stage img {
+      display: block;
+      max-width: 100%;
+      width: min(100%, 820px);
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .plan-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Specification Sections Grid */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .spec-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .spec-section.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .spec-section-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--text);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .thumb-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <nav class="top-nav" aria-label="Hoofdnavigatie">
+    <div class="container top-nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Badkamer 2027</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">&larr; Overzicht</a>
+        <a class="nav-link" href="design-brainstorm.html">Design Brainstorm</a>
+        <a class="nav-link active" href="design-details.html">Design Details</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="phase-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="eyebrow">Fase 2 &middot; Uitwerking</span>
+          <h1>Badkamer 2027 — Design Details</h1>
+          <p class="subtitle">Ruimte: 324,5 &times; 240 cm &middot; Vlak plafond 245 cm (61,6 cm diep) naar knieschot 60 cm &middot; Exacte maatvoering &amp; 2D-plan</p>
+        </div>
+        <div class="progress-pill" id="progressPill"></div>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" id="detailsRoot"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Fase 2: Design Details &middot; Volledige specificaties &amp; interactief 2D-plan</span>
+      <span><a href="index.html">&larr; Overzicht</a> &middot; <a href="design-brainstorm.html">Design Brainstorm (20)</a></span>
+    </div>
+  </footer>
+
+  <!-- Lightbox (supports both photos and SVG 2D plans) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-media">
+        <button type="button" class="lb-close" id="lbClose">Sluiten (Esc)</button>
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Vorige hoek">&lsaquo;</button>
+        <img id="lbImg" src="" alt="" />
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Volgende hoek">&rsaquo;</button>
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-caption-text">
+          <h2 id="lbTitle"></h2>
+          <p id="lbDesc"></p>
+        </div>
+        <div class="lb-angles" id="lbAngles"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const voorstellen = [{"id":"01","code":"H1-A (1a)","layoutGroup":"huidig","hasBath":true,"style":"Japandi (kalkvriendelijk)","title":"Voorstel 01 — Japandi Rust & Maatwerk (Optie 1a)","summary":"Geoptimaliseerde huidige opstelling (H1) met naadloos warm zand-microcement, licht geribbeld eiken, handdoekradiator op Muur 2 en een doorlopend L-vormig knieschotmeubel.","image":"assets/details/voorstel-01-h1a-japandi-hoek1.jpg","angles":["assets/details/voorstel-01-h1a-japandi-hoek1.jpg","assets/details/voorstel-01-h1a-japandi-hoek2.jpg","assets/details/voorstel-01-h1a-japandi-hoek3.jpg"],"angleLabels":["Hoek 1: Zicht vanaf deuropening","Hoek 2: Zicht vanaf Muur 4 richting Muur 1","Hoek 3: Diagonaal vanaf hoek Muur 3/4"],"planSvg":"assets/plans/badkamer-2d-alt01-h1a-japandi.svg","planLabel":"Voorstel 01 (H1-A Optie 1a)","existingPlanSvg":"assets/plans/badkamer-2d-bestaand.svg","existingPlanLabel":"Bestaande toestand","bathShower":"Inbouwbad 170 × 75 cm (h 55) + regendouche (Muur 3) + 90 cm vouwbaar glasscherm","vanity":"115 × 47 cm zwevend geribbeld eiken + enkele warm off-white lavabo (Muur 1, 23 cm vrij tot bad)","hardware":"Geborsteld champagne / warm brons PVD (geen zwart)","heating":"Elektrische handdoekradiator 45 × 150 cm (Muur 2) + IR-plafondpaneel + vloerverw. + stille ventilator","highlights":["Handdoekradiator verplaatst naar Muur 2 (55–100 cm): behoud van 115 cm lavabo en droge handdoeken","Ingekort L-bergmeubel op Muur 2 (80 × 42 cm) + 249,5 × 55 cm knieschotlades met wasbox rechts","70 × 75 cm badplateau met uitneembaar bovenblad-sifonluik en naadloos microcement tegen kalk"],"sections":[{"title":"1. Titel & korte samenvatting","html":"<p><strong>Japandi Zen-badkamer met handdoekradiator op Muur 2 en maatwerk-knieschot (H1-A · Optie 1a)</strong><br />Dit ontwerp optimaliseert de vertrouwde H1-opstelling door het bad met regendouche langs Muur 3 en een royale <code>115 cm</code> brede geribbeld-eiken lavabo op Muur 1 te combineren met een rustig, doorlopend L-vormig maatwerk-knieschotmeubel onder de lage dakzone. In <strong>Optie 1a</strong> verhuist de smalle handdoekradiator van de wastafelwand naar een volwaardig formaat (<code>45 × 150 cm</code>) op de linkerwand (Muur 2). Hierdoor blijft tussen het wastafelmeubel en het bad/douchescherm <code>23 cm</code> schone microcement-wand over, blijft de eerste <code>55 cm</code> bij binnenkomst volledig vrij, en sluit het tot <code>80 × 42 cm</code> ingekorte zijmeubel op Muur 2 exact aan bij de <code>200 cm</code> stahoogte-grens. De combinatie van naadloos warm zand-greige microcement, licht geribbeld eikenhout en kalkvriendelijk geborsteld champagne-brons creëert een serene Japandi-sfeer zonder gevoelige spierwitte of zwarte oppervlakken.</p>"},{"title":"2. Indeling & maatvoering","html":"<p>Alle maten in cm; oorsprong vanuit Muur 1 (<code>x = 0</code>) richting Muur 4 (<code>x = 240</code>) en vanaf Muur 2 (<code>y = 0</code>) richting Muur 3 (<code>y = 324,5</code>). Ruimte-oppervlakte: <code>7,79 m²</code> (<code>324,5 × 240 cm</code>).</p>\n<ul class=\"fiche-list\"><li><strong>Deurzone &amp; vrije entree (Muur 1 tegen Muur 2):</strong><br />Bestaande deur (<code>81 × 200 cm</code>, totaal incl. kozijn <code>y = 0</code> tot <code>y = 96,5 cm</code>) draait naar buiten open (scharnier tegen Muur 2). De eerste <code>55 cm</code> diepte langs Muur 2 (<code>x = 0</code> tot <code>55 cm</code>) blijft vrij van vast meubilair voor een open, uitnodigende binnenkomst, met enkel een los verplaatsbaar rond eiken Japandi-krukje.</li><li><strong>Elektrische handdoekradiator (Muur 2, links):</strong><br />Gemonteerd op Muur 2 tussen <code>x = 55</code> en <code>x = 100 cm</code> vanaf Muur 1 (<code>45 cm</code> breed × <code>150 cm</code> hoog, diepte ca. <code>9 cm</code>), gevolgd door <code>5 cm</code> luchtige speling (<code>x = 100</code> tot <code>105 cm</code>) tot het L-bergmeubel.<ul><li><strong>Hoogte-check Muur 2:</strong> Het vlakke plafond (<code>245 cm</code>) loopt tot <code>x ≈ 61,6 cm</code>; op <code>x = 100 cm</code> is het schuine dak nog <code>205,2 cm</code> hoog en op <code>x = 105 cm</code> nog <code>200 cm</code>. De <code>150 cm</code> hoge radiator past ruim onder het schuine dakvlak en hangt direct binnen handbereik van zowel douche/bad als wastafel.</li></ul></li><li><strong>Wastafelmeubel / enkele brede lavabo (Muur 1):</strong><br />Geplaatst tussen <code>y = 111,5</code> en <code>y = 226,5 cm</code> (breedte <code>115 cm</code>, diepte <code>47 cm</code>, zwevend op <code>35–85 cm</code> hoogte), met erboven een organische ovale LED-spiegel met spiegelverwarming. Dit laat <code>15 cm</code> vrij tot het deurkozijn en <strong><code>23 cm</code> schone, ononderbroken microcement-wand</strong> tot het bad/douchescherm.<ul><li><strong>Stahoogte-check lavabo:</strong> Het meubel hangt volledig onder het vlakke plafond (<code>245 cm</code> tot <code>x = 61,6 cm</code>). Wie voor de wastafel staat (<code>x = 47</code> tot <code>100 cm</code>) heeft <code>245 cm</code> tot <code>205,2 cm</code> vrije hoogte.</li></ul></li><li><strong>Bad + regendouche (Muur 3, rechts):</strong><br />Ingebouwd ligbad van <code>170 × 75 cm</code> (<code>x = 0</code> tot <code>170 cm</code>, <code>y = 249,5</code> tot <code>324,5 cm</code>, hoogte <code>55 cm</code>), met de hoofdzijde en inbouw kraan/regendouche tegen Muur 1 en een verzonken LED-douchenis (<code>60 × 28 cm</code>) in Muur 3.<ul><li><strong>Stahoogte-check douche in bad:</strong> Onder de regendouche (<code>x = 0</code> tot <code>61,6 cm</code>) is de plafondhoogte <code>245 cm</code> (netto vanaf badbodem ca. <code>233 cm</code>). Op <code>x = 105 cm</code> is het schuine dak nog <code>200 cm</code> hoog (netto ca. <code>188 cm</code>).</li><li><strong>Douchescherm:</strong> Op de badrand (<code>y = 249,5 cm</code>) komt een <code>90 cm</code> breed <code>180°</code> inklapbaar glazen douchescherm (<code>x = 0</code> tot <code>90 cm</code>, hoogte <code>145 cm</code> boven de <code>55 cm</code> hoge badrand → bovenkant op <code>200 cm</code>). Op <code>x = 90 cm</code> bedraagt de dakhoogte <code>215,5 cm</code>, dus het scherm past zonder afschuining.</li></ul></li><li><strong>Badplateau met bovenblad-sifonluik (<code>70 × 75 cm</code>, <code>h = 55 cm</code>):</strong><br />Achter het bad (<code>x = 170</code> tot <code>240 cm</code>, <code>y = 249,5</code> tot <code>324,5 cm</code>) sluit het plateau naadloos aan op de <code>55 cm</code> badrandhoogte. Het plateau wordt uitgevoerd met een vlak geïntegreerd, uitneembaar <strong>sifonluik in het bovenblad</strong> (zonder zij-frontluik richting het middenpad).</li><li><strong>L-vormig maatwerk knieschotmeubel (Muur 4 &amp; Muur 2):</strong><ul><li><strong>Knieschotmeubel Muur 4 (<code>249,5 × 55 cm</code>, <code>h = 55 cm</code>):</strong> Geplaatst over <code>x = 185</code> tot <code>240 cm</code> en <code>y = 0</code> tot <code>249,5 cm</code>, naadloos aansluitend op het badplateau en ruim onder het <code>70 × 90 cm</code> dakraam (<code>153 cm</code> onderkant in het schuine dakvlak). Het meubel bevat drie diepe uittreklades; in de <strong>rechter lade (naast het badplateau)</strong> zit de <strong>verborgen uittrekbare wasbox</strong> geïntegreerd. Het bestaande stopcontact op Muur 4 wordt netjes in/achter het meubel verwerkt.</li><li><strong>Bergmeubel Muur 2 (<code>80 × 42 cm</code>, <code>h = 55 cm</code>):</strong> Aansluitend in een L-vorm langs Muur 2 van <code>x = 105</code> tot <code>185 cm</code> (<code>y = 0</code> tot <code>42 cm</code>), met kettingmaat langs Muur 2: <code>55 cm</code> (vrije entree) + <code>50 cm</code> (radiatorzone <code>45 + 5 cm</code>) + <code>80 cm</code> (L-meubel) + <code>55 cm</code> (diepte knieschotmeubel Muur 4) = <code>240 cm</code> totaal.</li><li><strong>Vrije middenruimte:</strong> Tussen L-meubel en badrand blijft <code>207,5 cm</code> vrije breedte over (<code>138 cm</code> diepte tussen wastafel en knieschotmeubel), en vóór het L-meubel (<code>x = 47..105 cm</code>) is bijna de volle kamerbreedte beschikbaar.</li></ul></li></ul>"},{"title":"3. Materialen, kleuren & sanitair","html":"<ul class=\"fiche-list\"><li><strong>Wanden:</strong> Waterdicht microcement in een warme zand-greige tint (geen spierwit), voegloos in de natte zone en langs het schuine dakvlak.</li><li><strong>Vloer:</strong> Grootformaat matte keramische tegels (<code>80 × 80 cm</code>, antislip R10) in warm licht greige met kalksteentextuur.</li><li><strong>Meubels:</strong> Maatwerk fronten in natuurlijk licht geribbeld eikenhout (verticale lattenstructuur met matte waterdichte 2K-lak) en doorlopend topblad in mat warm off-white composiet.</li><li><strong>Lavabo &amp; bad:</strong> Enkele brede <code>115 cm</code> solid surface wastafel in mat warm off-white + strak inbouwbad (<code>170 × 75 cm</code>) in een naadloze microcement-ombouw.</li><li><strong>Kranen, douche &amp; profielen (kalkvriendelijk):</strong> Volledig uitgevoerd in <strong>geborsteld champagne / warm geborsteld brons (PVD)</strong> (inbouwwastafelkraan, inbouw thermostaat-regendouche met aparte handdouche, <code>8 mm</code> antikalk-glas met minimalistische scharnieren).</li><li><strong>Verlichting (2700K):</strong> Ovale spiegel met backlight-LED + spiegelverwarming, IP65-inbouwspots in het vlakke plafond, warm verlichte shampo-nis en indirecte plint-LED onder het wastafelmeubel.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming in de vrije loopzone, vlak infrarood-plafondpaneel (mat zandwit) in het vlakke plafond, elektrische handdoekradiator (<code>45 × 150 cm</code>) op Muur 2 en stille vochtsensor-ventilator (<code>&lt; 25 dB(A)</code>) op de bestaande roosterplek hoek Muur 1/3.</li></ul>"},{"title":"4. Innovatieve slimme details","html":"<ol class=\"fiche-ol\"><li><strong>Verborgen wasbox in rechter knieschotlade (Muur 4):</strong> De rechter uittreklade naast het badplateau herbergt de wasmand uit het zicht, terwijl vuile was rechtopstaand gedeponeerd en uitgenomen kan worden.</li><li><strong>Uitneembaar bovenblad-sifonluik in het <code>70 × 75 cm</code> badplateau:</strong> Houdt de zijwand van het plateau richting het middenpad volledig strak en naadloos, maar biedt directe onderhoudstoegang tot het badsifon.</li><li><strong>Radiator op de <code>200 cm</code>-overgangszone van Muur 2:</strong> Benut de wandruimte (<code>x = 55..100 cm</code>) waar geen diepe kast gewenst is, houdt de <code>23 cm</code> wand tussen wastafel en bad rustig, en geeft droge, voorverwarmde handdoeken bij het uitstappen.</li><li><strong><code>180°</code> inklapbaar tweedelig bad-douchescherm:</strong> Na het douchen naar binnen weg te klappen voor maximale ruimtelijkheid bij binnenkomst.</li><li><strong>Ingebouwde wisser-magneethaak in de douchenis:</strong> Samen met voegloos microcement en PVD-kranen kost kalkbeheersing zonder waterontharder minder dan 20 seconden per douchebeurt.</li></ol>"},{"title":"5. Accessoires & sfeerelementen","html":"<ul class=\"fiche-list\"><li><strong>Textiel:</strong> Gewassen linnen- en wafelkatoen handdoeken in warm ecru, havermoutbeige en gedempt saliegroen aan de handdoekradiator op Muur 2.</li><li><strong>Styling &amp; groen:</strong> Massief eiken badplank over het bad, travertin/keramieken zeepdispenser, onder het <code>70 × 90 cm</code> dakraam een krulvaren (<em>Nephrolepis</em>) en <em>Calathea</em> in aardewerken potten op het doorlopende composietblad, en een verplaatsbaar rond eiken Japandi-krukje in de vrije <code>55 cm</code> entreezone.</li></ul>"}]}];
+
+    const root = document.getElementById("detailsRoot");
+    const filtersEl = document.getElementById("filters");
+    const progressPill = document.getElementById("progressPill");
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbDesc = document.getElementById("lbDesc");
+    const lbAngles = document.getElementById("lbAngles");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+
+    let currentFilter = "all";
+    let lbMode = "photo"; // "photo" | "plan"
+    let lbItem = null;
+    let lbPlanView = "proposal"; // "proposal" | "existing"
+
+    function matchesFilter(item, filter) {
+      if (filter === "all") return true;
+      if (filter === "huidig") return item.layoutGroup === "huidig";
+      if (filter === "nieuw") return item.layoutGroup === "nieuw";
+      if (filter === "bad") return item.hasBath === true;
+      if (filter === "alleen-douche") return item.hasBath === false;
+      return true;
+    }
+
+    function renderHeaderMeta() {
+      const total = voorstellen.length;
+      progressPill.textContent = total === 1
+        ? "1 uitgewerkt voorstel"
+        : `${total} uitgewerkte voorstellen`;
+
+      const filterDefs = [
+        { key: "all", label: "Alle" },
+        { key: "huidig", label: "Huidige indeling" },
+        { key: "nieuw", label: "Nieuwe indeling" },
+        { key: "bad", label: "Met ligbad" },
+        { key: "alleen-douche", label: "Alleen inloopdouche" }
+      ];
+
+      filtersEl.innerHTML = filterDefs.map((def) => {
+        const count = voorstellen.filter((item) => matchesFilter(item, def.key)).length;
+        const active = currentFilter === def.key ? " active" : "";
+        return `<button type="button" class="filter-btn${active}" data-filter="${def.key}">${def.label} (${count})</button>`;
+      }).join("");
+    }
+
+    function renderProposals() {
+      const visible = voorstellen.filter((item) => matchesFilter(item, currentFilter));
+      if (!visible.length) {
+        root.innerHTML = `<div class="empty-state">Geen uitgewerkte voorstellen gevonden voor dit filter.</div>`;
+        return;
+      }
+
+      root.innerHTML = visible.map((item) => {
+        const activeAngleIdx = item.activeAngleIdx || 0;
+        const activePlanView = item.activePlanView || "proposal";
+        const activeImg = item.angles[activeAngleIdx];
+        const activeAngleLabel = item.angleLabels[activeAngleIdx] || `Hoek ${activeAngleIdx + 1}`;
+        const activePlanSrc = activePlanView === "existing" ? item.existingPlanSvg : item.planSvg;
+        const activePlanLabel = activePlanView === "existing" ? item.existingPlanLabel : item.planLabel;
+
+        return `
+        <article class="proposal-wrap" id="voorstel-${item.id}">
+          <section class="hero-grid" aria-label="${item.title}">
+            <div class="panel">
+              <div class="main-stage" data-open-photo="${item.id}">
+                <img src="${activeImg}" alt="${item.title} — ${activeAngleLabel}" />
+                <div class="stage-caption">
+                  <span class="stage-pill">${activeAngleLabel}</span>
+                  <span class="stage-pill">Klik voor groot beeld</span>
+                </div>
+              </div>
+              <div class="thumb-strip">
+                ${item.angles.map((src, idx) => `
+                  <button type="button" class="thumb-btn${idx === activeAngleIdx ? " active" : ""}" data-select-angle="${idx}" data-item-id="${item.id}">
+                    <img src="${src}" alt="${item.angleLabels[idx] || "Hoek " + (idx + 1)}" loading="lazy" />
+                    <span>${item.angleLabels[idx] || "Hoek " + (idx + 1)}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="panel summary-body">
+              <div class="badges" style="display:flex;flex-wrap:wrap;gap:8px;">
+                <span class="badge ${item.layoutGroup === "huidig" ? "badge-h" : "badge-n"}">
+                  ${item.code} &middot; ${item.layoutGroup === "huidig" ? "Huidige indeling" : "Nieuwe indeling"}
+                </span>
+                <span class="badge badge-style">${item.style}</span>
+              </div>
+              <h2 class="summary-title">${item.title}</h2>
+              <p class="summary-text">${item.summary}</p>
+              <div class="specs-box">
+                <div class="spec-row"><span class="spec-label">Bad / Douche</span><span>${item.bathShower}</span></div>
+                <div class="spec-row"><span class="spec-label">Lavabo</span><span>${item.vanity}</span></div>
+                <div class="spec-row"><span class="spec-label">Kranen</span><span>${item.hardware}</span></div>
+                <div class="spec-row"><span class="spec-label">Techniek</span><span>${item.heating}</span></div>
+              </div>
+              <ul class="highlights">
+                ${item.highlights.map((h) => `<li>${h}</li>`).join("")}
+              </ul>
+              <div class="summary-actions">
+                <button type="button" class="btn-primary" style="padding:9px 16px;font-size:0.86rem;" data-open-photo="${item.id}">Vergroot foto</button>
+                <a class="btn-secondary" style="padding:9px 16px;font-size:0.86rem;" href="#plan-${item.id}">Bekijk 2D-plan &darr;</a>
+                <a class="btn-accent" style="padding:9px 16px;font-size:0.86rem;" href="#specs-${item.id}">Volledige specificaties &darr;</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="plan-${item.id}" aria-label="2D Plattegrond en zij-aanzicht">
+            <div class="plan-header">
+              <div>
+                <h2>2D-Plattegrond &amp; zij-aanzicht</h2>
+                <p>Schakel tussen het uitgewerkte ontwerp en de huidige badkamer om indeling en maatvoering te vergelijken.</p>
+              </div>
+              <div class="plan-controls">
+                <div class="toggle-group" role="group" aria-label="Kies 2D-plan">
+                  <button type="button" class="toggle-btn${activePlanView === "proposal" ? " active" : ""}" data-plan-view="proposal" data-item-id="${item.id}">${item.planLabel}</button>
+                  <button type="button" class="toggle-btn${activePlanView === "existing" ? " active" : ""}" data-plan-view="existing" data-item-id="${item.id}">${item.existingPlanLabel}</button>
+                </div>
+                <button type="button" class="btn-secondary" data-open-plan="${item.id}">Vergroot 2D-plan</button>
+              </div>
+            </div>
+            <div class="plan-stage" data-open-plan="${item.id}">
+              <img src="${activePlanSrc}" alt="2D-plattegrond en zij-aanzicht: ${activePlanLabel}" />
+            </div>
+            <div class="plan-footer">
+              <span>Weergave: <strong>${activePlanLabel}</strong></span>
+              <span>Vector-SVG (scherp op elk zoomniveau) &middot; Klik op de tekening om te vergroten</span>
+            </div>
+          </section>
+
+          <section class="sections-grid" id="specs-${item.id}" aria-label="Gedetailleerde specificaties">
+            ${item.sections.map((sec) => {
+              const isWide = sec.title && (sec.title.includes("Indeling") || sec.title.includes("Materialen"));
+              return `
+              <div class="spec-section fiche-content${isWide ? " full-span" : ""}">
+                <h2 class="spec-section-title">${sec.title}</h2>
+                ${sec.html}
+              </div>`;
+            }).join("")}
+          </section>
+        </article>`;
+      }).join("");
+
+      root.querySelectorAll("[data-select-angle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = voorstellen.find((v) => v.id === btn.dataset.itemId);
+          if (!item) return;
+          item.activeAngleIdx = Number(btn.dataset.selectAngle);
+          renderProposals();
+        });
+      });
+
+      root.querySelectorAll("[data-plan-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = voorstellen.find((v) => v.id === btn.dataset.itemId);
+          if (!item) return;
+          item.activePlanView = btn.dataset.planView;
+          renderProposals();
+        });
+      });
+
+      root.querySelectorAll("[data-open-photo]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = voorstellen.find((v) => v.id === el.dataset.openPhoto);
+          if (item) openPhotoLightbox(item);
+        });
+      });
+
+      root.querySelectorAll("[data-open-plan]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = voorstellen.find((v) => v.id === el.dataset.openPlan);
+          if (item) openPlanLightbox(item);
+        });
+      });
+    }
+
+    function updatePhotoLightbox() {
+      if (!lbItem) return;
+      const idx = lbItem.activeAngleIdx || 0;
+      lbImg.classList.remove("is-svg");
+      lbImg.src = lbItem.angles[idx];
+      lbImg.alt = `${lbItem.title} — ${lbItem.angleLabels[idx] || "Hoek " + (idx + 1)}`;
+      lbTitle.textContent = `${lbItem.title} (${lbItem.code})`;
+      lbDesc.textContent = lbItem.angleLabels[idx] || `Hoek ${idx + 1}`;
+      lbPrev.style.display = lbItem.angles.length > 1 ? "" : "none";
+      lbNext.style.display = lbItem.angles.length > 1 ? "" : "none";
+
+      lbAngles.innerHTML = lbItem.angles.map((_, aIdx) => `
+        <button type="button" class="lb-angle-btn ${idx === aIdx ? "active" : ""}" data-lb-angle="${aIdx}">Hoek ${aIdx + 1}</button>
+      `).join("");
+      lbAngles.querySelectorAll("[data-lb-angle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lbItem.activeAngleIdx = Number(btn.dataset.lbAngle);
+          updatePhotoLightbox();
+          renderProposals();
+        });
+      });
+    }
+
+    function updatePlanLightbox() {
+      if (!lbItem) return;
+      lbImg.classList.add("is-svg");
+      const isExisting = lbPlanView === "existing";
+      lbImg.src = isExisting ? lbItem.existingPlanSvg : lbItem.planSvg;
+      lbImg.alt = isExisting ? lbItem.existingPlanLabel : lbItem.planLabel;
+      lbTitle.textContent = `2D-Plattegrond & zij-aanzicht — ${isExisting ? lbItem.existingPlanLabel : lbItem.planLabel}`;
+      lbDesc.textContent = "Schakel rechts tussen het uitgewerkte ontwerp en de bestaande toestand.";
+      lbPrev.style.display = "none";
+      lbNext.style.display = "none";
+
+      lbAngles.innerHTML = `
+        <button type="button" class="lb-angle-btn ${!isExisting ? "active" : ""}" data-lb-plan="proposal">${lbItem.planLabel}</button>
+        <button type="button" class="lb-angle-btn ${isExisting ? "active" : ""}" data-lb-plan="existing">${lbItem.existingPlanLabel}</button>
+      `;
+      lbAngles.querySelectorAll("[data-lb-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lbPlanView = btn.dataset.lbPlan;
+          lbItem.activePlanView = lbPlanView;
+          updatePlanLightbox();
+          renderProposals();
+        });
+      });
+    }
+
+    function openPhotoLightbox(item) {
+      lbMode = "photo";
+      lbItem = item;
+      updatePhotoLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openPlanLightbox(item) {
+      lbMode = "plan";
+      lbItem = item;
+      lbPlanView = item.activePlanView || "proposal";
+      updatePlanLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function stepPhoto(delta) {
+      if (lbMode !== "photo" || !lbItem || lbItem.angles.length <= 1) return;
+      const cur = lbItem.activeAngleIdx || 0;
+      lbItem.activeAngleIdx = (cur + delta + lbItem.angles.length) % lbItem.angles.length;
+      updatePhotoLightbox();
+      renderProposals();
+    }
+
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      renderHeaderMeta();
+      renderProposals();
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", () => stepPhoto(-1));
+    lbNext.addEventListener("click", () => stepPhoto(1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepPhoto(-1);
+      if (e.key === "ArrowRight") stepPhoto(1);
+    });
+
+    renderHeaderMeta();
+    renderProposals();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badkamer 2027 — Design Brainstorm (20 Alternatieven)</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-soft: #efece6;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --border: #dfd9ce;
+      --accent: #8c6a4a;
+      --accent-dark: #6f5236;
+      --accent-soft: #f3ece4;
+      --badge-h: #2d5a4c;
+      --badge-h-bg: #e7f1ed;
+      --badge-n: #7b4e2d;
+      --badge-n-bg: #f6ebe3;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.08);
+      --shadow-hover: 0 16px 38px rgba(31, 36, 33, 0.13);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .progress-pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #decbb8;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-h { background: var(--badge-h-bg); color: var(--badge-h); }
+    .badge-n { background: var(--badge-n-bg); color: var(--badge-n); }
+    .badge-style { background: var(--surface-soft); color: var(--text); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #e3d3c2; }
+
+    /* Shared Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--text);
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: #c8bfb0;
+      text-decoration: none;
+    }
+
+    .btn-accent {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #decbb8;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      background: #e9dccd;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Formatted Markdown / Fiche styles */
+    .fiche-content h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .fiche-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .fiche-content h4 {
+      margin: 16px 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+    }
+
+    .fiche-content p {
+      margin: 8px 0 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .fiche-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #e4ddd2;
+    }
+
+    .fiche-list,
+    .fiche-ol {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .fiche-list li,
+    .fiche-ol li {
+      margin-bottom: 6px;
+    }
+
+    .fiche-list ul {
+      margin: 6px 0 4px;
+      padding-left: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 16px;
+    }
+
+    .fiche-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fiche-table th,
+    .fiche-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .fiche-table th {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .fiche-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1180px;
+      width: 100%;
+      background: #171918;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3f1ed;
+      display: flex;
+      flex-direction: column;
+      max-height: 94vh;
+    }
+
+    .lightbox-media {
+      position: relative;
+      background: #0d0e0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      max-height: 76vh;
+      overflow: auto;
+      padding: 10px;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .lightbox-media img.is-svg {
+      background: #f8fafc;
+      padding: 12px;
+      max-height: 74vh;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20, 22, 20, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lb-nav:hover {
+      background: rgba(45, 48, 45, 0.95);
+    }
+
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(20, 22, 20, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lb-close:hover {
+      background: rgba(45, 48, 45, 0.98);
+    }
+
+    .lightbox-caption {
+      padding: 15px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-caption-text {
+      flex: 1 1 320px;
+    }
+
+    .lightbox-caption h2 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .lightbox-caption p {
+      margin: 4px 0 0;
+      color: #c7c3ba;
+      font-size: 0.87rem;
+    }
+
+    .lb-angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lb-angle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f1ed;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lb-angle-btn:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-angle-btn.active {
+      background: #fff;
+      color: #1f2421;
+      border-color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+    }
+
+    header.phase-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 26px 0 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .filter-btn.style-chip {
+      background: var(--surface);
+      font-size: 0.8rem;
+      padding: 5px 12px;
+    }
+
+    .filter-btn.style-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 24px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #e9e4db;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .thumb-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .angle-switch {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .angle-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 22, 20, 0.74);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .angle-pill.active {
+      background: #fff;
+      color: #1f2421;
+      border-color: #fff;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(20, 22, 20, 0.72);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.13rem;
+      line-height: 1.3;
+    }
+
+    .card-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .specs {
+      margin: 4px 0 0;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 7px;
+      font-size: 0.83rem;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      gap: 8px;
+    }
+
+    .spec-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .highlights {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .highlights li + li {
+      margin-top: 4px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Fiche Reader Modal */
+    .fiche-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 16, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 95;
+      backdrop-filter: blur(3px);
+    }
+
+    .fiche-modal.open {
+      display: flex;
+    }
+
+    .fiche-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    }
+
+    .fiche-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg);
+    }
+
+    .fiche-header h2 {
+      margin: 6px 0 0;
+      font-size: 1.24rem;
+      line-height: 1.3;
+    }
+
+    .fiche-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .fiche-close:hover {
+      background: var(--surface-soft);
+    }
+
+    .fiche-scroll {
+      overflow-y: auto;
+      padding: 22px 24px 28px;
+    }
+
+    .fiche-hero {
+      margin-bottom: 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e9e4db;
+    }
+
+    .fiche-hero img {
+      display: block;
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .fiche-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 1fr; gap: 2px; }
+      .fiche-header, .fiche-scroll, .fiche-footer { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  
+  <nav class="top-nav" aria-label="Hoofdnavigatie">
+    <div class="container top-nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Badkamer 2027</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">&larr; Overzicht</a>
+        <a class="nav-link active" href="design-brainstorm.html">Design Brainstorm</a>
+        <a class="nav-link" href="design-details.html">Design Details</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="phase-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="eyebrow">Fase 1 &middot; Verkenning</span>
+          <h1>Badkamer 2027 — Design Brainstorm</h1>
+          <p class="subtitle">10 indelingen &times; 2 stijlvarianten = 20 ontwerpen &middot; Ruimte: 324,5 &times; 240 cm &middot; Kalkvriendelijke keuzes zonder zwart</p>
+        </div>
+        <div class="progress-pill">20 ontwerpen &middot; 22 foto-impressies</div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-row" id="filters" role="group" aria-label="Filter op indeling">
+          <span class="filter-label">Indeling</span>
+        </div>
+        <div class="filter-row" id="styleFilters" role="group" aria-label="Filter op stijl">
+          <span class="filter-label">Stijl</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="results-meta">
+        <span id="resultsCount"></span>
+        <span>Tip: klik op <strong>Volledige fiche</strong> voor alle details of op een foto voor groot beeld.</span>
+      </div>
+      <div class="grid" id="galleryGrid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Fase 1: Design Brainstorm &middot; Alle 20 fiches volledig ingebed</span>
+      <span><a href="index.html">&larr; Overzicht</a> &middot; <a href="design-details.html">Volgende: Design Details &rarr;</a></span>
+    </div>
+  </footer>
+
+  <!-- Fiche Reader Modal -->
+  <div class="fiche-modal" id="ficheModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ficheModalTitle">
+    <div class="fiche-dialog">
+      <div class="fiche-header">
+        <div>
+          <div class="badges" id="ficheModalBadges"></div>
+          <h2 id="ficheModalTitle"></h2>
+        </div>
+        <button type="button" class="fiche-close" id="ficheClose">Sluiten (Esc)</button>
+      </div>
+      <div class="fiche-scroll">
+        <div class="fiche-hero">
+          <img id="ficheModalImg" src="" alt="" />
+        </div>
+        <div class="fiche-content" id="ficheModalBody"></div>
+      </div>
+      <div class="fiche-footer">
+        <div class="lb-angles" id="ficheModalAngles"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="ficheOpenPhotoBtn">Open foto in groot beeld</button>
+          <button type="button" class="btn-primary" id="ficheCloseFooter" style="padding:7px 15px;font-size:0.84rem;">Sluiten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-media">
+        <button type="button" class="lb-close" id="lbClose">Sluiten (Esc)</button>
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Vorige">&lsaquo;</button>
+        <img id="lbImg" src="" alt="" />
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Volgende">&rsaquo;</button>
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-caption-text">
+          <h2 id="lbTitle"></h2>
+          <p id="lbDesc"></p>
+        </div>
+        <div class="lb-angles" id="lbAngles"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const alternatives = [{"id":"01","code":"H1-A","layoutGroup":"huidig","hasBath":true,"style":"Japandi (kalkvriendelijk)","styleFamily":"Japandi","title":"Alternatief 01 — Japandi Rust & Maatwerk","summary":"Geoptimaliseerde huidige opstelling (H1) met naadloos warm zand-microcement, licht geribbeld eiken en een doorlopend L-vormig knieschotmeubel.","image":"assets/brainstorm/alt-01-h1a-japandi.jpg","bathShower":"Inbouwbad 170 × 75 cm + regendouche (Muur 3) + 180° vouwbaar glasscherm","vanity":"115 cm zwevende geribbelde eiken kast + enkele warm off-white lavabo (Muur 1)","hardware":"Geborsteld champagne / warm brons PVD (geen zwart)","heating":"Vlak infrarood-plafondpaneel + handdoekwarmer + stille ventilator hoek Muur 1/3","highlights":["Verborgen push-to-open wasbox & sifonluik in het 70 cm badplateau","50 cm diepe volledig uittrekbare lades onder het 60 cm knieschot","Naadloos microcement en magnetische wisserhaak tegen kalkaanslag"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling geoptimaliseerd (<strong>H1</strong>)</td></tr><tr><td><strong>Stijl</strong></td><td>Japandi (kalkvriendelijk vertaald)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Inbouwbad (<code>170 × 75 cm</code>) + geïntegreerde regendouche (Muur 3)</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede geïntegreerde lavabo (<code>115 cm</code>) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld champagne / warm geborsteld brons PVD (geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Naadloos warm zand-greige microcement + matte <code>80 × 80 cm</code> greige vloertegels</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vlak infrarood-plafondpaneel + handdoekwarmer + stille vochtsensor-ventilator hoek Muur 1/3</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Japandi Zen-badkamer met maatwerk-knieschot en warm brons (H1-A)</strong><br />Dit ontwerp optimaliseert de vertrouwde H1-opstelling door het bad met regendouche langs Muur 3 en een royale <code>115 cm</code> brede eiken lavabo op Muur 1 te combineren met een doorlopend L-vormig maatwerk-knieschotmeubel onder de lage dakzone. De combinatie van naadloos warm zandkleurig microcement, licht geribbeld eikenhout en kalkvriendelijk geborsteld champagne-brons creëert een serene Japandi-sfeer zonder gevoelige spierwitte of zwarte oppervlakken.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<p>Alle maten in cm; oorsprong vanuit Muur 1 (<code>x = 0</code>) richting Muur 4 (<code>x = 240</code>) en vanaf Muur 2 (<code>y = 0</code>) richting Muur 3 (<code>y = 324,5</code>).</p>\n<ul class=\"fiche-list\"><li><strong>Deurzone (Muur 1 tegen Muur 2):</strong><br />Bestaande deur (<code>81 × 200 cm</code>, totaal incl. kozijn <code>y = 0</code> tot <code>y = 96,5 cm</code>) draait naar buiten open. De eerste <code>65 cm</code> diepte langs Muur 2 (<code>x = 0</code> tot <code>65 cm</code>) blijft volledig vrij voor een open, uitnodigende binnenkomst.</li><li><strong>Wastafelmeubel / enkele brede lavabo (Muur 1):</strong><br />Geplaatst tussen <code>y = 111,5</code> en <code>y = 226,5 cm</code> (breedte <code>115 cm</code>, diepte <code>47 cm</code>, zwevend op <code>35–85 cm</code> hoogte). Dit laat <code>15 cm</code> vrij tot het deurkozijn en <code>23 cm</code> ademruimte tot de badrand/douchewand.<ul><li><strong>Stahoogte-check lavabo:</strong> Het meubel hangt volledig onder het vlakke plafond (<code>245 cm</code> tot <code>x = 61,6 cm</code>). Wie voor de wastafel staat (<code>x = 47</code> tot <code>100 cm</code>) heeft <code>245 cm</code> tot <code>205,2 cm</code> vrije hoogte.</li></ul></li><li><strong>Bad + regendouche (Muur 3, rechts):</strong><br />Ingebouwd ligbad van <code>170 × 75 cm</code> (<code>x = 0</code> tot <code>170 cm</code>, <code>y = 249,5</code> tot <code>324,5 cm</code>), met de hoofdzijde/douchekop tegen Muur 1.<ul><li><strong>Stahoogte-check douche in bad:</strong> Onder de regendouche (<code>x = 0</code> tot <code>61,6 cm</code>) is de plafondhoogte <code>245 cm</code> (netto vanaf badbodem ca. <code>233 cm</code>). Op <code>x = 105 cm</code> is het schuine dak nog <code>200 cm</code> hoog (netto ca. <code>188 cm</code>).</li><li><strong>Douchescherm:</strong> Op de badrand (<code>y = 249,5 cm</code>) komt een <code>90 cm</code> breed scharnierend/vouwbaar glazen douchescherm (<code>x = 0</code> tot <code>90 cm</code>, hoogte <code>145 cm</code> boven een <code>55 cm</code> hoge badrand → bovenkant op <code>200 cm</code>). Op <code>x = 90 cm</code> bedraagt de dakhoogte <code>215,5 cm</code>, dus het scherm past zonder afschuining.</li></ul></li><li><strong>Plateau achter bad + L-vormig knieschotmeubel (Muur 4 &amp; Muur 2):</strong><ul><li><strong>Plateau achter bad (<code>x = 170</code> tot <code>240 cm</code>, <code>y = 249,5</code> tot <code>324,5 cm</code>):</strong> De overgebleven <code>70 cm</code> diepte achter het bad wordt uitgevoerd als een doorlopend plateau op badrandhoogte (<code>55 cm</code>).</li><li><strong>Knieschotmeubel Muur 4 (<code>x = 185</code> tot <code>240 cm</code>, <code>y = 0</code> tot <code>249,5 cm</code>):</strong> Naadloos vanuit het badplateau doorgetrokken als <code>55 cm</code> diep en <code>55 cm</code> hoog maatwerkmeubel, ruim onder de onderkant van het dakraam (<code>153 cm</code> hoogte bij <code>x ≈ 150 cm</code>).</li><li><strong>Bergmeubel Muur 2 (<code>x = 65</code> tot <code>185 cm</code>, <code>y = 0</code> tot <code>42 cm</code>):</strong> Aansluitend in een L-vorm langs Muur 2 over <code>120 cm</code> lengte (<code>42 cm</code> diep, <code>55 cm</code> hoog), met een ruime draaicirkel van ca. <code>138 × 207 cm</code> in het middenpad.</li></ul></li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden:</strong> Waterdicht microcement in een warme zand-greige tint (geen spierwit), voegloos in de natte zone en langs het schuine dakvlak.</li><li><strong>Vloer:</strong> Grootformaat matte keramische tegels (<code>80 × 80 cm</code>, antislip R10) in warm licht greige met kalksteentextuur.</li><li><strong>Meubels:</strong> Maatwerk fronten in natuurlijk licht geribbeld eikenhout (verticale lattenstructuur met matte waterdichte 2K-lak) en doorlopend topblad in mat warm off-white composiet.</li><li><strong>Lavabo &amp; bad:</strong> Enkele brede <code>115 cm</code> solid surface wastafel in mat warm off-white + strak inbouwbad (<code>170 × 75 cm</code>) in een naadloze microcement-ombouw.</li><li><strong>Kranen, douche &amp; profielen (kalkvriendelijk):</strong> Volledig uitgevoerd in <strong>geborsteld champagne / warm geborsteld brons (PVD)</strong> (inbouwwastafelkraan, inbouw thermostaat-regendouche met aparte handdouche, <code>8 mm</code> antikalk-glas met minimalistische scharnieren).</li><li><strong>Verlichting (2700K):</strong> Ovale spiegel met backlight-LED + spiegelverwarming, 3 IP65-inbouwspots in het vlakke plafond, warm verlichte shampo-nis en indirecte plint-LED onder het meubel.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vlak infrarood-plafondpaneel (ca. <code>60 × 100 cm</code>, mat zandwit) in het vlakke plafond, elektrische vloerverwarming in de loopzone, smalle handdoekwarmer in geborsteld champagne/RVS op Muur 2 en stille vochtsensor-ventilator (<code>&lt; 25 dB(A)</code>) op de bestaande roosterplek hoek Muur 1/3.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Verborgen uittrekbare wasbox &amp; service-luik in het <code>70 cm</code> badplateau:</strong> <em>Push-to-open</em> front aan de middenzijde voor verborgen wasmand én directe toegang tot het badsifon.</li><li><strong>Volledig uittrekbare dieptelades (<code>50 cm</code>) onder het knieschot:</strong> In plaats van lage draaideurtjes schuiven alle lades langs Muur 4 en Muur 2 naar voren uit, zodat je rechtopstaand bij de inhoud kunt.</li><li><strong>180° inklapbaar tweedelig bad-douchescherm:</strong> Na het douchen naar binnen weg te klappen voor maximale ruimtelijkheid bij binnenkomst.</li><li><strong>Ingebouwde wisser-magneethaak in de douchonis:</strong> Samen met voegloos microcement en PVD-kranen kost kalkbeheersing zonder waterontharder minder dan 20 seconden per douchebeurt.</li><li><strong>Verzonken <code>12 cm</code> zijkastje/nis naast de spiegel:</strong> Houdt dagelijkse flesjes en tandenborstels uit het zicht.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><strong>Textiel:</strong> Gewassen linnen- en wafelkatoen handdoeken in warm ecru, havermoutbeige en gedempt saliegroen.</li><li><strong>Styling &amp; groen:</strong> Massief eiken badplank over het bad, travertin/keramieken zeepdispenser, en onder het <code>70 × 90 cm</code> dakraam een krulvaren (<em>Nephrolepis</em>) en <em>Calathea</em> in aardewerken potten + een rond eiken Japandi-krukje naast het knieschot.</li></ul>","angles":["assets/brainstorm/alt-01-h1a-japandi.jpg","assets/brainstorm/alt-01-h1a-japandi-hoek2.jpg","assets/brainstorm/alt-01-h1a-japandi-hoek3.jpg"]},{"id":"02","code":"H1-B","layoutGroup":"huidig","hasBath":true,"style":"Scandinavisch fris (aangepast)","styleFamily":"Scandinavisch","title":"Alternatief 02 — Scandinavisch Luchtig & Haver-Visgraat","summary":"Lichte Scandinavische variant op indeling H1 met warm haverkleurig visgraat (geen spierwit), licht essenhout en een schuin meelopende vakkenkast op Muur 2.","image":"assets/brainstorm/alt-02-h1b-scandinavisch.jpg","bathShower":"Inbouwbad 170 × 75 cm + regendouche (Muur 3) + 2-delig scharnierend glasscherm","vanity":"115 cm licht essenhouten meubel + enkele off-white Solid Surface lavabo (Muur 1)","hardware":"Geborsteld RVS (krasvast & kalkvriendelijk)","heating":"Slanke designradiator verwerkt achter lattenzitbank onder dakraam + vloerverwarming","highlights":["Trap-en-vak wandkast op Muur 2 volgt exact de 46° dakhelling","Essenhouten zitbank met geïntegreerde convectiesleuven en wasmanden","Verdiept opbergplateau met opklapbare voorraadberging achter bad"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling geoptimaliseerd (<strong>H1</strong>)</td></tr><tr><td><strong>Stijl</strong></td><td>Scandinavisch fris (aangepast op wensen — warm off-white i.p.v. spierwit)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Inbouwbad (<code>170 × 75 cm</code>) + geïntegreerde regendouche (Muur 3)</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede geïntegreerde lavabo (<code>115 cm</code>) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS (volledig kalkvriendelijk, geen zwarte profielen)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Warm off-white/haverkleur matte visgraat-wandtegels + zandgrijze <code>60 × 60 cm</code> vloertegels</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Slanke designradiator in lattenbank onder dakraam + spiegel- &amp; vloerverwarming + ventilator hoek Muur 1/3</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Scandinavisch Luchtig H1-B: Warm Haver-Visgraat, Licht Essenhout &amp; Kalkvriendelijk RVS</strong><br />Dit ontwerp optimaliseert de vertrouwde badkamerindeling (H1) tot een lichte, warme en uiterst functionele Scandinavische ruimte zonder spierwitte kilte of kalkgevoelig zwart beslag. Door de maatwerkoplossingen af te stemmen op de daklijn — met een verdiept opbergplateau achter het bad, een doorlopende zitbank-radiatorombouw langs Muur 4 en een schuin meelopende vakkenkast langs Muur 2 — blijft elke centimeter onder het knieschot bruikbaar.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<p>De ruimte meet <strong>324,5 cm breed (Muur 1 &amp; 4) × 240 cm diep (Muur 2 &amp; 3)</strong>, met een vlak plafond van <code>245 cm</code> hoog tot <code>61,6 cm</code> vanaf Muur 1 en daarna een schuine dakhelling naar het knieschot van <code>60 cm</code> op Muur 4.</p>\n<ul class=\"fiche-list\"><li><strong>Deur (vast punt – Muur 1, links tegen Muur 2):</strong><br />Dagmaat <code>81 × 200 cm</code> (inclusief kozijn <code>0</code> tot <code>96,5 cm</code> vanaf Muur 2), naar buiten opendraaiend. Direct na binnenkomst blijft de eerste <code>75 cm</code> diepte vrij als ruime entreezone.</li><li><strong>Enkele brede lavabo &amp; meubel (Muur 1, rechts naast de deur):</strong><br />Geplaatst van <code>102 cm</code> tot <code>217 cm</code> vanaf Muur 2 (breedte <code>115 cm</code>, diepte <code>46 cm</code>, zwevend van <code>32</code> tot <code>86 cm</code>). Tussen deurkozijn en meubel blijft <code>5,5 cm</code> speling; tussen meubel en badrand blijft <code>32,5 cm</code> bewegingsruimte.<ul><li><strong>Stahoogte-check lavabo:</strong> Op <code>x = 46</code> tot <code>95 cm</code> vanaf Muur 1 loopt het plafond van <code>245 cm</code> naar <code>210,4 cm</code>.</li></ul></li><li><strong>Ligbad + geïntegreerde regendouche (Muur 3, rechts):</strong><br />Geplaatst van <code>x = 0 cm</code> tot <code>x = 170 cm</code> langs Muur 3, en <code>75 cm</code> diep (<code>249,5</code> tot <code>324,5 cm</code> vanaf Muur 2), badrandhoogte <code>54 cm</code>.<ul><li><strong>Stahoogte-check regendouche:</strong> Douchezone aan zijde Muur 1 (<code>x = 15</code> tot <code>105 cm</code>): plafond daalt van <code>245 cm</code> naar <code>200 cm</code> (vanaf badbodem ca. <code>188–233 cm</code>). Het <code>95 cm</code> brede glazen scherm (<code>145 cm</code> op badrand → <code>199 cm</code> totaal) blijft op <code>x = 95 cm</code> ruim <code>11 cm</code> onder de daklijn (<code>210,4 cm</code>).</li></ul></li><li><strong>Verdiept opbergplateau &amp; doorlopende zitbank/radiatorkast (Muur 3/4 &amp; Muur 4):</strong><ul><li>Achter het bad (<code>x = 170</code> tot <code>240 cm</code>): <code>70 cm</code> diep verdiept opbergplateau in licht essenhout en tegelrand op <code>54–56 cm</code> hoogte.</li><li>Langs Muur 4 (<code>0</code> tot <code>249,5 cm</code> vanaf Muur 2, diepte <code>45 cm</code>, hoogte <code>46 cm</code>): lage essenhouten zitbank met geïntegreerde radiatorkast onder het <code>60 cm</code> knieschot en wasmandlades links.</li></ul></li><li><strong>Schuin meelopende vakkenkast (Muur 2, links):</strong><br />Van <code>x = 75 cm</code> tot <code>x = 195 cm</code> langs Muur 2 (<code>32 cm</code> diep, zwevend vanaf <code>35 cm</code>), waarvan de bovenzijde trapsgewijs de dakhelling volgt van ca. <code>220 cm</code> naar ca. <code>100 cm</code>.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden:</strong> Warm off-white / lichte haverkleurige (<em>oatmeal</em>) matte keramische tegels (<code>ca. 7,5 × 30 cm</code>) in <strong>visgraatverband</strong> op Muur 1 en langs Muur 3, gevoegd in warm zandkleurig waterafstotend voegmiddel (géén spierwit). Overige wanden en schuin dak in kalkmat warm off-white stucwerk.</li><li><strong>Vloer:</strong> Lichte zandgrijze matte keramische tegels (<code>60 × 60 cm</code>, R10).</li><li><strong>Meubels:</strong> Scandinavisch licht essenhout (matte naturel lak): <code>115 cm</code> zwevend ondermeubel, trap-en-vak-kast langs Muur 2 en lattenfront-zitbank langs Muur 4.</li><li><strong>Lavabo &amp; bad:</strong> Geïntegreerde enkele wastafel (<code>115 × 46 cm</code>) in warm mat off-white Solid Surface + inbouwbad (<code>170 × 75 cm</code>) in warm off-white.</li><li><strong>Kranen &amp; doucheprofielen (kalkvriendelijk):</strong> Uitsluitend <strong>geborsteld RVS</strong> (<em>brushed stainless steel</em>) en randloos helder <code>8 mm</code> veiligheidsglas met antikalkcoating en minimale RVS-klemmen.</li><li><strong>Verlichting:</strong> Backlight-LED (<code>2700K</code>) achter een afgeronde rechthoekige spiegel, inbouwspots in het vlakke plafonddeel en subtiele LED-accenten in het plateau en onder het meubel.</li><li><strong>Verwarming &amp; ventilatie:</strong> Slanke horizontale designradiator onder het dakraam (achter/in de essenhouten lattenombouw) + spiegelverwarming + elektrische vloerverwarming + stille mechanische ventilator met vochtsensor in hoek Muur 1/3.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Scharnierend tweeledig randloos glasscherm (<code>75 + 25 cm</code>):</strong> Blijft binnen de veilige <code>210 cm</code> dakhoogte, geeft <code>100 cm</code> spatbescherming en klapt naar binnen open voor makkelijke instap.</li><li><strong>Schuin meelopende &quot;trap-en-vak&quot;-kast op Muur 2:</strong> Hoge gesloten kasten bij de ingang (<code>x = 75–130 cm</code>) en luchtige open vakken richting het knieschot (<code>x = 130–195 cm</code>).</li><li><strong>Verzonken schuifplateau achter het bad (<code>x = 170–240 cm</code>):</strong> Waterdichte shampooplank met opklapbare/uittrekbare voorraadberging onder het lage dak.</li><li><strong>Geïntegreerde latten-luchtstroom op Muur 4:</strong> De zitbank combineert convectiesleuven voor de radiator onder het raam met verborgen uittrekbare wasmanden aan de linkerzijde.</li><li><strong>Verzonken douchenis aan badzijde:</strong> Houdt flacons uit het zicht vanaf de wastafel.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><strong>Textiel:</strong> Wafelstructuur- en linnen handdoeken in haverkleur, warm zand en saliegroen aan geborsteld RVS haken.</li><li><strong>Planten &amp; detail:</strong> Nestvaren (<em>Asplenium</em>) en <em>Pilea</em> in zandkleurige keramieken potten op het plateau, navulbare stenen zeepdispenser met RVS pompje en een oprolbare linnen badmat.</li></ul>"},{"id":"03","code":"N1-A","layoutGroup":"nieuw","hasBath":false,"style":"Modern hotel-chic","styleFamily":"Modern hotel-chic","title":"Alternatief 03 — Hotel-Chic Walk-In Zoldersuite","summary":"Nieuwe indeling (N1) zonder bad: maximale stahoogte benut voor een 113 × 115 cm walk-in regendouche en breed notenhouten meubel, plus aankleedbank onder dakraam.","image":"assets/brainstorm/alt-03-n1a-hotel-chic.jpg","bathShower":"Royale walk-in regendouche 113 × 115 cm in hoek Muur 1/3 (geen bad)","vanity":"115 cm geribbeld Amerikaans noten meubel + brede warm-ivoren kom (Muur 1)","hardware":"Geborsteld messing PVD + 10 mm antikalk-glas","heating":"Infraroodpaneel schuin gemonteerd bij douche-uitstap + messing handdoekwarmer","highlights":["Getrapte 45 cm hoge bouclé-aankleedbank pal onder de dakraam-dagkant","85 cm brede verzonken travertin douchenis met warm indirect LED-licht","Föhnlade met ingebouwd stopcontact + dubbele waskorf in L-knieschot"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N1</strong> — alleen ruime inloopdouche, geen bad)</td></tr><tr><td><strong>Stijl</strong></td><td>Modern hotel-chic (aangepast op wensen — warm travertin &amp; bad geschrapt)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Royale walk-in regendouche (<code>113 × 115 cm</code>) in hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td>Extra breed zwevend meubel (<code>115 cm</code>) met enkele brede lavabo op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld messing PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Grootformaat (<code>60 × 120</code> / <code>120 × 120 cm</code>) warme zand/crème travertinlook tegels</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Schuin gemonteerd infrarood-paneel bij douche-uitstap + elektrische handdoekwarmer + stille plafondafzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Warm Travertin &amp; Messing Zoldersuite (N1-A)</strong><br />Door het bad volledig te schrappen ontstaat een verrassend ruimtelijke badkamer waarin de hoge achterwand (<code>245 cm</code>) optimaal benut wordt voor zowel een breed zwevend notenhouten wastafelmeubel als een royale walk-in regendouche. Langs het schuine dakvlak en het <code>60 cm</code> hoge knieschot loopt een naadloos L-vormig maatwerkmeubel met een geïntegreerde aankleedbank in het daglicht van het dakraam.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<p><em>(Deur op Muur 1 links tegen Muur 2: <code>y = 0</code> tot <code>96,5 cm</code> incl. kozijn, draait naar buiten open. Resterende wandlengte op Muur 1 = <code>228 cm</code>.)</em></p>\n<ul class=\"fiche-list\"><li><strong>Zwevend wastafelmeubel (Muur 1, midden):</strong><br />Van <code>y = 96,5 cm</code> tot <code>y = 211,5 cm</code> (<code>115 cm</code> breed × <code>46 cm</code> diep, bladhoogte ca. <code>88 cm</code>), volledig onder het <code>245 cm</code> vlakke plafond. Gebruiker staat op <code>x = 50..100 cm</code> bij <code>245 → 205 cm</code> stahoogte.</li><li><strong>Royale walk-in regendouche (hoge rechterhoek, Muur 1 × Muur 3):</strong><br />Netto <code>113 cm</code> breed (<code>y = 211,5</code> tot <code>324,5 cm</code>) × <code>115 cm</code> diep langs Muur 3 (<code>x = 0</code> tot <code>115 cm</code>), met een glazen scheidingswand op <code>y = 211,5 cm</code>.<ul><li><strong>Stahoogte-check douche:</strong> Douchekop op <code>x = 45 cm</code> hangt onder het vlakke plafond (<code>245 cm</code>). Op <code>x = 105 cm</code> is de dakhoogte <code>200 cm</code>, en op <code>x = 115 cm</code> nog <code>189,6 cm</code>.</li></ul></li><li><strong>Elektrische handdoekverwarmer (Muur 3, naast douche):</strong><br />Op Muur 3 van <code>x = 130 cm</code> tot <code>x = 175 cm</code> (<code>45 × 115 cm</code>, onder dakhoogte <code>174 → 127 cm</code>).</li><li><strong>Doorlopend L-vormig maatwerk-knieschotmeubel (Muur 4 &amp; Muur 2):</strong><ul><li><strong>Muur 4:</strong> Over de volledige breedte (<code>52 cm</code> diep, <code>60 cm</code> hoog), waarbij direct onder het dakraam (<code>y = 115</code> tot <code>195 cm</code>) het meubel getrapt verlaagt naar een <strong>aankleed-/zitbank van <code>45 cm</code> hoog</strong> (<code>60 cm</code> diep zitvlak). Door de dagkant van het dakraam (<code>x ≈ 150..215 cm</code>) blijft er extra hoofdruimte.</li><li><strong>Muur 2:</strong> Loopt vanaf Muur 4 (<code>x = 240 cm</code>) door tot <code>x = 115 cm</code> (<code>125 × 42 × 60 cm</code>), zodat <code>x = 0..115 cm</code> achter de deur volledig vrij blijft.</li></ul></li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Grootformaat gerectificeerde porcellanato tegels (<code>60 × 120 cm</code> en <code>120 × 120 cm</code>, R10/R11) in een warme zand-/crèmekleurige <strong>travertinlook</strong> (mat/satijn, geen spierwit), gecombineerd met vochtbestendig warm crème-greige stucwerk op het schuine dakvlak. In de douche ligt een betegelbare/geborsteld messing sleufgoot.</li><li><strong>Meubels:</strong> Warm Amerikaans notenhout met subtiele verticale ribbelstructuur en 2K matte waterdichte lak.</li><li><strong>Lavabo:</strong> Enkele brede geïntegreerde kom (<code>ca. 85 cm</code> kombreedte in het <code>115 cm</code> blad) in warm mat ivoor/crème solid surface.</li><li><strong>Kranen, douche &amp; profielen (kalkvriendelijk):</strong> <strong>Geborsteld messing PVD</strong> (wandinbouwkraan bij lavabo, plafond-regendouche Ø 30 cm + staafhanddouche, slanke messing U-profielen, <code>10 mm</code> helder glas met antikalk-nanocoating).</li><li><strong>Verlichting (2700K):</strong> Backlight-spiegel, IP65-LED-strip in de verzonken travertin douchenis, trimless plafondspots en plint-LED onder zwevend meubel en L-knieschot.</li><li><strong>Verwarming &amp; ventilatie:</strong> Strak frameloos mat crème-wit <strong>infraroodpaneel</strong> (<code>60 × 100 cm</code>) op het schuine dakvlak bij de douche-uitstap (<code>x = 75..135 cm</code>), geborsteld messing handdoekverwarmer op Muur 3 en stille buisventilator (<code>&lt; 22 dB(A)</code>) met vlak plafondventiel boven de douche.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Schuin op maat geslepen &quot;daklijn-glaswand&quot;:</strong> Bovenzijde vanaf <code>x = 61,6 cm</code> in ~46° dakhoek geslepen tot <code>x = 115 cm</code> (<code>190 cm</code>) zonder kieren (in de conceptfoto zit een recht alternatief met inloop aan de schuine zijde — beide bouwvarianten zijn mogelijk).</li><li><strong>Brede verzonken LED-douchenis (<code>85 × 32 cm</code>):</strong> Vervangt losse rekjes en houdt de strakke hotellook intact.</li><li><strong>Verborgen dubbele wasmand &amp; föhnlade met stopcontact:</strong> In het L-knieschotmeubel op Muur 2/4 met <code>50 cm</code> diepe push-to-open lades.</li><li><strong>Getrapte daglicht-aankleednis onder het dakraam:</strong> <code>45 cm</code> hoge zitbank met scharnierend deksel onder het bouclé kussen voor extra opbergruimte.</li><li><strong>Infrarood als actieve droogzone:</strong> Het IR-paneel op het schuine vlak verwarmt lichaam, handdoeken én douchevloer/glas bij het uitstappen, wat condens en kalkaanslag beperkt.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><strong>Textiel:</strong> Wafel- en badstofhanddoeken in warm zand en saliegroen; op maat gemaakt zitkussen in crème-kleurige waterafstotende bouclé-stof.</li><li><strong>Accessoires &amp; groen:</strong> Zeepdispenser, beker en tray in <strong>warm travertin</strong> en geborsteld messing + een varen in een matte keramieken pot naast het dakraam.</li></ul>"},{"id":"04","code":"N1-B","layoutGroup":"nieuw","hasBath":false,"style":"Biophilic / Natuurlijke Spa","styleFamily":"Biophilic Spa","title":"Alternatief 04 — Biophilic Spa met Salie & Teak","summary":"Natuurlijke spa-variant op indeling N1 met handgevormde saliegroene tegels, warm geolied teakhout, zijwaartse douche-inloop en verzonken plantenbakjes onder het dakraam.","image":"assets/brainstorm/alt-04-n1b-biophilic-spa.jpg","bathShower":"Royale walk-in regendouche 113 × 125 cm met open zij-instap (geen bad)","vanity":"115 cm geolied teakhouten meubel + matte crème-zand wastafel (Muur 1)","hardware":"Geborsteld nikkel (warme kalkvriendelijke zilvertoon)","heating":"Vloerverwarming doorgetrokken in douche + spiegelverwarming + stille ventilator","highlights":["Vast 68 cm doucheglas stopt vóór dakhelling: standaard 205 cm glas past zonder schuin slijpwerk","Verzonken RVS/teak lekbakjes voor vochtminnende varens in het dakraamlicht","Verticale teaklatten met LED-strijklicht trekken de blik omhoog naar 245 cm"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N1</strong> — alleen ruime inloopdouche, geen bad)</td></tr><tr><td><strong>Stijl</strong></td><td>Biophilic / Natuurlijke Spa</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Royale walk-in regendouche (<code>113 × 125 cm</code>) in hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede lavabo (<code>115 cm</code>) op zwevend teakhouten meubel (Muur 1)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld nikkel (warme zilvertoon, zeer kalkvriendelijk)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Zachte saliegroene handgevormde tegels + zandkleurige <code>60 × 120 cm</code> natuursteenlook</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + spiegelverwarming + stille plafondventilator (<code>~20 dB</code>)</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Biophilic Spa onder het Schuine Dak (N1-B)</strong><br />Een serene, natuurlijke badkamer zonder bad waarin de royale inloopdouche en het brede teakhouten wastafelmeubel samen op de hoge achterwand (Muur 1) zijn geconcentreerd, zodat de volledige stahoogte optimaal wordt benut. Onder het dakraam en het lage knieschot (Muur 4 &amp; Muur 2) vloeit de ruimte over in een doorlopend L-vormig maatwerkmeubel met spa-zitbank, diepe laden en vochtminnend groen.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<p><em>(Sluitende indeling langs Muur 1 van <code>324,5 cm</code>: <code>96,5 cm</code> deurzone + <code>115 cm</code> meubel + <code>113 cm</code> inloopdouche = <code>324,5 cm</code>.)</em></p>\n<ul class=\"fiche-list\"><li><strong>Deurzone (Muur 1, links tegen Muur 2):</strong> <code>0 – 96,5 cm</code> vanaf Muur 2, draait naar buiten open.</li><li><strong>Enkele brede lavabo (Muur 1, midden):</strong> <code>96,5 – 211,5 cm</code> (<code>115 cm</code> breed × <code>48 cm</code> diep, bovenzijde ca. <code>88–90 cm</code>). Gebruiker staat op <code>x = 50..85 cm</code> bij <strong><code>245 tot 221 cm</code></strong> stahoogte.</li><li><strong>Ruime inloopdouche (hoek Muur 1/3):</strong> <code>211,5 – 324,5 cm</code> (<code>113 × 125 cm</code> diep langs Muur 3).<ul><li><strong>Stahoogte-check douche:</strong> Douchekop hangt in de vlakke zone (<code>x = 0..61,6 cm</code>, <strong><code>245 cm</code></strong> hoog). Het vaste glazen scherm (<code>68 cm</code> diep, <code>x = 0..68 cm</code>) blijft op <code>x = 68 cm</code> onder <code>238 cm</code> dakhoogte — standaard <code>205 cm</code> glas past zonder schuin slijpwerk. Via de zijwaartse inloop (<code>x = 68..125 cm</code>) stap je op <code>x = 70–105 cm</code> altijd met <strong><code>200–236 cm</code></strong> hoogte binnen.</li></ul></li><li><strong>Doorlopend L-vormig laag maatwerkmeubel (Muur 4 &amp; Muur 2):</strong><ul><li><strong>Muur 4 (<code>324,5 cm</code> breed × <code>50 cm</code> diep, <code>x = 190..240 cm</code>):</strong> Laag knieschotmeubel (<code>55–58 cm</code> hoog) met centraal onder het dakraam (<code>115–205 cm</code>) een verdiepte <strong>spa-zitbank (<code>90 cm</code> breed, <code>44 cm</code> hoog)</strong>, en richting Muur 3 een geïntegreerde wasmandkast (tussen douche op <code>x = 125 cm</code> en meubel op <code>x = 190 cm</code> blijft <code>65 cm</code> vrije loopruimte).</li><li><strong>Muur 2 (<code>x = 130..240 cm</code>, <code>110 × 42 cm</code>):</strong> Stopt op <code>130 cm</code> vanaf Muur 1 zodat direct achter de deur een obstakelvrije entreezone blijft.</li></ul></li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden:</strong> Zachte <strong>saliegroene handgevormde matte wandtegels</strong> (<code>ca. 7,5 × 15 cm</code>, verticaal gestapeld met warm-greige voeg) achter de wastafel en als spa-accent, gecombineerd met <strong>warm zand-greige microcement/tadelakt</strong> op de overige wanden en het schuine dakvlak (geen spierwit).</li><li><strong>Vloer &amp; douchewanden:</strong> Grootformaat (<code>60 × 120 cm</code>) <strong>lichte zandkleurige natuursteenlook</strong> keramische tegels (kalksteen/travertin-effect, matte R10/R11), drempelloos doorgelegd in de douche met een geïntegreerde draingoot.</li><li><strong>Meubels:</strong> Warm geolied massief <strong>teakhout</strong> (natuurlijk vochtbestendig met matte hardwaxolie) + verticale <strong>teakhouten lattenaccenten</strong> met geïntegreerde LED naast de spiegel.</li><li><strong>Lavabo:</strong> Enkele brede <code>115 cm</code> wastafel in mat warm-crème/zandkleurig solid surface of steenkeramiek.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> <strong>Geborsteld nikkel</strong> voor wandkraan, regendouche + handdouche, draingootrooster en slank U-profiel/stabilisatiestang langs het <code>8 mm</code> antikalk-glas (geen zwart).</li><li><strong>Verlichting (2700K):</strong> Organische spiegel met backlight-LED, 4 verdiepte IP65-spots in de vlakke plafondstrook, verticale LED achter de teaklatten, verlichte douchenis en plintverlichting.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming over de hele ruimte inclusief de inloopdouche, spiegelverwarming, stille vochtgestuurde plafondventilator (<code>ca. 20 dB</code>) boven de douche en optioneel een compacte handdoekverwarmer in geborsteld nikkel op Muur 3 (<code>x ≈ 140..180 cm</code>).</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Zijwaartse inloop onder <code>200+ cm</code> stahoogte:</strong> Doordat het vaste glas stopt op <code>x = 68 cm</code>, is geen schuin afgeslepen doucheglas nodig en blijft de inloop royaal en hoog.</li><li><strong>Dakraam-plantenzone met geïntegreerde lekbakjes:</strong> Verzonken teakhouten/RVS-lekbakjes in de lage schappen onder het dakraam houden het hout droog tijdens het water geven.</li><li><strong>Verborgen knieschot-lades &amp; geventileerde wasmandlade:</strong> Diepe push-to-open laden (<code>45 cm</code> diep) onder Muur 4 benutten de <code>60 cm</code> knieschotzone ergonomisch.</li><li><strong>Optische hoogte via verticale teaklatten &amp; strijklicht:</strong> Trekt het oog omhoog naar het <code>245 cm</code> vlakke plafond.</li><li><strong>Volledig kalkarme selectie:</strong> Geborsteld nikkel, matte natuursteenlook en gecoat helder glas maskeren hard-waterdruppels effectief.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><strong>Planten:</strong> Krulvaren (<em>Nephrolepis</em>), hertshoornvaren, hangende <em>Epipremnum</em> en een lepelplant (<em>Spathiphyllum</em>) in matte zandkleurige keramieken potten in het dakraamlicht.</li><li><strong>Textiel &amp; detail:</strong> Wafelkatoen handdoeken in licht zand, havermout en gedempt salie; bouclé zitkussen op de bank; zandkleurige stenen zeepdispenser met geborsteld nikkel pompje en een los teakhouten vlonder bij de douche-uitstap.</li></ul>"},{"id":"05","code":"N2-A","layoutGroup":"nieuw","hasBath":true,"style":"Warm Mediterraan / Tadelakt","styleFamily":"Mediterraan","title":"Alternatief 05 — Tadelakt & Dwarsbad onder het Dakraam","summary":"Nieuwe indeling (N2): aparte hoge walk-in douche (100 × 110 cm) in hoek Muur 1/3, dwars ingebouwd ligbad recht onder het dakraam langs Muur 4 en royale 116 cm middenzone.","image":"assets/brainstorm/alt-05-n2a-mediterraan.jpg","bathShower":"Dwars inbouwbad 175 × 78 cm onder dakraam + aparte inloopdouche 100 × 110 cm","vanity":"115 cm naturel eiken lattenmeubel + warme solid surface lavabo (Muur 1)","hardware":"Geborsteld brons PVD + wand-inbouw kraanwerk","heating":"Vloerverwarming + geborsteld bronzen handdoekradiator (Muur 2) + optioneel IR-plafondpaneel","highlights":["Dakraam-uitsparing fungeert als extra hoge 'badkoepel' boven het hoofdeinde","Organisch afgeronde tadelakt-nissen zonder metalen profielen of kalkaanslagranden","145 cm eiken knieschotbank naast bad met verborgen voorraad- en handdoeklades"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N2</strong> — dwarsbad onder dakraam + aparte inloopdouche)</td></tr><tr><td><strong>Stijl</strong></td><td>Warm Mediterraan / Tadelakt</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Dwars inbouwbad (<code>175 × 78 cm</code>) onder Muur 4/dakraam + aparte inloopdouche (<code>100 × 110 cm</code>) in hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede lavabo (<code>115 cm</code>) op Muur 1 naast de deur</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld brons / champagne-brons PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Naadloos warm zand-/terracotta-greige tadelakt + grootformaat kalksteenlook vloer</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + bronzen handdoekradiator (Muur 2) + optioneel IR-plafondpaneel + stille plafondafzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Zonnige Tadelakt-oase met Dwarsbad onder de Sterren (N2-A)</strong><br />Dit ontwerp benut de asymmetrische dakgeometrie maximaal door de aparte inloopdouche volledig in de hoge rechte hoek (<code>195–245 cm</code>) te plaatsen en het dwarsliggende ligbad onder het knieschot en recht onder het dakraam te verankeren. Warme zand- en terracotta-greige tadelaktwanden, naturel eiken maatwerk en kalkvriendelijk geborsteld brons creëren een serene mediterrane wellnessruimte met een opvallend royale centrale loopzone (<code>116 × 224 cm</code>).</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<p><em>(Oorsprong: <code>x = 0</code> Muur 1 → <code>240 cm</code> Muur 4; <code>y = 0</code> Muur 2 → <code>324,5 cm</code> Muur 3.)</em></p>\n<ul class=\"fiche-list\"><li><strong>Deurzone (Muur 1 × Muur 2 — vast):</strong> <code>y = 0..96,5 cm</code>, naar buiten draaiend.</li><li><strong>Enkele brede lavabo &amp; spiegel (Muur 1, midden):</strong><br /><code>y = 103..218 cm</code> (<code>115 × 46 cm</code>), met <code>6,5 cm</code> speling naar het deurkozijn en <code>6,5 cm</code> naar het doucheglas. Geheel onder het vlakke <code>245 cm</code> plafond (stahoogte voor de lavabo: <strong><code>245–215,5 cm</code></strong>).</li><li><strong>Aparte inloopregendouche (hoge rechterhoek Muur 1 × Muur 3):</strong><br /><code>y = 224,5..324,5 cm</code> (<code>100 cm</code> breed) × <code>x = 0..110 cm</code> (<code>110 cm</code> diep), met vaste glaswand op <code>y = 224,5 cm</code> en ca. <code>65 cm</code> ruime instap aan de voorzijde.<ul><li><strong>Stahoogte-check douche:</strong> Douchekop op <code>x = 45 cm</code> onder <strong><code>245 cm</code></strong> vlak plafond; op <code>x = 105 cm</code> nog <strong><code>200 cm</code></strong> en op <code>x = 110 cm</code> <strong><code>194,8 cm</code></strong>.</li></ul></li><li><strong>Dwarsliggend ingebouwd ligbad onder dakraam (Muur 4, midden-rechts):</strong><br /><code>y = 145..324,5 cm</code> (bad <code>175 × 78 cm</code>, hoogte <code>52 cm</code>), diepte <code>x = 162..240 cm</code>. Hoofdzijde links (<code>y ≈ 155–185 cm</code>), precies onder het <code>70 × 90 cm</code> dakraam!<ul><li><strong>Stahoogte-check bad:</strong> Boven voorrand (<code>x = 162 cm</code>) is de dakhoogte <code>140,9 cm</code>, plus de extra kijk-/hoofdruimte van de dakraam-uitsparing (<code>153 cm+</code> vanaf <code>x = 150 cm</code>). Tussen douche en bad blijft <code>52–85 cm</code> instapruimte.</li></ul></li><li><strong>Lage ladekast &amp; handdoekenbank op maat (Muur 4, links richting Muur 2):</strong><br /><code>y = 0..145 cm</code> (<code>145 × 58 cm</code>, hoogte tot <code>60 cm</code> knieschot / <code>48 cm</code> zitvlak naast bad), terwijl in het midden van de badkamer een open loopzone van <strong><code>116 × 224,5 cm</code></strong> vrij blijft.</li><li><strong>Handdoekradiator (Muur 2):</strong> Op <code>x = 35..95 cm</code> (plafondhoogte <code>210–245 cm</code>), binnen direct bereik van douche en bad.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden:</strong> Waterdicht, naadloos <strong>tadelakt</strong> in een warme zand- tot lichte terracotta-greige tint (geen spierwit, geen cementvoegen waar kalk aan hecht).</li><li><strong>Vloer:</strong> Grootformaat matte keramische <strong>kalksteen-/travertinlook tegels</strong> (<code>90 × 90 cm</code> of <code>60 × 120 cm</code>, R10/R11 in de douche met sleufgoot langs Muur 3).</li><li><strong>Meubels:</strong> Naturel geolied eiken maatwerk (zwevend <code>115 cm</code> lattenfront-meubel op Muur 1 + doorgetrokken <code>145 cm</code> knieschotbank op Muur 4).</li><li><strong>Lavabo &amp; ligbad:</strong> Geïntegreerde lavabo (<code>115 cm</code>) en inbouwbad (<code>175 × 78 cm</code>) in mat warm crème/off-white solid surface, omkleed met zandkleurig tadelakt.</li><li><strong>Kranen, douche &amp; profielen (kalkvriendelijk):</strong> <strong>Geborsteld brons</strong> (inbouw-wandkraan bij lavabo, inbouw-regendouche Ø 25–30 cm + handdouche, inbouw-badkraan, slanke bronzen U-profielen voor <code>10 mm</code> antikalk-glas).</li><li><strong>Verlichting (2700K):</strong> 4 trimless IP65-plafondspots, indirect verlichte organisch afgeronde spiegel en zacht afgeronde verzonken tadelakt-nissen met warm strijklicht.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming door de gehele ruimte, slanke geborsteld bronzen handdoekradiator op Muur 2, optioneel vlak meegespoten IR-plafondpaneel in de <code>245 cm</code> zone, en stille vochtgestuurde plafondafzuiging boven de douche.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Zacht afgeronde verzonken tadelakt-nissen:</strong> Organisch uitgevormde nissen bij douche, bad en bank zonder metalen tegelstrippen of hoekkitnaden.</li><li><strong>Dakraam-uitsparing als 'badkoepel':</strong> Liggend in het dwarsbad kijk je recht door het dakraam omhoog en profiteer je van extra hoofdruimte bij het opstaan.</li><li><strong>Maatwerk 'step-down' meubel onder knieschot:</strong> <code>145 cm</code> breed eiken meubel met diepe voorraadlades en een <code>48 cm</code> hoog zit-/handdoekenvak pal naast het bad.</li><li><strong>Drempelloos en wand-inbouw kraanwerk:</strong> Vermijdt staand water rondom kraanvoeten en rubbers, ideaal tegen kalkaanslag bij hard water.</li><li><strong>Anticondens spiegelverwarming + ondiepe sifonlade:</strong> Volledige bovenste lade bruikbaar ondanks centrale waskom.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><strong>Textiel:</strong> Wafelkatoen en linnen handdoeken in gedempt terracotta, warm zand en olijfgroen.</li><li><strong>Planten &amp; styling:</strong> Krulvaren (<em>Nephrolepis</em>) op de lichte rand bij het dakraam, amberglazen zeepdispensers met geborsteld bronzen pompjes op een travertin tray, en een cederhout/vijgenblad geurkaars in de verzonken badnis.</li></ul>"},{"id":"06","code":"N2-B","layoutGroup":"nieuw","hasBath":true,"style":"Industrieel (warm & kalkvriendelijk)","styleFamily":"Industrieel","title":"Alternatief 06 — Warm Industrieel in Betonlook & RVS","summary":"Industriële variant op N2 met warme licht-/middengrijze betonlook tegels, robuust geolied eiken en geborsteld RVS steel-look profielen.","image":"assets/brainstorm/alt-06-n2b-industrieel.jpg","bathShower":"Dwars inbouwbad 175 × 78 cm onder Muur 4 + aparte walk-in douche 100 × 110 cm hoek Muur 1/3","vanity":"115 cm robuust geolied eiken meubel + mat warm-lichtgrijze lavabo (Muur 1)","hardware":"Geborsteld RVS 316L / nikkel (incl. steel-look glasroeden, geen zwart)","heating":"Elektrische vloerverwarming + verticale RVS radiator (Muur 2) + stille afzuiging","highlights":["Schuin afgeschuinde RVS steel-look douchewand + 15 cm scharnierend spatpaneel","Verlichte 10 cm knieschot-richel tussen 50 cm badrand en 60 cm knieschot","Diepe 55 cm uittreklades in de 145 cm eiken knieschotbank"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> Deuren, één enkel schuin dakvlak en materiaalkeuze kloppen; het knieschot onder het dakraam toont optisch iets hoger (~80 cm) dan <code>60 cm</code> en het bad ligt in de lengterichting langs de lage wand.</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N2</strong> — dwarsbad onder dakraam + aparte inloopdouche)</td></tr><tr><td><strong>Stijl</strong></td><td>Industrieel (warm &amp; kalkvriendelijk vertaald, geen matzwart)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Dwars inbouwbad (<code>175 × 78 cm</code>) onder Muur 4 + aparte walk-in douche (<code>100 × 110 cm</code>) hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede lavabo (<code>115 cm</code>) in mat warm-lichtgrijs solid surface (Muur 1)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS / geborsteld nikkel (incl. slanke smeedijzer-look glasroeden)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Matte licht-/middengrijze betonlook tegels (<code>90 × 90</code> / <code>60 × 120 cm</code>, R10) + warm zandgrijze microcement plafond</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Elektrische vloerverwarming + verticale RVS handdoekradiator (Muur 2) + stille mechanische afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 06 (N2-B): Warm Industrieel onder één Schuin Dak</strong><br />Dit ontwerp vertaalt de industriële stijl naar een lichte, kalkvriendelijke en aangenaam warme badkamer van <code>324,5 × 240 cm</code>. Door licht- tot middengrijze matte betonlook tegels te combineren met robuust geolied eikenhout en slanke „smeedijzer-look” profielen en kranen in geborsteld RVS (zonder enig matzwart of spierwit), blijft de ruimte optisch ruim, warm en vrij van zichtbare kalkaanslag.</p>\n<h3>2. Indeling &amp; maatvoering (Indeling N2)</h3>\n<ul class=\"fiche-list\"><li><strong>Deur (vast punt — Muur 1 links, <code>0 – 96,5 cm</code> vanaf Muur 2):</strong> Draait naar buiten open onder <code>245 cm</code> vlak plafond.</li><li><strong>Enkele brede lavabo + meubel (<code>115 cm</code> — Muur 1 midden, <code>104 – 219 cm</code>):</strong> Zwevend in geolied eiken, <code>46 cm</code> diep, stahoogte <strong><code>245–205 cm</code></strong>.</li><li><strong>Aparte walk-in regendouche (<code>100 × 110 cm</code> — hoek Muur 1/3):</strong> Vlakke vloer met geïntegreerde RVS-goot; <code>95 cm</code> vaste steel-look glaswand in geborsteld RVS + <code>15 cm</code> scharnierend spatpaneel geeft <code>67 cm</code> instap naast de badrand. Stahoogte <strong><code>245–195 cm</code></strong>.</li><li><strong>Dwarsliggend inbouwbad (<code>175 × 78 cm</code>, hoogte <code>50 cm</code> — Muur 4 rechts):</strong> Strak tegen het <code>60 cm</code> knieschot recht onder het dakraam (<code>y ≈ 120–193 cm</code>), slechts <code>10 cm</code> onder de dakvoet.</li><li><strong>Lage ladekast / zitbank (<code>145 × 55 × 55–60 cm</code> — Muur 4 links):</strong> 3 brede push-to-open eiken lades onder een massief blad langs het <code>60 cm</code> knieschot.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Matte betonlook porcellanato tegels (<code>90 × 90</code> / <code>60 × 120 cm</code>, R10) in warm licht-/middengrijs met toon-op-toon voegen (<code>2 mm</code>), en lichtere warm zandgrijze microcement op het schuine dakvlak.</li><li><strong>Meubels:</strong> Robuust geolied eikenhout met slanke geborsteld RVS accentlijsten.</li><li><strong>Lavabo &amp; bad:</strong> Mat warm-lichtgrijs solid surface lavabo (<code>115 cm</code>) + mat warm off-white inbouwbad in betonlook ombouw.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld RVS (<code>316L</code>) / geborsteld nikkel voor alle inbouwkranen en voor de <code>18 mm</code> steel-look glasroeden (<code>8 mm</code> antikalk-glas).</li><li><strong>Verlichting (2700K):</strong> 4 dimbare IP65-spots in het vlakke plafond, backlight-spiegel met RVS-kader, nis-LED en onderbouw-LED.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming, verticale RVS handdoekradiator op Muur 2 (<code>x = 15–65 cm</code>) en vochtsensor-afzuiging in het vlakke plafond.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Schuin afgeschuinde RVS „steel-look” douchewand + <code>15 cm</code> scharnierend spatpaneel:</strong> Volgt de <code>46°</code> dakhelling tot <code>195 cm</code> en geeft een brede instap naar het bad.</li><li><strong>Diepe <code>55 cm</code> ladekast onder knieschot + klapnis bij voeteneinde:</strong> Benut de lage driehoek volledig zonder diep bukken.</li><li><strong>Verlichte <code>10 cm</code> knieschot-richel boven de badrand:</strong> Tussen <code>50 cm</code> badrand en <code>60 cm</code> knieschot een spatwaterdichte afzetrichel met indirect LED-licht.</li><li><strong>Inbouw-wastafelkraan + uitschuifbare handdoekstang</strong> in de <code>5,5 cm</code> voeg tussen meubel en glas.</li><li><strong>Spiegelverwarming &amp; betegelde inbouwnis</strong> in de <code>10 cm</code> voorzetwand op Muur 1.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><strong>Textiel &amp; groen:</strong> Wafel- en linnenmix handdoeken in olijf-/saliegrijs, zandbeige en taupe; <em>Asplenium</em> varen en eucalyptustak op de verlichte knieschotbank; rookgrijze/amber zeepdispensers met RVS pompje en eiken badplank.</li></ul>","imageNote":"Gecorrigeerd (deur op achterwand + één dakvlak)"},{"id":"07","code":"H2-A","layoutGroup":"huidig","hasBath":true,"style":"Zacht Minimalistisch / Tone-on-tone","styleFamily":"Minimalistisch","title":"Alternatief 07 — Zacht Minimalistisch & Slimme Nis-indeling","summary":"Herziene huidige indeling (H2) met 100 cm lavabo, slanke 40 cm kamerhoge linnenkast tussen lavabo en bad, en een doorlopend 50 cm hoog ladevolume onder het 60 cm knieschot.","image":"assets/brainstorm/alt-07-h2a-minimalistisch.jpg","bathShower":"Inbouwbad 170 × 75 cm (50 cm hoog) + regendouche (Muur 3) met daklijn-glasscherm","vanity":"100 cm greeploos zand-beige meubel + 40 cm kamerhoge linnenkast (Muur 1)","hardware":"Geborsteld RVS / inox (geen zwart, geen spierwit)","heating":"Vloerverwarming + verticale RVS handdoekradiator bij deur (Muur 2) + mechanische afzuiging","highlights":["Doorlopende 50 cm horizontale lijn van badplateau naar knieschot-ladekast","40 cm tussenkast met open eiken accentnis scheidt droge en natte zone","Vrije vloer langs Muur 2 met twee ondiepe 20 cm zwevende eiken schappen"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> De indeling, materialen, <code>40 cm</code> nis-linnenkast en enkele schuine dakhelling zijn getrouw weergegeven; het knieschot onder het dakraam oogt iets hoger dan <code>60 cm</code>.</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H2</strong> — nis- &amp; hoge linnenkastindeling)</td></tr><tr><td><strong>Stijl</strong></td><td>Zacht Minimalistisch / Tone-on-tone</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Inbouwbad (<code>170 × 75 cm</code>, <code>50 cm</code> hoog) + regendouche (Muur 3) met daklijn-glasscherm</td></tr><tr><td><strong>Lavabo</strong></td><td>Compact-brede enkele lavabo (<code>100 cm</code>) + slanke kamerhoge linnenkast (<code>40 cm</code>) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS / inox (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Tone-on-tone grootformaat warm zand-greige tegels (<code>120 × 120 cm</code>) + naadloos licht zand microcement</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + verticale RVS handdoekradiator bij deur (Muur 2) + stille plafondafzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Zacht Minimalistisch Tone-on-Tone onder één schuin dak (H2-A)</strong><br />Dit ontwerp optimaliseert de vertrouwde badkameropstelling door de volledige <code>245 cm</code> stahoogte langs Muur 1 te benutten voor zowel de wastafelzone (<code>100 cm</code>), een slanke kamerhoge linnen-/nissenkast (<code>40 cm</code>) als de regendouche, terwijl het lage <code>60 cm</code> knieschot (Muur 4) wordt omgevormd tot één doorlopend <code>50 cm</code> hoog ladevolume achter het bad. Warme greige-taupe tinten, grootformaat zandkleurige tegels, voegloos microcement en licht eiken accentnissen zorgen voor rust en weinig onderhoud.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>324,5 cm</code>, vlak plafond <code>245 cm</code> tot <code>x = 61,6 cm</code>):</strong><ul><li><code>y = 0..96,5 cm</code>: Bestaande deur (<code>81 × 200 cm</code> + kozijn), draait naar buiten open.</li><li><code>y = 101,5..201,5 cm</code>: Zwevend wastafelmeubel (<code>100 × 48 cm</code>, hoogte <code>85 cm</code>) met enkele brede lavabo.</li><li><code>y = 201,5..241,5 cm</code>: Slanke kamerhoge linnen-/nissenkast (<code>40 × 48 × 235–245 cm</code>) met open eiken accentnis aan de wastafelzijde en spatvaste rechterwand als steun voor de douchezone.</li><li><code>y = 249,5..324,5 cm</code>: Kopse kant bad (<code>75 cm</code>) + inbouwregendouche (<code>245 → 200 cm</code> stahoogte tot <code>x = 105 cm</code>).</li></ul></li><li><strong>Muur 3 (<code>240 cm</code>):</strong> <code>170 × 75 cm</code> inbouwbad (<code>50 cm</code> hoog) + <code>70 cm</code> diep achterplateau van exact <code>50 cm</code> hoog met verdekte zijlade/sifonluik.</li><li><strong>Muur 4 (<code>60 cm</code> knieschot):</strong> Doorlopende <code>50 cm</code> hoge uittrekbare ladekast (<code>55 cm</code> diep, <code>y = 20..249,5 cm</code>) in het verlengde van het badplateau; het dakraam blijft volledig vrij.</li><li><strong>Muur 2 (<code>240 cm</code>):</strong> Verticale RVS handdoekradiator (<code>45 × 160 cm</code>) bij de deur (<code>x = 15..60 cm</code>) + twee ondiepe zwevende eiken schappen (<code>20 cm</code> diep, <code>x = 75..175 cm</code>), zodat de vloer vrij blijft.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Grootformaat matte <code>120 × 120 cm</code> keramische tegels (R10-B) in warm zand-greige op natte wanden en vloer; iets lichter warm zand microcement op droge wanden en het enkele schuine dakvlak (geen spierwit).</li><li><strong>Meubels:</strong> Mat zandkleurige soft-touch greeploze fronten gecombineerd met warm licht eiken open nissen en schappen.</li><li><strong>Lavabo &amp; bad:</strong> Geïntegreerde enkele waskom in mat warm-offwhite solid surface + strak inbouwbad in warm mat off-white.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld RVS (inox) + <code>8 mm</code> antikalk-glas met schuine bovenlijn parallel aan het dakvlak.</li><li><strong>Verlichting (2700K):</strong> 2 dimbare trimless IP65-spots in het vlakke plafond, indirecte backlight-spiegel + LED-strips in de eiken nis en onder het zwevende meubel.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming + verticale geborsteld RVS radiator op Muur 2 + mechanische vochtsensor-ventilatie bij douchezone.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Doorlopend <code>50 cm</code> plateau-ladekast-concept:</strong> Eén strakke horizontale lijn achter bad en onder het <code>60 cm</code> knieschot met diepe van bovenaf bereikbare lades.</li><li><strong>Maatwerk doucheglas met schuine bovenlijn:</strong> Sluit naadloos aan op de <code>40 cm</code> kast en volgt het dakvlak.</li><li><strong>Micro-nis tussen lavabo en bad:</strong> De <code>40 cm</code> tussenkast scheidt droog van nat en biedt dagelijkse bergruimte op grijphoogte.</li><li><strong>Kalkwerende materiaalkeuze op elk detail:</strong> Geborsteld RVS, mat solid surface en grootformaat tegels met minimale <code>2 mm</code> voeg.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafelhanddoeken in greige, haver en salie; mat taupe keramische zeepdispenser; licht eiken badplank; hangende varen/Epipremnum op het <code>50 cm</code> blad in het dakraamlicht; zeegrasmanden op Muur 2.</li></ul>"},{"id":"08","code":"H2-B","layoutGroup":"huidig","hasBath":true,"style":"Mid-century / Retro-warm","styleFamily":"Mid-century","title":"Alternatief 08 — Warm Walnoot & Zandterrazzo","summary":"Mid-century uitwerking van H2 met afgeronde walnoten meubels, lichte zandterrazzo tegels, 200 cm halfhoge apothekerskast en een verlichte boognis bij het bad.","image":"assets/brainstorm/alt-08-h2b-mid-century.jpg","bathShower":"Inbouwbad 170 × 75 cm + regendouche + wegklapbaar glas + boognis (Muur 3)","vanity":"100 cm afgerond walnoot meubel + 40 × 200 cm halfhoge apothekerskast (Muur 1)","hardware":"Geborsteld messing PVD + ronde backlight spiegel","heating":"Vloerverwarming + slanke verticale handdoekradiator (Muur 2) + stille afzuiging","highlights":["200 cm halfhoge apothekerskast houdt 45 cm bovenlicht vrij richting spiegel","Verzonken boognis (70 × 38 cm) in Muur 3 zonder uitstekende rekjes","Trapsgewijze 16 cm walnoten wandplanken langs de helling op Muur 2"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H2</strong> — nis- &amp; halfhoge apothekerskastindeling)</td></tr><tr><td><strong>Stijl</strong></td><td>Mid-century / Retro-warm</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Inbouwbad (<code>170 × 75 cm</code>, <code>50 cm</code> hoog) + regendouche (Muur 3) + wegklapbaar scherm</td></tr><tr><td><strong>Lavabo</strong></td><td>Afgerond walnoten meubel (<code>100 cm</code>) + halfhoge walnoten apothekerskast (<code>40 × 200 cm</code>) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld messing PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Zandkleurige matte terrazzolook tegels (<code>60 × 120</code> / <code>80 × 80 cm</code>) + warm crème mineraal stucwerk</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + slanke handdoekradiator (Muur 2) + stille plafondafzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 08 (H2-B): Warm Walnoot &amp; Zandterrazzo in Mid-Century Sfeer</strong><br />Dit ontwerp combineert de ruimtelijk logische H2-indeling met een tactiele mid-century vormentaal van afgerond walnoothout, zandkleurige terrazzolook tegels, warm crème stucwerk en kalkvriendelijk geborsteld messing. Zachte bogen, ronde meubelhoeken en een <code>200 cm</code> halfhoge apothekerskast verzachten de asymmetrische daklijn en laten het daglicht diep de ruimte in stromen.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>324,5 cm</code>, vlak plafond <code>245 cm</code> tot <code>x = 61,6 cm</code>):</strong><ul><li><code>y = 0..96,5 cm</code>: Bestaande deur (<code>81 × 200 cm</code> + kozijn), naar buiten draaiend.</li><li><code>y = 99,5..199,5 cm</code>: Afgerond walnoten wastafelmeubel (<code>100 × 48 × 85 cm</code>) met brede zacht-ovale lavabo en ronde spiegel (stahoogte <strong><code>245–210 cm</code></strong>).</li><li><code>y = 203,5..243,5 cm</code>: Slanke halfhoge apothekers-/linnenkast (<code>40 × 42 × 200 cm</code>, uitgelijnd op deurkozijn — erboven blijft <code>45 cm</code> vrij voor licht en lucht).</li><li><code>y = 249,5..324,5 cm</code>: Kopse badzijde + regendouche + wegklapbaar <code>85 cm</code> glasscherm.</li></ul></li><li><strong>Muur 3 (<code>240 cm</code>):</strong> <code>170 × 75 cm</code> inbouwbad (<code>50 cm</code> hoog) met boognis + <code>70 × 75 cm</code> betegeld achterplateau (<code>50 cm</code> hoog). Stahoogte douchezone (<code>x = 0..105 cm</code>): <strong><code>245–200 cm</code></strong>.</li><li><strong>Muur 4 (<code>60 cm</code> knieschot):</strong> Lage walnoten ladekast (<code>204,5 × 48 × 52 cm</code>) in het verlengde van het plateau onder het <code>60 cm</code> knieschot en dakraam.</li><li><strong>Muur 2 (<code>240 cm</code>):</strong> Handdoekradiator (<code>x = 45..95 cm</code>) + drie trapsgewijze ondiepe (<code>16 cm</code>) afgeronde walnoten wandplanken (<code>x = 105..205 cm</code>).</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Lichte <strong>zandkleurige matte terrazzolook</strong> porcellanato tegels (geen spierwit) op vloer, bad en spatwanden, gecombineerd met warm crème-ecru mineraal stucwerk op droge wanden en het enkele schuine dakvlak.</li><li><strong>Meubels:</strong> Warm geolied/matgelakt <strong>walnoothout</strong> met afgeronde verticale buitenhoeken (R60–R80 mm).</li><li><strong>Lavabo &amp; bad:</strong> Zacht-afgeronde keramische lavabo in warm off-white/ivoor + <code>170 × 75 cm</code> inbouwbad in warm off-white.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> PVD <strong>geborsteld messing</strong> (wandinbouwkraan, thermostatische regendouche + handdouche, scharnieren van <code>8 mm</code> antikalk-glas, spiegelrand).</li><li><strong>Verlichting (2700K):</strong> Backlight-LED achter de ronde spiegel, warmwitte LED-strip in de verzonken boognis, 3 warm-dim IP65-plafondspots en plint-LED.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming + verticale champagne/messing handdoekradiator op Muur 2 + stille vochtsensor-afzuiging in vlak plafond.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Doorlopend <code>50 cm</code> badplateau naar <code>52 cm</code> knieschot-ladekast:</strong> Ruim <code>2 meter</code> bereikbare bergruimte onder de laagste dakzone.</li><li><strong>Halfhoge ‘ademende’ apothekerskast (<code>200 cm</code>):</strong> Voorkomt een kokergevoel en laat dakraamlicht doorstromen tot boven de spiegel.</li><li><strong>Verzonken boognis in Muur 3 (<code>70 × 38 cm</code>):</strong> Vervangt uitstekende rekjes in de douche/badzone.</li><li><strong>Wegklapbaar antikalk-badscherm:</strong> Maximale openheid na het douchen.</li><li><strong>Trapsgewijze daklijn-schappen op Muur 2:</strong> Nuttige <code>16 cm</code> aflegruimte onder de <code>46°</code> schuinte.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafel- en ribhanddoeken in terracotta, zandbeige en saliegroen; geribbelde zandkeramieken dispensers met geborsteld messing pompje; varen/Calathea in het dakraamlicht; amberkleurige geurstokjes.</li></ul>"},{"id":"09","code":"N3-A","layoutGroup":"nieuw","hasBath":true,"style":"Japandi (klei-beige & essen)","styleFamily":"Japandi","title":"Alternatief 09 — Japandi met Compact Bad onder Helling & Douche Hoek","summary":"Nieuwe indeling (N3): vrije entree achter de deur, compact 160 × 72 cm ligbad langs Muur 2 onder de helling, 115 cm lavabo midden op Muur 1 en 113 × 115 cm douche in hoek Muur 1/3.","image":"assets/brainstorm/alt-09-n3a-japandi.jpg","bathShower":"Compact inbouwbad 160 × 72 cm (Muur 2) + walk-in regendouche 113 × 115 cm (Muur 1/3)","vanity":"115 cm licht naturel essenhouten lattenmeubel + off-white lavabo (Muur 1 midden)","hardware":"Geborsteld RVS 316 + daklijn-gesneden doucheglas","heating":"Vloerverwarming + compacte RVS radiator (Muur 3) + optioneel IR-paneel in vlak plafond","highlights":["Hoofdeinde bad ligt aan hoge entreezijde (226 cm stahoogte) voor veilig instappen","Doorlopende 252,5 cm Engawa-zitbank & diepe uittreklades langs 60 cm Muur 4","Schuine badnis langs Muur 2 + 10 cm afzetrichel bij voeteneinde"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> De opstelling met bad onder schuin dak links, <code>115 cm</code> lavabo, inloopdouche rechts en voorgrondbankje is helder weergegeven (het schuine dakvlak loopt in de render richting de linkerwand i.p.v. richting de voorwand).</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N3</strong> — compact bad links langs Muur 2 + aparte douche rechts Muur 1/3)</td></tr><tr><td><strong>Stijl</strong></td><td>Japandi (warme klei-beige &amp; essenhout variant)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Compact inbouwbad (<code>160 × 72 cm</code>, <code>50 cm</code> hoog) langs Muur 2 + aparte walk-in douche (<code>113 × 115 cm</code>) hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede lavabo (<code>115 cm</code>) op zwevend essenhouten lattenmeubel (Muur 1 midden)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS 316 (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Warme klei-beige microcement + matte greige travertinlook (<code>60 × 120 cm</code>) + zandkleurige vloer</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + compacte RVS handdoekradiator (Muur 3) + optioneel IR-plafondpaneel + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 09 (N3-A): Japandi Serenity — Compact Ligbad onder de Helling &amp; Royale Inloopdouche in de Hoge Hoek</strong><br />Door het compacte ligbad (<code>160 × 72 cm</code>) langs Muur 2 onder de dakhelling te plaatsen met het hoofdeinde aan de hoge entreezijde (<code>~226 cm</code>), blijft de volledige <code>245 cm</code> achterwand vrij voor een open entree, een brede enkele lavabo en een volwaardige inloopregendouche. Warme klei-beige microcement, licht naturel essenhout en geborsteld RVS zorgen voor tijdloze rust.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Vrije entreezone achter de deur (Muur 1 links):</strong> <code>x = 0..80 cm</code>, <code>y = 0..96,5 cm</code> volledig vrij onder <code>245 → 226 cm</code> hoogte.</li><li><strong>Compact inbouwligbad (Muur 2 links, <code>x = 80..240 cm</code>, <code>y = 0..72 cm</code>):</strong> <code>160 × 72 cm</code>, hoogte <code>50 cm</code>. Hoofdeinde bij <code>x = 80 cm</code> (<code>~226 cm</code> hoog, <code>200 cm</code> op <code>x = 105 cm</code>) voor moeiteloos in-/uitstappen en zitten; voeteneinde sluit aan op het <code>60 cm</code> knieschot.</li><li><strong>Enkele brede lavabo (Muur 1 midden, <code>y = 96,5..211,5 cm</code>):</strong> <code>115 × 46 cm</code> zwevend meubel onder <code>245 cm</code> vlak plafond (stahoogte voor lavabo <strong><code>245–205 cm</code></strong>).</li><li><strong>Royale inloopregendouche (hoek Muur 1/3, <code>y = 211,5..324,5 cm</code>, <code>x = 0..115 cm</code>):</strong> <code>113 × 115 cm</code> met daklijn-glaswand op <code>y = 211,5 cm</code> en <code>50 cm</code> spatpaneel (<code>63 cm</code> instap). Stahoogte <strong><code>245–190 cm</code></strong>.</li><li><strong>Doorlopend laag knieschotmeubel &amp; zitbank (Muur 4, <code>y = 72..324,5 cm</code>):</strong> <code>252,5 × 50 cm</code> (<code>55–58 cm</code> hoog, verlaagd tot <code>45 cm</code> zitbank onder het dakraam).</li><li><strong>Handdoekverwarmer (Muur 3, <code>x = 130..175 cm</code>):</strong> Compact model (<code>45 × 85 cm</code>) onder de schuine daklijn (<code>174 → 127 cm</code>).</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Warme klei-beige microcement op droge wanden en badombouw, grootformaat matte greige travertinlook tegels (<code>60 × 120 cm</code>) in douche en achter bad, en zandkleurige antislip vloertegels (R10/B) met geïntegreerde RVS-douchegoot.</li><li><strong>Meubels:</strong> Licht naturel gelakt essenhout met verticale latjes en gefreesde greeplijsten.</li><li><strong>Lavabo &amp; bad:</strong> Mat warm-offwhite solid surface lavabo (<code>115 cm</code>) + compact ligbad (<code>160 × 72 cm</code>).</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld RVS (316) + helder antikalk-glas zonder zwarte accenten.</li><li><strong>Verlichting (2700K):</strong> 3 IP65-inbouwspots in vlak plafond, indirecte backlight-spiegel, schuine badnis-LED en plint-LED.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming, compacte RVS handdoekradiator op Muur 3, optioneel ultra-slank klei-beige IR-paneel in het vlakke plafond en stille vochtgestuurde afzuiging.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Schuine badnis langs hoofdeinde + <code>10 cm</code> richel aan Muur 4:</strong> Extra opbergplek zonder krapte.</li><li><strong>Diepe uittreklades langs volledige <code>60 cm</code> knieschotlijn:</strong> Geen bukken onder de schuinte.</li><li><strong>Geïntegreerde 'Engawa'-zitbank onder het dakraam:</strong> Verlaagd zitgedeelte (<code>45 cm</code>) in het daglicht.</li><li><strong>Half-verzonken spiegelkast (optioneel) in de <code>245 cm</code> zone:</strong> Houdt het werkblad leeg.</li><li><strong>Schuin meegesneden doucheglas:</strong> Volgt exact de <code>46°</code>-dakhelling tot <code>190 cm</code>.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafelhanddoeken in ecru, havermout en gedempt saliegroen; aardewerken zeepdispensers; essenhouten badbrugje; varen (<em>Nephrolepis</em>) op de zonnige bank; zeegras wasmand.</li></ul>"},{"id":"10","code":"N3-B","layoutGroup":"nieuw","hasBath":true,"style":"Modern hotel-chic (zand-calacatta)","styleFamily":"Modern hotel-chic","title":"Alternatief 10 — Hotel-Chic Zand-Calacatta & Notenhout","summary":"Hotel-chic uitvoering van N3 met grootformaat warme zand-calacatta marmerlook tegels, donker notenhout, wandinbouw geborsteld messing en drempelloos glas.","image":"assets/brainstorm/alt-10-n3b-hotel-chic.jpg","bathShower":"Compact inbouwbad 160 × 72 cm (Muur 2) + walk-in douche 113 × 115 cm (Muur 1/3)","vanity":"115 cm zwevend donker notenhouten meubel + off-white lavabo (Muur 1 midden)","hardware":"Geborsteld messing PVD + volledig wandinbouw kraanwerk","heating":"Vloerverwarming + geborsteld messing handdoekstangen (Muur 3) + spiegelverwarming","highlights":["Naadloze horizontale overgang van 50 cm badrand naar 58 cm knieschotbank","Drempelloos doucheglas direct in vloervoeg zonder kalkgevoelige strip","Uitneembaar bouclé-aankleedkussen op de knieschotbank in dakraamlicht"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> Sfeer, materialen, schuin geslepen doucheglas en verlaagde dakhelling kloppen fraai (in de impressie is het bad onder de lage zijde gespiegeld t.o.v. de wastafelwand).</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N3</strong> — compact bad links langs Muur 2 + aparte douche rechts Muur 1/3)</td></tr><tr><td><strong>Stijl</strong></td><td>Modern hotel-chic (aangepast — warm zand-calacatta &amp; geborsteld messing)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Compact inbouwbad (<code>160 × 72 cm</code>, <code>50 cm</code> hoog) langs Muur 2 + aparte walk-in douche (<code>113 × 115 cm</code>) hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td>Enkele brede lavabo (<code>115 cm</code>) op zwevend donker notenhouten meubel (Muur 1 midden)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld messing PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Grootformaat warme zand-calacatta marmerlook tegels (<code>120 × 120</code> / <code>60 × 120 cm</code>, R10/B) + off-white stucwerk</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Elektrische vloerverwarming + geborsteld messing handdoekradiator (Muur 3) + spiegelverwarming + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 10 (N3-B): Modern Hotel-Chic met Zand-Calacatta, Donker Notenhout &amp; Geborsteld Messing</strong><br />Deze uitvoering combineert de logische N3-indeling met een tijdloze hotel-chic afwerking. Grote warme zand-calacatta marmerlook tegels en rijk donker notenhout creëren diepte, terwijl kalkvriendelijk geborsteld messing en indirecte warme LED-verlichting het asymmetrische dakvlak en het lage <code>60 cm</code> knieschot architecturaal benadrukken.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Deur &amp; vrije entreezone (Muur 1 links / Muur 2):</strong> <code>81 × 200 cm</code> deur (totaal <code>96,5 cm</code>) draait naar buiten; <code>x = 0..80 cm</code> langs Muur 2 blijft volledig vrij (<code>245 → 226 cm</code>).</li><li><strong>Enkele brede lavabo (Muur 1 midden, <code>y = 96,5..211,5 cm</code>):</strong> <code>115 × 48 × 85 cm</code> zwevend meubel onder <code>245 cm</code> vlak plafond (stahoogte voor lavabo <strong><code>245–200 cm</code></strong>).</li><li><strong>Aparte walk-in regendouche (hoek Muur 1/3, <code>y = 211,5..324,5 cm</code>, <code>x = 0..115 cm</code>):</strong> <code>113 × 115 cm</code>, stahoogte <strong><code>245–190 cm</code></strong>, glaswand schuin op maat gesneden langs het dakvlak.</li><li><strong>Compact inbouwligbad (Muur 2, <code>x = 80..240 cm</code>, <code>y = 0..72 cm</code>):</strong> <code>160 × 72 cm</code>, <code>50 cm</code> hoog, met instap/hoofdeinde aan de hoge entreezijde (<code>226 → 174 cm</code>) en voeteneinde tegen het <code>60 cm</code> knieschot.</li><li><strong>Lage knieschotkast / zitbank (Muur 4, <code>y = 72..324,5 cm</code>):</strong> <code>252,5 × 45 cm</code>, max <code>58 cm</code> hoog strak onder het <code>60 cm</code> knieschot en pal onder het <code>70 × 90 cm</code> dakraam.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Grootformaat matte/zijdeglans <strong>zand-calacatta marmerlook</strong> tegels (<code>120 × 120 cm</code>, crème-zand met subtiele taupe-goud adering, geen spierwit) op natte wanden en vloer (R10/B met betegelde drain), aangevuld met warm off-white stucwerk op het enkele schuine dakvlak.</li><li><strong>Meubels:</strong> Zwevend wastafelmeubel (<code>115 cm</code>) en <code>58 cm</code> knieschotbank in <strong>warm donker notenhout</strong> met verticale schaduwvoegen.</li><li><strong>Lavabo:</strong> Geïntegreerde enkele brede wastafel in mat warm off-white/crème Solid Surface.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> PVD <strong>geborsteld messing</strong> voor wandinbouwkraan, thermostatische regendouche + handdouche, badkraan op laag plateau en minimalistisch U-profiel voor <code>8 mm</code> antikalk-glas zonder onderdorpel.</li><li><strong>Verlichting (2700K):</strong> Pilvormige spiegel met LED-halo, waterdichte LED-strips in verzonken douchenis en badnis, mini-inbouwspots in geborsteld messing en plint-LED.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming, elektrische handdoekstangen/-radiator in geborsteld messing op Muur 3 (<code>x = 125..165 cm</code>), spiegelverwarming en fluisterstille vochtsensor-ventilatie op <code>245 cm</code>.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Naadloze lijn badrand (<code>50 cm</code>) → knieschotbank (<code>58 cm</code>):</strong> Eén rustige horizontale basis onder het <code>60 cm</code> knieschot.</li><li><strong>Diepe <code>45 cm</code> apothekers-/rolwagens op soft-close geleiders:</strong> Optimaal bereik in de laagste hoek onder Muur 4.</li><li><strong>Drempelloos doucheglas direct in de vloervoeg:</strong> Geen aluminium strip die kalk verzamelt.</li><li><strong>Volledige wandinbouw:</strong> Geen kraanvoeten op horizontale randen.</li><li><strong>Uitneembaar bouclé-aankleedkussen:</strong> Op de knieschotbank onder het dakraam.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Hotelkwaliteit linnen/badstof handdoeken in zandbeige, taupe en off-white; amberglazen dispensers met geborsteld messing pompje op marmeren tray; geborsteld messing wisser; compacte varen/graslelie op de bank onder het dakraam.</li></ul>"},{"id":"11","code":"H3-A","layoutGroup":"huidig","hasBath":true,"style":"Scandinavisch fris (aangepast)","styleFamily":"Scandinavisch","title":"Alternatief 11 — Scandinavisch met Afgerond Bad & Schuine Bergwand","summary":"Huidige opstelling herzien (H3): ruimtebesparend taps ligbad (80→62 cm) langs Muur 3, 125 cm lavabo met half-verzonken spiegelkast en een 46°-maatwerkkast langs Muur 2.","image":"assets/brainstorm/alt-11-h3a-scandinavisch.jpg","bathShower":"Taps/afgerond ligbad 170 × 80→62 cm + regendouche + 90 cm scharnierend glas (Muur 3)","vanity":"125 cm licht berken/essenhout meubel + half-verzonken 125 cm spiegelkast (Muur 1)","hardware":"Geborsteld nikkel (kalkvriendelijk, geen zwart)","heating":"Vloerverwarming + verzonken lamelconvector in 52 cm ombouw onder dakraam","highlights":["Half-verzonken spiegelkast (10 cm in voorzetwand) voor royale berging","8 cm schaduwvoeg tussen 52 cm ombouw en 60 cm knieschot met lichtlijn","46°-maatwerkkast langs Muur 2 met uittrekbaar zitbankje/opstapje"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> Taps bad, half-verzonken spiegelkast, lattenrooster-bank en schuine bergkast zijn helder zichtbaar (in de render is links boven de schuine kast een extra dakhelling meegenomen).</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H3</strong> — taps/afgerond ruimtebesparend bad &amp; schuine bergwand)</td></tr><tr><td><strong>Stijl</strong></td><td>Scandinavisch fris (aangepast — warm roomwit/haver i.p.v. spierwit)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Taps/afgerond ligbad (<code>170 × 80→62 cm</code>, <code>50 cm</code> hoog) + regendouche (Muur 3) + <code>90 cm</code> scharnierend glas</td></tr><tr><td><strong>Lavabo</strong></td><td><code>125 cm</code> brede enkele lavabo + half-verzonken spiegelkast (<code>125 × 18 × 68 cm</code>) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld nikkel (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Warm roomwit/haverkleur matte wandtegels (<code>60 × 120 cm</code>) + zandgrijze vloertegels (R10B) + haver microcement</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + verzonken convector in <code>52 cm</code> ombouw onder dakraam + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>H3-A: Scandinavisch Fris — Ruimtebesparend afgerond bad met schuine maatwerkkast en verlaagde knieschot-ombouw</strong><br />Dit ontwerp combineert een taps/afgerond ruimtebesparend ligbad langs Muur 3 met een doorlopende <code>52 cm</code> hoge ombouw onder het dakraam en een op maat gemaakte <code>46°</code>-wandkast langs Muur 2. Warme haver- en roomwitte tinten, licht berken-/essenhout en kalkvriendelijk geborsteld nikkel zorgen voor een rustige Scandinavische sfeer zonder spierwit of zwart.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>245 cm</code> hoog, vlak plafond tot <code>x = 61,6 cm</code>):</strong> Deur links (<code>y = 0..96,5 cm</code>, draait naar buiten); <code>125 cm</code> wastafelmeubel (<code>y = 102..227 cm</code>, diepte <code>46 cm</code>, hoogte <code>85 cm</code>) met <code>125 × 18 × 68 cm</code> half-verzonken spiegelkast.</li><li><strong>Muur 3 (<code>y = 324,5 cm</code>, <code>x = 0..170 cm</code>):</strong> Taps/afgerond ligbad (<code>170 cm</code> lang, <code>80 cm</code> breed bij Muur 1 → <code>62 cm</code> bij voeteneinde, <code>50 cm</code> hoog) + <code>90 cm</code> scharnierend glasscherm (bovenkant <code>200 cm</code>, ruim onder <code>215,5 cm</code> dakhoogte op <code>x = 90 cm</code>). Regendouche onder <code>245 cm</code> vlak plafond.</li><li><strong>Achter bad &amp; Muur 4 (<code>x = 170..240 cm</code>):</strong> Verlaagde <code>52 cm</code> ombouw onder het <code>60 cm</code> knieschot met verzonken lamelconvector onder het dakraam (<code>y = 115..205 cm</code>) en diepe voorraadlades naast het bad.</li><li><strong>Muur 2 (<code>x = 60..240 cm</code>, <code>y = 0..35 cm</code>):</strong> Schuine maatwerkkast (<code>180 × 35 cm</code>) langs de <code>46°</code>-daklijn met uittrekbaar zitbankje/opstapje bij <code>x = 65..125 cm</code>. Vrije doorgang: <code>209,5</code> tot <code>227,5 cm</code>.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Matte roomwitte/haverkleurige wandtegels (<code>60 × 120 cm</code>, geen spierwit), haver-beige microcement op droge wanden en schuin dak, en zandgrijze R10B vloertegels (<code>60 × 60</code> / <code>75 × 75 cm</code>).</li><li><strong>Meubels:</strong> Licht Scandinavisch berken-/essenhout; blad van <code>52 cm</code> ombouw in warm zand-travertin of mat roomwit Solid Surface.</li><li><strong>Lavabo &amp; bad:</strong> <code>125 cm</code> enkele wastafel in mat warm roomwit Solid Surface + ruimtebesparend afgerond bad in warm roomwit acryl/quaryl.</li><li><strong>Kranen &amp; profielen:</strong> Geborsteld nikkel (krasvast, kalkmaskerend) + <code>90 cm</code> helder antikalk-glas.</li><li><strong>Verlichting &amp; ventilatie:</strong> IP44 spots in vlak plafond, spiegelkastverlichting, indirecte LED onder meubel en in <code>8 cm</code> schaduwvoeg onder knieschot + stille mechanische ventilatie op <code>245 cm</code>.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Half-verzonken spiegelkast (<code>125 × 18 × 68 cm</code>):</strong> <code>10 cm</code> verzonken in voorzetwand voor royale bergruimte zonder vooroversteken.</li><li><strong>Naadloze <code>52 cm</code> ombouw met <code>8 cm</code> schaduwvoeg:</strong> Luchtig detail, lichtlijn én verzonken convector onder het dakraam.</li><li><strong><code>46°</code>-Maatwerkkast met uittrek-bankje:</strong> Maximale benutting van Muur 2 tot in de laagste hoek.</li><li><strong>Taps bad (<code>80 → 62 cm</code>):</strong> Extra instap- en loopruimte precies waar het dak daalt.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafelhanddoeken in havermout, zand en saliegroen; <em>Zamioculcas</em>, nestvaren en <em>Epipremnum</em> onder dakraam; zandkleurige keramische dispensers met nikkel pompje; licht houten badbrugje.</li></ul>"},{"id":"12","code":"H3-B","layoutGroup":"huidig","hasBath":true,"style":"Biophilic / Natuurlijke Spa","styleFamily":"Biophilic Spa","title":"Alternatief 12 — Biophilic Spa met Afgerond Bad & Eucalyptus","summary":"Biophilic variant op H3 met verticale matte olijf-/eucalyptusgroene tegels, zand-travertinlook, gerookt eiken en een verzonken convector-plantenbank onder het dakraam.","image":"assets/brainstorm/alt-12-h3b-biophilic-spa.jpg","bathShower":"Taps/afgerond ligbad 170 × 80→62 cm + regendouche + 90 cm scharnierend glas (Muur 3)","vanity":"125 cm gerookt eiken meubel + half-verzonken spiegelkast (Muur 1)","hardware":"Geborsteld champagne-brons PVD (geen zwart)","heating":"Vloerverwarming + verzonken warmte-afgifte in 52 cm travertinplateau onder dakraam","highlights":["Verticale eucalyptusgroene tegellambrisering + lichte zand-travertinlook","Dakraam-microklimaat met verzonken convector voor tropische planten","Taps bad verruimt de centrale looproute naar 202–220 cm breedte"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> De materialen, verticale eucalyptusgroene tegels, gerookt eiken kastjes en tapsvormig travertinbad kloppen fraai; het camerastandpunt staat vrij recht op Muur 1 waardoor het schuine dak richting Muur 3 afloopt i.p.v. naar voren (hergeneratie wacht op quotareset).</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H3</strong> — taps/afgerond bad &amp; schuine groenvak-kast)</td></tr><tr><td><strong>Stijl</strong></td><td>Biophilic / Natuurlijke Spa</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Taps/afgerond ligbad (<code>170 × 80→62 cm</code>, <code>50 cm</code> hoog) + regendouche (Muur 3) + <code>90 cm</code> scharnierend glas</td></tr><tr><td><strong>Lavabo</strong></td><td><code>125 cm</code> brede enkele lavabo + half-verzonken spiegelkast (<code>125 cm</code>) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld champagne-brons PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Verticale matte olijf-/eucalyptusgroene tegels (<code>6 × 25 cm</code>) + lichte zand-travertinlook tegels (<code>60 × 120 cm</code>)</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + verzonken convector in <code>52 cm</code> travertinplateau onder dakraam + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Biophilic / Natuurlijke Spa (H3-B)</strong><br />Een tactiele badkamer waarin lichte zandkleurige travertinlook tegels, verticale matte olijf-/eucalyptusgroene lambrisering en warm gerookt eikenhout meebewegen met het enkele schuine dak. Het ruimtebesparende tapsvormige bad langs Muur 3, de <code>125 cm</code> brede lavabo op Muur 1 en het doorlopende <code>52 cm</code> plateau onder het <code>60 cm</code> knieschot creëren een onderhoudsarme spa-sfeer.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>245 cm</code> hoog):</strong> Deur links (<code>y = 0..96,5 cm</code>); <code>125 cm</code> zwevend gerookt eiken wastafelmeubel (<code>y = 102..227 cm</code>, diepte <code>48 cm</code>, hoogte <code>85 cm</code>) met half-verzonken <code>125 cm</code> spiegelkast (<code>~8 cm</code> verzonken). Stahoogte <strong><code>245–200 cm</code></strong>.</li><li><strong>Muur 3 (<code>x = 0..170 cm</code>):</strong> Taps/afgerond bad (<code>80 cm</code> bij douche → <code>62 cm</code> bij voeteneinde, <code>50 cm</code> hoog) + regendouche onder vlak <code>245 cm</code> plafond + <code>90 cm</code> scharnierend glas (dakhoogte op <code>x = 90 cm</code> = <code>215,5 cm</code>).</li><li><strong>Achter bad &amp; Muur 4 (<code>x = 170..240 cm</code>):</strong> Doorlopend <code>52 cm</code> hoog travertinplateau onder het <code>60 cm</code> knieschot met uittreklades (<code>45 cm</code> diep) en verzonken warmte-afgifte pal onder het <code>70 × 90 cm</code> dakraam.</li><li><strong>Muur 2 (<code>x = 60..240 cm</code>, <code>y = 0..42 cm</code>):</strong> Schuine maatwerkkast in gerookt eiken met verlicht open groenvak (<code>x = 60..135 cm</code>) en geïntegreerd <code>46 cm</code> zitbankje (<code>x = 135..200 cm</code>). Vrije vloerbreedte centraal: <code>202–220 cm</code>.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Lichte zandkleurige matte travertinlook (<code>60 × 120 cm</code>, R10B) op vloer, badombouw en <code>52 cm</code> plateau; verticale matte olijf-/eucalyptusgroene tegels (<code>6 × 25 cm</code>) op Muur 1 en natte douchehoek; warm zand-beige kalkverf/microcement op schuin dak en droge wanden (geen spierwit).</li><li><strong>Meubels:</strong> Warm gerookt eikenhout met matte 2K-lak.</li><li><strong>Lavabo:</strong> Enkele brede <code>125 cm</code> lavabo in mat zandkleurig solid surface.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld champagne-brons (PVD) voor alle kranen, glasprofielen, regendouche en convectierooster.</li><li><strong>Verlichting (2700K):</strong> 4 kantelbare IP65-spots in vlakke strook, indirecte spiegelkast-LED, LED in open groenvak en onder meubel/plateau.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming + verzonken convector met champagne-brons/eiken rooster in <code>52 cm</code> plateau onder dakraam + stille vochtsensor-ventilatie op <code>245 cm</code>.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Half-verzonken <code>125 cm</code> spiegelkast:</strong> Maximale bergruimte zonder ruimtelijk verlies.</li><li><strong>Dakraam-microklimaat met verzonken convector &amp; plantenbank:</strong> Voorkomt koudeval en biedt ideaal licht/warmte voor tropische spa-planten.</li><li><strong>Naadloze <code>45 cm</code> knieschot-lades op volledige uittrekgeleiders.</strong></li><li><strong>Taps/afgerond bad (<code>80 → 62 cm</code>):</strong> Verruimt de loopzone rond de laagste dakhelft.</li><li><strong>90 cm scharnierend douchescherm:</strong> Klapt weg boven het bad voor open zicht en makkelijk bereik.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><em>Calathea Orbifolia</em>, <em>Nephrolepis</em> krulvaren, <em>Zamioculcas</em> en hangende <em>Scindapsus</em> in zandkleurige potten; linnen/wafel handdoeken in haver, olijf en beige; amberglazen dispensers en gerookt-eiken badplank.</li></ul>","imageNote":"Conceptrender (dakhelling richting Muur 3 i.p.v. Muur 4)"},{"id":"13","code":"H4-A","layoutGroup":"huidig","hasBath":true,"style":"Industrieel (warm & kalkvriendelijk)","styleFamily":"Industrieel","title":"Alternatief 13 — Warm Industrieel met Maxi-Schuifkastenwand","summary":"Huidige opstelling herzien (H4): kamerbrede 46°-schuifkastenwand langs Muur 2 zonder draaicirkel (>210 cm vrij), warme betonlook, 120 cm meubel en asymmetrische IR-spiegel.","image":"assets/brainstorm/alt-13-h4a-industrieel.jpg","bathShower":"Inbouwbad 170 × 75 cm (50 cm) + regendouche + 95 cm RVS steel-look glas (Muur 3)","vanity":"120 cm warm geolied eiken meubel + asymmetrische organische IR-spiegel (Muur 1)","hardware":"Geborsteld RVS 316L (incl. smalle steel-look profielen, geen zwart)","heating":"Vloerverwarming + lage convector in 50 cm plintbank + IR-spiegelverwarming","highlights":["Schuifkastenwand langs Muur 2 (x = 55..240 cm) met wasmand & dubbel stopcontact binnenin","Doorlopende 50 cm horizon langs bad, plateau en Muur 4-plintbank","Verzonken betegelde push-to-open zijklep in 70 cm badplateau"],"ficheHtml":"<p>&gt; <em>Opmerking bij de foto-impressie:</em> Schuifkastenwand met uittrekmanden, asymmetrische spiegel en betonlook bad/douche zijn getrouw weergegeven (in de render oogt het plafond aan beide zijkanten schuin aflopend om alle vier de wanden tegelijk te tonen).</p>\n<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H4</strong> — kamerbrede schuine schuifkastenwand langs Muur 2)</td></tr><tr><td><strong>Stijl</strong></td><td>Industrieel (warm &amp; kalkvriendelijk — geen matzwart, geen spierwit)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Inbouwbad (<code>170 × 75 cm</code>, <code>50 cm</code> hoog) + regendouche (Muur 3) + RVS steel-look glaswand (<code>95 cm</code>)</td></tr><tr><td><strong>Lavabo</strong></td><td><code>120 cm</code> zwevend meubel met enkele brede lavabo + asymmetrische IR-spiegel (Muur 1)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS 316L (incl. slanke RVS steel-look doucheprofielen)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Warme licht-/middengrijze betonlook tegels (<code>90 × 90</code> / <code>60 × 120 cm</code>, R10) + off-white stucwerk</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + lage convector in <code>50 cm</code> plintbank + IR-spiegelverwarming + afzuiging <code>245 cm</code></td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Warm Industriële Zolderbadkamer (H4-A): Maxi-Schuifkastenwand &amp; Organische Contrastlijnen</strong><br />Dit ontwerp combineert een warme industriële uitstraling met maximale opbergruimte via een kamerbrede <code>46°</code>-schuifkastenwand langs Muur 2. Omdat schuifdeuren geen draairuimte vragen, blijft er <code>211,5 cm</code> vrije middenbreedte over, terwijl betonlook tegels, warm geolied eiken en geborsteld RVS voor onderhoudsgemak bij hard water zorgen.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>245 cm</code> hoog):</strong> Deur links (<code>y = 0..96,5 cm</code>); <code>120 cm</code> zwevend meubel (<code>y = 105..225 cm</code>, diepte <code>48 cm</code>, hoogte <code>85 cm</code>) met dubbele lades, enkele brede lavabo en asymmetrische organische IR-spiegel.</li><li><strong>Muur 3 (<code>y = 249,5..324,5 cm</code>):</strong> <code>170 × 75 cm</code> inbouwbad (<code>50 cm</code> hoog) met regendouche onder <code>245 cm</code> plafond, <code>95 cm</code> smalle RVS steel-look glaswand (<code>≥ 200 cm</code> stahoogte tot <code>x = 105 cm</code>), en <code>70 cm</code> diep <code>50 cm</code> hoog betegeld plateau met verzonken push-to-open zijklep.</li><li><strong>Muur 2 (<code>x = 55..240 cm</code>, <code>y = 0..38 cm</code>):</strong> <code>185 × 38 cm</code> maatwerk-schuifkastenwand exact langs de <code>46°</code>-daklijn (<code>245 → 60 cm</code>), met verborgen wasmand, dubbel stopcontact binnenin en uittrekbare manden.</li><li><strong>Muur 4 (<code>y = 38..249,5 cm</code>, <code>x = 205..240 cm</code>):</strong> <code>50 cm</code> hoge en <code>35 cm</code> diepe plintbank/convectorombouw onder het <code>60 cm</code> knieschot en dakraam, exact op één horizon met bad en plateau.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Warme licht-/middengrijze matte betonlook tegels (<code>90 × 90</code> vloer, <code>60 × 120</code> wanden) + warm off-white/zandkleurig stucwerk op het enkele schuine dakvlak.</li><li><strong>Meubels:</strong> Warm geolied eiken (schuifkastenwand en <code>120 cm</code> wastafelmeubel) met verzonken geborsteld RVS rails en greeplijsten.</li><li><strong>Lavabo &amp; bad:</strong> Mat warm off-white/zandkleurig keramiek of solid surface lavabo + inbouwbad in betonlook ombouw.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld RVS (<code>316L</code>) voor alle inbouwkranen en de smalle RVS steel-look douchewand (geen zwart).</li><li><strong>Verlichting (2700K):</strong> 4 dimbare IP65-spots in vlak plafond, indirecte spiegel-halo, bewegingssensor-LED in schuifkast en plint-LED onder meubel en plintbank.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming + lage convector met eiken/RVS-rooster in <code>50 cm</code> plintbank + IR-spiegelverwarming + mechanisch afzuigventiel op <code>245 cm</code>.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Schuine schuifkastenwand zonder draaicirkel (<code>x = 55..240 cm</code>):</strong> Volledige <code>211,5 cm</code> doorloop blijft vrij; binnenin zitten een verborgen wasmand, dubbel stopcontact (voor tandenborstel/föhn) en uittrek-manden in de lage zone.</li><li><strong>Doorlopende <code>50 cm</code> horizon:</strong> Bad, plateau en plintbank langs Muur 4 op exact <code>50 cm</code> onder het <code>60 cm</code> knieschot.</li><li><strong>Verzonken betegelde push-to-open zijklep in het <code>70 cm</code> plateau:</strong> Sifonbereik + voorraad zonder plastic luik.</li><li><strong>Organische spiegel breekt de rechte schuinte.</strong></li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafelhanddoeken in zandbeige, kiezelgrijs en saliegroen; varen/pothos onder dakraam; rook-/amberglazen dispensers met geborsteld RVS pompje; eiken badplankje.</li></ul>"},{"id":"14","code":"H4-B","layoutGroup":"huidig","hasBath":true,"style":"Warm Mediterraan / Tadelakt","styleFamily":"Mediterraan","title":"Alternatief 14 — Mediterraan Tadelakt & Schuine Schuifkast","summary":"Mediterrane uitvoering van H4 met naadloos zandkleurig tadelakt, terracotta-zand zellige-strook achter het 120 cm eiken meubel, geborsteld brons en 46°-schuifkastenwand.","image":"assets/brainstorm/alt-14-h4b-mediterraan.jpg","bathShower":"Inbouwbad 170 × 75 cm (50 cm) + regendouche + 85 cm helder spatscherm (Muur 3)","vanity":"120 cm naturel eiken meubel + zellige accentstrook + organische IR-spiegel (Muur 1)","hardware":"Geborsteld brons PVD + antikalk doucheglas","heating":"Vloerverwarming + geborsteld bronzen handdoekradiator + optioneel IR-spiegel","highlights":["Schuifdeurkast onder exact 46° houdt 211,5 cm vrije middenbreedte over","Doorlopende 50 cm-horizonlijn over bad, achterplateau en zitbank","Licht zand-tadelakt op schuin dakvlak kaatst dakraamlicht diep naar Muur 1"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H4</strong> — kamerbrede schuine schuifkastenwand langs Muur 2)</td></tr><tr><td><strong>Stijl</strong></td><td>Warm Mediterraan / Tadelakt</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Inbouwbad (<code>170 × 75 cm</code>, <code>50 cm</code> hoog) + regendouche (Muur 3) + <code>85 cm</code> helder glas</td></tr><tr><td><strong>Lavabo</strong></td><td><code>120 cm</code> zwevend naturel eiken meubel + brede lavabo + organische IR-spiegel (Muur 1)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld brons PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Zandkleurig tadelakt + terracotta-zand handgevormde accentstrook + matte greige vloertegels (<code>90 × 90 cm</code>)</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + geborsteld bronzen handdoekradiator + optioneel IR-spiegel + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Mediterraan Tadelakt-Spa onder één schuin dakvlak (H4-B)</strong><br />Dit ontwerp combineert de ergonomische indeling H4 met een warme mediterrane vormentaal: waterdicht zandkleurig tadelakt, handgevormde terracotta-zand accenttegels, naturel geolied eiken en geborsteld bronzen sanitair. Een doorlopende horizontale lijn op <code>50 cm</code> hoogte en de schuine schuifkastenwand langs Muur 2 benutten het enkele <code>46°</code>-dakvlak maximaal.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>245 cm</code> hoog):</strong> Deur links (<code>y = 0..96,5 cm</code>); <code>120 cm</code> zwevend meubel (<code>y = 113..233 cm</code>, diepte <code>46 cm</code>, bladhoogte <code>88 cm</code>) met enkele brede lavabo (<code>~90 cm</code> kom) en organische/asymmetrische spiegel met spiegelverwarming. Stahoogte <strong><code>245–200 cm</code></strong>.</li><li><strong>Muur 3 (<code>y = 249,5..324,5 cm</code>):</strong> <code>170 × 75 cm</code> inbouwbad (<code>50 cm</code> hoog) + regendouche onder <code>245 cm</code> vlak plafond + <code>85 cm</code> helder spatscherm (dakhoogte op <code>x = 85 cm</code> = <code>220,7 cm</code>) + <code>70 cm</code> diep <code>50 cm</code> hoog plateau.</li><li><strong>Muur 2 (<code>x = 55..240 cm</code>, <code>y = 0..38 cm</code>):</strong> <code>185 × 38 cm</code> schuifdeurkast exact langs de <code>46°</code>-daklijn (<code>245 → 60 cm</code>) met verborgen wasmand en inwendig dubbel stopcontact. Vrije middenbreedte: <code>211,5 cm</code>.</li><li><strong>Muur 4 (<code>y = 38..249,5 cm</code>, <code>x = 190..240 cm</code>):</strong> <code>50 cm</code> diepe en <code>50 cm</code> hoge lage ombouw/opbergbank onder het <code>60 cm</code> knieschot en dakraam.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; schuin dak:</strong> Naadloos waterdicht warm zandkleurig/kalkwit tadelakt (geen spierwit) + <code>120 cm</code> brede verticale accentstrook achter de lavabo in zachte terracotta-zand handgevormde matte zelliges (<code>5 × 15 cm</code>).</li><li><strong>Vloer &amp; badplateau:</strong> Matte greige/zand-kalksteenlook tegels (<code>90 × 90 cm</code>, R10).</li><li><strong>Meubels:</strong> Naturel geolied eikenhout (schuifkast, zwevend <code>120 cm</code> meubel en <code>50 cm</code> zitbank).</li><li><strong>Lavabo &amp; bad:</strong> Mat warm kalkwit/crème Solid Surface lavabo + acryl/Solid Surface inbouwbad.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld brons (PVD) + antikalk doucheglas.</li><li><strong>Verlichting (2700K):</strong> LED-halo achter spiegel, 2 IP65-spots met bronzen rand in het vlakke plafond en plint-LED onder meubel en zitbank.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming + smalle geborsteld bronzen handdoekradiator + optioneel IR-spiegel + vochtgestuurde mechanische ventilatie.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Schuifdeurkast onder exact <code>46°</code> zonder draaicirkel:</strong> Wasmand en stopcontact netjes binnenin.</li><li><strong>Doorlopende <code>50 cm</code>-horizonlijn:</strong> Bad, plateau en zitbank op gelijke hoogte onder het <code>60 cm</code> knieschot.</li><li><strong>Verzonken badnis &amp; magnetisch betegeld serviceluik</strong> in het <code>70 cm</code> achterplateau.</li><li><strong>Hard-water-proof materiaalcombinatie</strong> zonder zwart sanitair.</li><li><strong>Licht reflecterend zand-tadelakt</strong> kaatst dakraamlicht diep tot op Muur 1.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafel- en linnenhanddoeken in ecru, zand en roest-terracotta; varen/lepelplant in terracotta pot onder dakraam; barnsteen dispensers met bronzen pompje; eiken badplank; zeegrasmanden.</li></ul>"},{"id":"15","code":"H5-A","layoutGroup":"huidig","hasBath":true,"style":"Zacht Minimalistisch / Tone-on-tone","styleFamily":"Minimalistisch","title":"Alternatief 15 — Doorlopend Werkblad & Verlaagd 46 cm Instapbad","summary":"Huidige opstelling herzien (H5): 95 cm offset-lavabo + 30 cm droog kapblad loopt de hoek om naar een verlaagd 46 cm instapbad langs Muur 3 en verticaal IR-paneel op Muur 2.","image":"assets/brainstorm/alt-15-h5a-minimalistisch.jpg","bathShower":"Verlaagd instapbad 175 × 78 cm (46 cm hoog) met hoekzit + 95 cm vouwglas (Muur 3)","vanity":"125 cm eiken meubel met 95 cm offset-lavabo + 30 cm droog kapblad (Muur 1)","hardware":"Geborsteld RVS 316/304 (geen zwart)","heating":"Vloerverwarming + verticaal IR-wandpaneel met RVS-beugels op Muur 2","highlights":["Verlaagde badrand (46 cm) met geïntegreerde hoekzit en aansluitend 46 cm plateau","Doorlopend solid-surface planchetblad verbindt kapblad met badnis","Open-en-gesloten 52 cm vakkenkast met rotan manden onder 60 cm knieschot"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H5</strong> — doorlopend werk-/planchetblad &amp; verlaagd <code>46 cm</code> bad)</td></tr><tr><td><strong>Stijl</strong></td><td>Zacht Minimalistisch / Tone-on-tone</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Verlaagd instapbad (<code>175 × 78 cm</code>, <strong><code>46 cm</code> hoog</strong>) met hoekzit + regendouche + <code>95 cm</code> vouwglas</td></tr><tr><td><strong>Lavabo</strong></td><td><code>125 cm</code> meubel (<code>95 cm</code> offset-lavabo + <code>30 cm</code> droog kapblad) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS 316/304 (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Naadloos warm kasjmier/greige microcement + matte licht-zand kalksteentegels (<code>80 × 80 cm</code>, R10/B)</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + verticaal IR-wandpaneel met RVS-beugels (Muur 2) + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Zacht Minimalistisch Tone-on-Tone: Doorlopend Werkblad &amp; Verlaagd Instapbad (H5-A)</strong><br />Dit ontwerp organiseert de badkamer rond een vloeiende visuele lijn tussen het <code>125 cm</code> wastafel-/kapmeubel op Muur 1 en een extra toegankelijk verlaagd instapbad (<code>46 cm</code> randhoogte) langs Muur 3. Naadloos warm kasjmier/greige microcement, licht-zand kalksteentegels, licht eiken en een verticaal infraroodpaneel op Muur 2 zorgen voor rust en <code>&gt; 190 cm</code> open vloerruimte.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>245 cm</code> hoog):</strong> Deur links (<code>y = 0..96,5 cm</code>); <code>125 × 48 × 85 cm</code> meubel (<code>y = 102..227 cm</code>) verdeeld in een <code>95 cm</code> offset-lavabo (links) + <code>30 cm</code> droog kap-/maakblad (rechts). Het blad loopt via de hoek door als verzonken badrandplanchet langs Muur 3. Stahoogte <strong><code>245–200 cm</code></strong>.</li><li><strong>Muur 3 (<code>y = 246,5..324,5 cm</code>):</strong> Verlaagd instapbad (<code>175 × 78 cm</code>, randhoogte <strong><code>46 cm</code></strong>) met brede hoekzit, regendouche onder het <code>245 cm</code> vlakke plafond, <code>95 cm</code> inklapbaar helder glas (<code>210 cm</code> dakhoogte bij <code>x = 95 cm</code>), en <code>65 × 78 cm</code> plateau (<code>46 cm</code> hoog) achter het bad.</li><li><strong>Muur 4 (<code>60 cm</code> knieschot, <code>x = 200..240 cm</code>):</strong> Lage open-en-gesloten vakkenkast (<code>52 cm</code> hoog, <code>40 cm</code> diep) met uitneembare rotan/eiken manden en doorlopende zitrand onder het dakraam.</li><li><strong>Muur 2 (<code>x = 40..130 cm</code>):</strong> Verticaal infrarood-wandpaneel (<code>90 cm</code> breed, bovenkant <code>165 cm</code> — blijft vrij onder <code>174,1 cm</code> dakhoogte bij <code>x = 130 cm</code>) met geïntegreerde RVS-handdoekbeugels. Vrije vloerzone centraal: <code>&gt; 190 cm</code> breed.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; schuin dak:</strong> Naadloos warm kasjmier/greige microcement met matte 2K-PU sealer (geen spierwit).</li><li><strong>Vloer:</strong> Matte licht-zand kalksteen tegels (<code>80 × 80 cm</code>, R10/B) met <code>2 mm</code> voeg in bijpassende kleur.</li><li><strong>Meubels:</strong> Licht naturel eiken + doorlopend warm zand-/travertin-tint solid-surface blad en badrandplanchet.</li><li><strong>Lavabo &amp; bad:</strong> Offset-lavabo + verlaagd <code>46 cm</code> instapbad in mat warm off-white/kasjmier.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld RVS voor wandkraan, regendouche, vouwscherm en handdoekbeugels.</li><li><strong>Verlichting (2700K):</strong> Verlichte spiegel + accentstrip bij kapblad, IP65 trimless plafondspots in <code>245 cm</code> strook en LED in badrandplanchet en onder meubel.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming + verticaal kasjmier/champagne IR-wandpaneel met handdoekbeugels op Muur 2 + stille vochtsensor-afzuiging boven douche.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Doorlopend L-hoek werk- &amp; planchetconcept:</strong> Verbindt kapblad en badzone tot één architecturale lijn.</li><li><strong>Verlaagde badrand (<code>46 cm</code>) met hoekzit &amp; <code>46 cm</code> plateau:</strong> Extra veilige instap en optisch lage horizon onder de schuinte.</li><li><strong>Dubbelfunctie verticaal IR-paneel op Muur 2 (<code>165 cm</code> hoog):</strong> Past onder de helling en verwarmt lichaam én handdoeken zonder uitstekende leidingen.</li><li><strong>Open-en-gesloten <code>52 cm</code> knieschotkast (<code>8 cm</code> onder <code>60 cm</code> lijn):</strong> Rotan manden benutten de lage hoek maximaal.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafelhanddoeken in havermout, taupe en greige; licht eiken krukje of bouclé-poefje onder het <code>30 cm</code> kapblad; varen/olijfplant in zandkleurige pot onder dakraam; amberglazen zeepdispenser op travertin schaaltje.</li></ul>"},{"id":"16","code":"H5-B","layoutGroup":"huidig","hasBath":true,"style":"Mid-century / Retro-warm","styleFamily":"Mid-century","title":"Alternatief 16 — Mid-Century Retro-Warm & Verlaagd 46 cm Bad","summary":"Mid-century variant op H5 met afgerond walnoothout, lichte zandterrazzo tegels, 95 cm offset-lavabo + 30 cm kapblad en verlaagd 46 cm instapbad.","image":"assets/brainstorm/alt-16-h5b-mid-century.jpg","bathShower":"Verlaagd instapbad 175 × 78 cm (46 cm hoog) + hoekzit + 95 cm vouwglas (Muur 3)","vanity":"125 cm afgerond walnoot meubel (95 cm lavabo + 30 cm kapblad) op Muur 1","hardware":"Geborsteld messing PVD + ronde backlight spiegel","heating":"Verticaal mat zand/crème glazen IR-paneel met messing beugels (Muur 2) + vloerverwarming","highlights":["Doorlopend werkblad loopt via verstekvoeg over in verzonken badrandplanchet","46 cm extra lage badinstap met wegklapbaar vouwglas","30 cm droge kap-/maakzone met verborgen stopcontact onder de rand"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Huidige opstelling herzien (<strong>H5</strong> — doorlopend werk-/planchetblad &amp; verlaagd <code>46 cm</code> instapbad)</td></tr><tr><td><strong>Stijl</strong></td><td>Mid-century / Retro-warm</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Verlaagd instapbad (<code>175 × 78 cm</code>, <strong><code>46 cm</code> hoog</strong>) met hoekzit + regendouche + <code>95 cm</code> vouwglas</td></tr><tr><td><strong>Lavabo</strong></td><td><code>125 cm</code> afgerond walnoot meubel (<code>95 cm</code> offset-lavabo + <code>30 cm</code> droog kapblad) op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld messing PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Lichte zandkleurige matte terrazzolook tegels (<code>60 × 60</code>/<code>80 × 80 cm</code>, R10/B) + warm crème mineraal stucwerk</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Verticaal infrarood-wandpaneel met messing handdoekbeugels (Muur 2) + vloerverwarming + stille afzuiging</td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 16 (H5-B): Mid-Century Retro-Warm — Compacte Luxe onder één Schuin Dak</strong><br />Dit ontwerp combineert de beproefde H5-indeling met een warme mid-century uitstraling in afgerond walnoothout, lichte zandkleurige matte terrazzolook tegels en geborsteld messing. Het extra verlaagde instapbad (<code>46 cm</code> randhoogte) met regendouche benut het <code>245 cm</code> hoge achterdeel maximaal, terwijl het maatwerk wastafelmeubel vloeiend doorloopt richting de badzone en een <code>52 cm</code> lage kast de <code>60 cm</code> knieschotzone onder het dakraam benut.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Muur 1 (<code>245 cm</code> hoog):</strong> Deur links (<code>y = 0..96,5 cm</code>); <code>125 × 50 × 85 cm</code> meubel (<code>y = 102..227 cm</code>) met <code>95 cm</code> offset-lavabo links + <code>30 cm</code> droog kap-/maakblad rechts, via strakke afwerkvoeg de hoek omlopend naar een verzonken badrandplanchet langs Muur 3.</li><li><strong>Muur 3 (<code>y = 246,5..324,5 cm</code>):</strong> Verlaagd instapbad (<code>175 × 78 cm</code>, randhoogte <strong><code>46 cm</code></strong>) met geïntegreerde hoekzit, regendouche onder <code>245 cm</code> vlak plafond, <code>95 cm</code> vouwbaar helder glas (<code>194 cm</code> hoog — ruim onder <code>210,4 cm</code> dakhoogte op <code>x = 95 cm</code>), en <code>65 × 78 cm</code> plateau (<code>46 cm</code> hoog) achter het bad.</li><li><strong>Muur 4 (<code>60 cm</code> knieschot, <code>x = 200..240 cm</code>):</strong> Open-en-gesloten vakkenkast (<code>52 cm</code> hoog, <code>40 cm</code> diep) onder het dakraam (overal min. <code>8 cm</code> onder de daklijn).</li><li><strong>Muur 2 (<code>x = 40..130 cm</code>):</strong> Verticaal infrarood-wandpaneel (<code>90 × 140 cm</code>, bovenkant <code>165 cm</code> onder <code>174,1 cm</code> daklijn) met geïntegreerde messing handdoekbeugels (<code>&gt; 190 cm</code> vrije vloerruimte).</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Lichte zandkleurige matte terrazzolook tegels (R10/B, geen spierwit) op vloer, badombouw en natte wanden; ademend warm crème mineraal stucwerk op droge wanden en het enkele schuine dakvlak.</li><li><strong>Meubels:</strong> Warm walnoothout met afgeronde hoeken (R40) + doorlopend warm travertin-crème solid-surface blad.</li><li><strong>Lavabo &amp; bad:</strong> Warm off-white/mat crème solid-surface offset-lavabo en <code>46 cm</code> verlaagd instapbad.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> PVD geborsteld messing voor inbouwkraan, regendouche, glasscharnieren en handdoekbeugels (geen zwart).</li><li><strong>Verlichting (2700K):</strong> Organische ronde backlight spiegel (<code>Ø 85 cm</code>), 2 IP65-spots in <code>245 cm</code> plafond, LED onder meubel en in badrandplanchet.</li><li><strong>Verwarming &amp; ventilatie:</strong> Verticaal mat zand/crème glazen IR-wandpaneel op Muur 2 + elektrische vloerverwarming in loopzone + stille vochtsensor-ventilator op <code>245 cm</code>.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Doorlopende zichtlijn via de hoek:</strong> Kapblad loopt via strakke voeg door als verzonken shampoo-planchet langs het bad.</li><li><strong>Ultra-lage badinstap (<code>46 cm</code>) met hoekzit &amp; vouwglas:</strong> Zithoogte-instap en volledige openheid buiten douchetijd.</li><li><strong><code>52 cm</code> knieschotkast met uittrekbare rotan mandjes</strong> onder het <code>60 cm</code> knieschot.</li><li><strong>Droge kap-/maakzone (<code>30 cm</code>)</strong> met verborgen stopcontact onder de rand voor föhn en styling.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Gevlochten rotan mandjes en lage wasmand; wafelhanddoeken in terracotta, oker-zand en saliegroen; varen/calathea op het <code>46 cm</code> plateau in het dakraamlicht; amberglazen dispensers met messing pompjes.</li></ul>"},{"id":"17","code":"N4-A","layoutGroup":"nieuw","hasBath":false,"style":"Modern hotel-chic","styleFamily":"Modern hotel-chic","title":"Alternatief 17 — Hotel-Chic XL Walk-In Douche & Haakse Lavabo","summary":"Nieuwe indeling (N4) zonder bad: royale 155 × 105 cm XL walk-in wellness-douche (stoombank + Sunshower) op Muur 1, 105 cm lavabo op Muur 3 haaks op dakraamlicht, en L-loungebank onder Muur 4 & 2.","image":"assets/brainstorm/alt-17-n4a-hotel-chic.jpg","bathShower":"XL Walk-In Wellness-Douche 155 × 105 cm op Muur 1 met stoomzitbankje & Sunshower (geen bad)","vanity":"105 cm donker noten meubel haaks op dakraamlicht op Muur 3 (245–200 cm hoogte)","hardware":"Geborsteld messing PVD + 8 mm antikalk-glas","heating":"Vloerverwarming (incl. stoombank) + wand-Sunshower + handdoekradiator (Muur 3)","highlights":["Zijlicht-spiegelstrategie op Muur 3 onder ideale 90°-hoek t.o.v. dakraam","Verwarmde stoombank + vlak verzonken Sunshower in 155 cm brede douche","Doorlopende 46–56 cm notenhouten lounge-/dressingbank onder 60 cm Muur 4 & Muur 2"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N4</strong> — XL walk-in douche op Muur 1 + lavabo haaks op Muur 3, geen bad)</td></tr><tr><td><strong>Stijl</strong></td><td>Modern hotel-chic</td></tr><tr><td><strong>Bad / Douche</strong></td><td>XL Walk-In Wellness-Douche (<code>155 × 105 cm</code>) op Muur 1 met stoomzitbankje &amp; Sunshower (geen bad)</td></tr><tr><td><strong>Lavabo</strong></td><td><code>105 cm</code> zwevend noten meubel op Muur 3 haaks op dakraamlicht (<code>245–200 cm</code> stahoogte)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld messing PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Grootformaat (<code>120 × 120 cm</code>) warme zand-travertin tegels + warm greige minerale lak op dak</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming (incl. verwarmd zitbankje) + wand-Sunshower + elektrische handdoekverwarmer + afzuiging <code>245 cm</code></td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 17 (N4-A): Hotel-Chic XL Walk-In Wellness-Suite met Monopitch-Loungestrook</strong><br />Door het bad te schrappen ontstaat in <code>324,5 × 240 cm</code> een royale hotel-chic wellnesservaring met volledige stahoogte (<code>245–200 cm</code>) voor zowel de XL inloopdouche als de brede wastafelzone. De enkele wastafel op Muur 3 vangt zijwaarts dakraamlicht zonder spiegelhoogte te verliezen, terwijl de <code>60 cm</code> knieschotzone wordt benut als doorlopende L-vormige lounge- en dressingbank met diepe laden.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Toegangsdeur (Muur 1 links, <code>y = 0..96,5 cm</code>):</strong> Vrije entree <code>x = 0..80 cm</code> onder <code>245 cm</code> plafond.</li><li><strong>XL Walk-In Wellness-Douche (Muur 1, <code>y = 110..265 cm</code>, <code>x = 0..105 cm</code>):</strong> <code>155 × 105 cm</code> met <code>245–200 cm</code> stahoogte over de volledige <code>155 cm</code> breedte! Vast frontglas (<code>110 cm</code> op <code>x = 105 cm</code>), zijglas (<code>105 cm</code> op <code>y = 265 cm</code>), open instap links (<code>y = 110..155 cm</code>). Binnenin: verwarmd betegeld zitbankje (<code>45 × 45 × 46 cm</code>) + ingebouwde wand-Sunshower.</li><li><strong>Enkele brede lavabo &amp; spiegel (Muur 3, <code>x = 5..110 cm</code>, <code>y = 278,5..324,5 cm</code>):</strong> <code>105 × 46 cm</code>, hoogte <code>85 cm</code>. Gebruiker staat onder <strong><code>245–200 cm</code></strong> plafondhoogte; <code>13,5 cm</code> poetsruimte naast het doucheglas.</li><li><strong>Doorlopende Lounge-/Dressingbank (Muur 4 &amp; Muur 2):</strong> Langs Muur 4 (<code>y = 0..324,5 cm</code>, <code>x = 185..240 cm</code>, hoogte <code>46–56 cm</code> onder het <code>60 cm</code> knieschot met kussen onder het dakraam) doorlopend in L-vorm langs Muur 2 (<code>x = 90..240 cm</code>, <code>y = 0..42 cm</code>) met schuin meelopende schappenmodule.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Grootformaat <code>120 × 120 cm</code> lichte warme zand-travertin matte tegels (R10/B in douche met tegel-lijngoot) + warm greige minerale lak op het enkele schuine dakvlak (geen spierwit).</li><li><strong>Meubels:</strong> Warm donker notenhout met verticale lattenaccenten + waterafstotende havermout-bouclé zitkussens.</li><li><strong>Lavabo:</strong> <code>105 cm</code> blad/kom in mat zand/warm off-white solid surface.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld messing PVD voor regendouche, wand-wastafelkraan en slanke U-profielen voor <code>8 mm</code> antikalk-glas (geen zwart).</li><li><strong>Verlichting (2700K):</strong> Indirecte LED onder meubel, zitbankje, loungebank, langs spiegel + 3 kleine IP65-spots in het <code>245 cm</code> plafond.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming (doorgetrokken in douchezitbankje), wand-Sunshower (UV+IR), smalle design-handdoekradiator op Muur 3 (<code>x = 115..155 cm</code>) + spiegelverwarming + stille plafondafzuiging in douchezone.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Zijlicht-spiegelstrategie (Muur 3 haaks op dakraam):</strong> Ideale <code>90°</code>-belichting zonder verblinding en met <code>245–195 cm</code> hoogte.</li><li><strong>Schuin afgeschuinde knieschot-ladekasten (<code>55 cm</code> diep):</strong> Volledig uittrekbare wasmand- en voorraadlades onder Muur 4.</li><li><strong>Trapsgewijze dressing-nis op Muur 2 (<code>x = 90..240 cm</code>):</strong> Open handdoekvakken strak onder de <code>46°</code>-daklijn.</li><li><strong>Verwarmde stoombank + vlak verzonken Sunshower</strong> in een volledige <code>155 × 105 cm</code> natte wellness-zone.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Handdoeken en badmat in greige, camel en zand; grote <em>Monstera</em>/<em>Calathea</em> en hangende <em>Scindapsus</em> onder het dakraam; amberglazen dispensers met messing pompjes; notenhouten tray op het loungekussen.</li></ul>"},{"id":"18","code":"N4-B","layoutGroup":"nieuw","hasBath":false,"style":"Japandi (greige-zand & essen)","styleFamily":"Japandi","title":"Alternatief 18 — Japandi Zen-Wellness met Engawa-Veranda","summary":"Japandi variant op N4 (geen bad): naadloos greige-zand microcement, 155 × 105 cm XL douche op Muur 1, 105 cm essenhouten lattenmeubel op Muur 3 en een 48 cm Engawa-loungebank onder Muur 4 & 2.","image":"assets/brainstorm/alt-18-n4b-japandi.jpg","bathShower":"XL Walk-In Wellness-Douche 155 × 105 cm op Muur 1 met microcement bankje (geen bad)","vanity":"105 cm licht naturel essenhouten lattenmeubel op Muur 3 (245–200 cm hoogte)","hardware":"Geborsteld RVS 316L + wand-inbouw kraanwerk","heating":"Vloerverwarming + optioneel greige IR-wandpaneel in douche + RVS radiator (Muur 3)","highlights":["L-vormige 48 cm Japanse Engawa-opbergveranda met lattenfronten onder 60 cm knieschot","168 × 170 cm vrij centraal vloerveld tussen douche, meubel en Engawa-bank","Volledig kalkarme detaillering met vlakke RVS-lijngoot en wandkraan"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N4</strong> — XL walk-in douche op Muur 1 + lavabo haaks op Muur 3, geen bad)</td></tr><tr><td><strong>Stijl</strong></td><td>Japandi (warm greige-zand microcement &amp; licht essenhout)</td></tr><tr><td><strong>Bad / Douche</strong></td><td>XL Walk-In Wellness-Douche (<code>155 × 105 cm</code>) op Muur 1 met microcement zitbankje (geen bad)</td></tr><tr><td><strong>Lavabo</strong></td><td><code>105 cm</code> essenhouten lattenmeubel op Muur 3 haaks op dakraamlicht (<code>245–200 cm</code> stahoogte)</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld RVS 316L (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Naadloos warm greige-zand microcement + matte lichtgrijze kalksteen-/leisteenvloer (R10/R11)</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + optioneel greige IR-paneel in douchewand + verticale RVS radiator (Muur 3) + afzuiging <code>245 cm</code></td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Serene Japandi Zen-Wellness onder het Schuine Dak (N4-B)</strong><br />Dit ontwerp kiest voor rust en openheid door het bad weg te laten en de hoge achterzone volledig in te zetten voor een XL Walk-In Wellness-Douche (<code>155 × 105 cm</code>) naast het <code>105 cm</code> essenhouten lavabomeubel op Muur 3. Onder het <code>60 cm</code> knieschot loopt een doorlopende Japanse <em>Engawa</em>-lounge- en dressingbank (<code>48 cm</code> hoog) die aansluit op een essenhouten lattenkast langs Muur 2.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Deur (Muur 1 links, <code>y = 0..96,5 cm</code>):</strong> Draait naar buiten open; vrije uitloopzone <code>x = 0..90 cm</code> langs Muur 2.</li><li><strong>XL Walk-In Wellness-Douche (<code>155 × 105 cm</code> op Muur 1, <code>y = 110..265 cm</code>):</strong> Vaste zijglaswanden (<code>y = 110</code> en <code>y = 265 cm</code>), <code>95 cm</code> frontglas en <code>60 cm</code> open inloop rechts vooraan (<code>y = 205..265 cm</code>). Binnenin een microcement douchezitbankje (<code>45 × 40 cm</code>). Volledige stahoogte <strong><code>200–245 cm</code></strong>.</li><li><strong>Enkele brede lavabo (<code>105 × 46 cm</code> op Muur 3, <code>x = 5..110 cm</code>):</strong> Vangt zijwaarts dakraamlicht; <code>13,5 cm</code> voeg tussen doucheglas en meubel. Stahoogte <strong><code>245–200 cm</code></strong> (<code>194,8 cm</code> op uiterste rand <code>x = 110 cm</code>).</li><li><strong>Doorlopende Engawa-bank (Muur 4) &amp; Lattenkast (Muur 2):</strong> <code>48 cm</code> hoge en <code>46 cm</code> diepe Engawa-bank onder het <code>60 cm</code> knieschot (<code>y = 38..324,5 cm</code>), overgaand in een essenhouten lattenkast langs Muur 2 (<code>x = 90..240 cm</code>, <code>38 cm</code> diep, halfhoog <code>120 cm</code> bij <code>x = 90..150 cm</code>). Centraal open vloerveld: ca. <code>168 × 170 cm</code>.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; dakvlak:</strong> Waterdicht naadloos microcement in warm greige-zand (geen spierwit).</li><li><strong>Vloer:</strong> Matte lichtgrijze kalksteen-/leisteenlook tegels (<code>60 × 60</code> / <code>90 × 90 cm</code>, R10/R11) op afschot naar smalle tegel-/RVS-lijngoot.</li><li><strong>Meubels:</strong> Licht naturel essenhout met fijn verticaal lattenwerk (<em>koshi</em>-stijl).</li><li><strong>Lavabo:</strong> Warm zand-greige solid surface of honed travertin-composiet (geen spierwit, geen zwart).</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld RVS (<code>316L</code>) voor regendouche (Ø 30 cm), wand-inbouwkraan en U-profielen voor <code>8 mm</code> antikalk-glas.</li><li><strong>Verlichting (2700K):</strong> Anti-verblinding IP65-spots in vlak plafond, asymmetrische backlight-spiegel, doucherand-nis en lineaire LED onder de Engawa-bank.</li><li><strong>Verwarming &amp; ventilatie:</strong> Vloerverwarming (incl. douchezone), optioneel greige IR-paneel in de douchewand, slanke verticale RVS handdoekverwarmer op Muur 3 (<code>x = 130..175 cm</code>) en stille afzuiging in <code>245 cm</code> plafond.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li>*<em>L-vormige </em>Engawa<em>-opbergveranda (<code>48 cm</code> hoog):</em>* Diepe push-to-open lades en opklapbaar lattenluik voor wasmand en föhn onder het <code>60 cm</code> knieschot.</li><li><strong>Schuin meelopende spiegel/wandnis op Muur 3 + verzonken douchenis op Muur 1</strong> zonder uitstekende rekjes.</li><li><strong>Geïntegreerde wellness-zitnis met optioneel IR-warmtepaneel</strong> in de <code>155 cm</code> brede natte zone.</li><li><strong>Kalkarme detaillering</strong> met wandkraan, vlakke lijngoot en geborsteld RVS.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Linnen en wafelkatoenen handdoeken in zand, havermout en licht saliegroen; Japanse varen (<em>Asplenium</em>) of <em>Ficus pumila</em> in mat-grijze keramische pot onder dakraam; amberglazen dispensers met RVS pompje; <em>hinoki</em>-badborstel.</li></ul>"},{"id":"19","code":"N5-A","layoutGroup":"nieuw","hasBath":true,"style":"Biophilic / Natuurlijke Spa","styleFamily":"Biophilic Spa","title":"Alternatief 19 — Biophilic Spa met Centraal Ovaal Bad & Hoekdouche","summary":"Nieuwe indeling (N5): sculpturaal ovaal back-to-wall designbad (165 × 75 × 54 cm) centraal onder het dakraam op Muur 4, aparte 105 × 105 cm hoekdouche in Muur 1/3 en 105 cm teak lavabo op Muur 1.","image":"assets/brainstorm/alt-19-n5a-biophilic-spa.jpg","bathShower":"Ovaal back-to-wall bad 165 × 75 × 54 cm (Muur 4) + hoekdouche 105 × 105 cm (Muur 1/3)","vanity":"105 cm geolied teakhouten meubel + saliegroene accentwand (Muur 1)","hardware":"Geborsteld champagne-brons PVD + 195 cm standaard glas (past onder 200 cm lijn)","heating":"Vloerverwarming + smalle champagne-bronzen radiator (Muur 3) + stille afzuiging","highlights":["Back-to-wall ovaal bad op kniehoogte (54 vs. 60 cm) zonder krappe schoonmaakspleet","105 × 105 cm hoekdouche eindigt exact op 200 cm hoogte — geen schuin maatglas nodig","119 cm open loopzone tussen lavabo en bad + twee 55 cm teak knieschotkastjes"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N5</strong> — sculpturaal ovaal back-to-wall bad onder dakraam + hoekdouche Muur 1/3)</td></tr><tr><td><strong>Stijl</strong></td><td>Biophilic / Natuurlijke Spa</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Sculpturaal ovaal back-to-wall bad (<code>165 × 75 × 54 cm</code>) onder dakraam + walk-in hoekdouche (<code>105 × 105 cm</code>) hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td><code>105 cm</code> geolied teakhouten meubel + mat crème-wit blad op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld champagne-brons PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Matte zand-kalksteenlook (<code>60 × 120</code>/<code>80 × 80 cm</code>) + zachte saliegroene accentwand (Muur 1 &amp; douche)</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + verticale champagne-bronzen handdoekradiator (Muur 3) + stille afzuiging <code>245 cm</code></td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Biophilic Natuurlijke Spa: Sculpturaal Ovaal Designbad onder het Dakraam &amp; Ruime Hoekdouche (N5-A)</strong><br />Dit ontwerp plaatst een sculpturaal ovaal half-vrijstaand (back-to-wall) designbad centraal onder het dakraam tegen het <code>60 cm</code> knieschot, terwijl de <code>105 cm</code> lavabo en de <code>105 × 105 cm</code> walk-in hoekdouche strak langs de hoge <code>245 cm</code> achterwand staan. Zand-kalksteenlook tegels, een matte saliegroene accentwand, geolied teakhout en geborsteld champagne-brons zorgen voor een serene spa met <code>119 cm</code> vrije middenloopzone.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Deur (Muur 1 links, <code>y = 0..96,5 cm</code>):</strong> Draait naar buiten open in de <code>245 cm</code> zone.</li><li><strong>Enkele brede lavabo (<code>105 × 46 cm</code> op Muur 1, <code>y = 100..205 cm</code>):</strong> <code>3,5 cm</code> naast deurkozijn, <code>14,5 cm</code> buffer naast het doucheglas. Stahoogte <strong><code>245–205 cm</code></strong>.</li><li><strong>Aparte vierkante walk-in hoekdouche (<code>105 × 105 cm</code>, hoek Muur 1 × Muur 3):</strong> <code>y = 219,5..324,5 cm</code>, <code>x = 0..105 cm</code>. Volledig binnen de <strong><code>200–245 cm</code></strong> stahoogtezone (standaard <code>195 cm</code> glas past zonder schuin maatwerk!).</li><li><strong>Sculpturaal ovaal back-to-wall designbad (<code>165 × 75 × 54 cm</code> tegen Muur 4, <code>y = 80..245 cm</code>):</strong> Gecentreerd onder het <code>70 × 90 cm</code> dakraam, slechts <code>6 cm</code> onder de <code>60 cm</code> knieschotrand. Extra hoofdruimte dankzij de dakraamnis (<code>153–218 cm</code>).</li><li><strong>Teakhouten knieschotkastjes links &amp; rechts naast bad:</strong> Links (<code>y = 0..75 cm</code>) en rechts (<code>y = 250..324,5 cm</code>), beide <code>55 cm</code> hoog onder <code>112 → 60 cm</code> dakhoogte. Vrije loopruimte tussen lavabo en bad: <strong><code>119 cm</code></strong>.</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Matte lichte zand-kalksteenlook tegels (<code>60 × 120</code>/<code>80 × 80 cm</code>, R10/B in douche met tegeldrain) + zachte saliegroene accentwand op Muur 1 &amp; in de douchehoek + warm off-white dakvlak (geen spierwit).</li><li><strong>Meubels:</strong> Warm geolied teakhout met lattenfronten (<code>105 cm</code> zwevend meubel + twee <code>55 cm</code> knieschotkastjes).</li><li><strong>Sanitair:</strong> Mat crème/off-white solid-surface ovaal back-to-wall bad (<code>165 × 75 × 54 cm</code>) + bijpassende <code>105 cm</code> enkele wastafel.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> Geborsteld champagne-brons PVD voor wandkraan, regendouche + handdouche, badkraan en U-profiel voor <code>8 mm</code> antikalk-glas (geen zwart).</li><li><strong>Verlichting (2700K):</strong> Backlight ovale spiegel, 2 IP65-spots in <code>245 cm</code> plafond, LED onder knieschotplanchet en in de douchenis.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming (incl. douchebodem) + smalle verticale handdoekradiator in geborsteld champagne-brons op Muur 3 (<code>x = 105..190 cm</code>) + stille afzuiging op <code>245 cm</code>.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Back-to-wall ovaal bad op kniehoogte (<code>54 vs. 60 cm</code>):</strong> Geen onbereikbare stof-/vochtspleet achter een vrijstaand bad, wél een <code>10 cm</code> doorlopend teakhouten planchet erboven.</li><li><strong>Standaard <code>195 cm</code> doucheglas zonder schuin maatwerk:</strong> Begrensd exact op de <code>200 cm</code> lijn (<code>x = 105 cm</code>).</li><li><strong><code>14,5 cm</code> droge bufferzone naast het teakhouten meubel</strong> voorkomt spatwater op de houten zijkant.</li><li><strong>Dakraam als verticale licht- en hoofdruimteschacht</strong> (<code>25–30 cm</code> extra hoogte boven het bad).</li><li><strong>Verborgen leidingkoker achter de <code>55 cm</code> knieschotkastjes</strong> zonder kappen in de dakconstructie.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li><em>Asplenium</em> nestvaren, <em>Calathea</em> en hangende <em>Epipremnum</em> in zandkleurige potten rond het dakraam; linnen/wafel handdoeken in zand, haver en olijf; teakhouten badplank; amberglazen zeepdispensers; zeegras wasmand.</li></ul>"},{"id":"20","code":"N5-B","layoutGroup":"nieuw","hasBath":true,"style":"Mid-century / Retro-warm","styleFamily":"Mid-century","title":"Alternatief 20 — Mid-Century Ovaal Designbad & Walnoot Kastjes","summary":"Mid-century variant op N5 met crème-zand microcement, fijne zand-terrazzo/mozaïek in de 105 × 105 cm hoekdouche, afgerond walnoothout en ovaal back-to-wall bad centraal onder het dakraam.","image":"assets/brainstorm/alt-20-n5b-mid-century.jpg","bathShower":"Ovaal back-to-wall bad 165 × 75 × 54 cm (Muur 4) + hoekdouche 105 × 105 cm (Muur 1/3)","vanity":"105 cm afgerond walnoothouten meubel + ronde halo-spiegel & bol-lampjes (Muur 1)","hardware":"Geborsteld messing PVD + antikalk-glas tot 200 cm lijn","heating":"Vloerverwarming + verticale geborsteld messing radiator op Muur 2 + stille afzuiging","highlights":["12–15 cm knieschot-vensterbank boven 54 cm bad overbrugt 6 cm hoogteverschil","Twee 55 cm afgeronde walnoten kastjes met 60 cm diepe volledige uittreklades","Melkglazen bol-wandlampjes + fijne zand-terrazzo/mozaïek in de hoekdouche"],"ficheHtml":"<div class=\"table-wrap\"><table class=\"fiche-table\"><thead><tr><th>Kenmerk</th><th>Specificatie</th></tr></thead><tbody><tr><td><strong>Indelingstype</strong></td><td>Nieuwe indeling (<strong>N5</strong> — sculpturaal ovaal back-to-wall bad onder dakraam + hoekdouche Muur 1/3)</td></tr><tr><td><strong>Stijl</strong></td><td>Mid-century / Retro-warm</td></tr><tr><td><strong>Bad / Douche</strong></td><td>Sculpturaal ovaal back-to-wall bad (<code>165 × 75 × 54 cm</code>) onder dakraam + walk-in hoekdouche (<code>105 × 105 cm</code>) hoek Muur 1/3</td></tr><tr><td><strong>Lavabo</strong></td><td><code>105 cm</code> afgerond walnoothouten meubel + mat warm-ivoor blad/kom op Muur 1</td></tr><tr><td><strong>Kranen &amp; profielen</strong></td><td>Geborsteld messing PVD (kalkvriendelijk, geen zwart)</td></tr><tr><td><strong>Wanden &amp; vloer</strong></td><td>Zacht crème-zand microcement/tadelakt + fijne zand-terrazzo/mozaïek in hoekdouche + R10/R11 zandvloer</td></tr><tr><td><strong>Verwarming &amp; ventilatie</strong></td><td>Vloerverwarming + verticale geborsteld messing handdoekradiator (Muur 2) + stille afzuiging <code>245 cm</code></td></tr></tbody></table></div>\n<h3>1. Titel &amp; korte samenvatting</h3>\n<p><strong>Alternatief 20 (N5-B): Mid-Century Retro-Warme Zolderbadkamer met Hoekdouche &amp; Sculpturaal Bad onder het Dakraam</strong><br />Deze indeling combineert maximaal stacomfort onder het hoge vlakke achterdeel met een open, lichtrijke badzone onder het <code>60 cm</code> knieschot. Warm afgerond walnoothout, zacht crème-zand microcement, fijne zandkleurige terrazzo/mozaïek in de douche en kalkvriendelijk geborsteld messing geven de ruimte tijdloze mid-century rust.</p>\n<h3>2. Indeling &amp; maatvoering</h3>\n<ul class=\"fiche-list\"><li><strong>Deur (Muur 1 links, <code>y = 0..96,5 cm</code>):</strong> Draait naar buiten open in de <code>245 cm</code> zone.</li><li><strong>Enkele brede lavabo (<code>105 × 46 cm</code> op Muur 1, <code>y = 100..205 cm</code>):</strong> <code>3,5 cm</code> speling tot deurkozijn, <code>14,5 cm</code> speling tot doucheglas. Stahoogte <strong><code>245–200 cm</code></strong>.</li><li><strong>Aparte vierkante walk-in hoekdouche (<code>105 × 105 cm</code>, hoek Muur 1 × Muur 3):</strong> Vaste heldere glaswand op <code>y = 219,5 cm</code> + optioneel <code>30 cm</code> spatpaneel (<code>75 cm</code> instap). Volledig binnen de <strong><code>200–245 cm</code></strong> stahoogtezone.</li><li><strong>Sculpturaal ovaal back-to-wall bad (<code>165 × 75 × 54 cm</code> tegen Muur 4, <code>y = 80..245 cm</code>):</strong> Centraal onder het <code>70 × 90 cm</code> dakraam, slechts <code>6 cm</code> onder de <code>60 cm</code> knieschotrand.</li><li><strong>Lage afgeronde knieschotkastjes links &amp; rechts naast bad:</strong> Links (<code>y = 0..75 cm</code>, <code>55 cm</code> hoog) en rechts (<code>y = 250..324,5 cm</code>, <code>55 cm</code> hoog), diep <code>60 cm</code> met volledige uittreklades. Vrije loopruimte tussen lavabo en bad: <strong><code>119 cm</code></strong>. Slanke handdoekradiator op Muur 2 (<code>x = 25..75 cm</code>, achter de naar buiten draaiende deur).</li></ul>\n<h3>3. Materialen, kleuren &amp; sanitair</h3>\n<ul class=\"fiche-list\"><li><strong>Wanden &amp; vloer:</strong> Naadloos warm crème-zand microcement/tadelakt op droge wanden en dakvlak (geen spierwit), fijne zandkleurige terrazzo of afgeronde mozaïektegels in de <code>105 × 105 cm</code> hoekdouche, en doorlopende matte R10/R11 zandterrazzo vloer met messing douchegoot.</li><li><strong>Meubels:</strong> Warm geolied/matgelakt walnoothout met afgeronde hoeken (<code>R = 6–8 cm</code>) op zwevend meubel en beide <code>55 cm</code> knieschotkastjes.</li><li><strong>Sanitair:</strong> Mat warm-ivoor ovaal back-to-wall designbad (<code>165 × 75 × 54 cm</code>) + bijpassende <code>105 cm</code> solid-surface lavabo.</li><li><strong>Kranen &amp; profielen (kalkvriendelijk):</strong> PVD geborsteld messing voor kranen, douchegarnituur, spiegelrand en U-profiel/stabilisator van antikalk-glas (geen zwart).</li><li><strong>Verlichting (2700K):</strong> Ronde backlight spiegel (<code>Ø 85–90 cm</code>) met dunne messing rand + twee melkglazen bol-wandlampjes (IP44) naast de spiegel + dimbare plafondspots + verlichte douchenis.</li><li><strong>Verwarming &amp; ventilatie:</strong> Elektrische vloerverwarming + verticale geborsteld messing handdoekradiator op Muur 2 (<code>x = 25..75 cm</code>) + stille mechanische vochtsensor-afzuiging in het <code>245 cm</code> plafond.</li></ul>\n<h3>4. Innovatieve slimme details</h3>\n<ol class=\"fiche-ol\"><li><strong>Knieschot-vensterbank (<code>12–15 cm</code> diep) boven het <code>54 cm</code> bad:</strong> Overbrugt de <code>6 cm</code> aansluiting naar <code>60 cm</code> Muur 4, verbergt aanvoerleidingen en dient als aflegplek.</li><li><strong>Volledig uittrekbare <code>60 cm</code> diepe lades in de <code>55 cm</code> kastjes:</strong> Geen donkere diepe draaideurtjes onder de schuinte.</li><li><strong>Antikalk walk-in glaswand exact aansluitend op de <code>200 cm</code> lijn</strong> (<code>x = 105 cm</code>).</li><li><strong>Slim gebruik van deur-vrije Muur 2</strong> voor verticale handdoekradiator en badjashaken.</li><li><strong>Ingebouwde <code>60 × 30 cm</code> verlichte douchenis</strong> in zandterrazzo/mozaïek.</li></ol>\n<h3>5. Accessoires &amp; sfeerelementen</h3>\n<ul class=\"fiche-list\"><li>Wafelhanddoeken in terracotta, karamel/oker en zand; amberglazen apothekersdispensers met messing pompjes; krulvaren/Epipremnum op linker knieschotkastje in dakraamlicht; klein rond walnoten krukje naast het bad.</li></ul>"}];
+
+    const grid = document.getElementById("galleryGrid");
+    const filtersEl = document.getElementById("filters");
+    const styleFiltersEl = document.getElementById("styleFilters");
+    const resultsCount = document.getElementById("resultsCount");
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbDesc = document.getElementById("lbDesc");
+    const lbAngles = document.getElementById("lbAngles");
+
+    const ficheModal = document.getElementById("ficheModal");
+    const ficheModalBadges = document.getElementById("ficheModalBadges");
+    const ficheModalTitle = document.getElementById("ficheModalTitle");
+    const ficheModalImg = document.getElementById("ficheModalImg");
+    const ficheModalBody = document.getElementById("ficheModalBody");
+    const ficheModalAngles = document.getElementById("ficheModalAngles");
+    const ficheOpenPhotoBtn = document.getElementById("ficheOpenPhotoBtn");
+
+    let currentLayoutFilter = "all";
+    let currentStyleFilter = "all";
+    let visibleItems = [...alternatives];
+    let currentIndex = 0;
+    let currentFicheItem = null;
+
+    function matchesLayout(item, filter) {
+      if (filter === "all") return true;
+      if (filter === "huidig") return item.layoutGroup === "huidig";
+      if (filter === "nieuw") return item.layoutGroup === "nieuw";
+      if (filter === "bad") return item.hasBath === true;
+      if (filter === "alleen-douche") return item.hasBath === false;
+      return true;
+    }
+
+    function matchesAllFilters(item) {
+      const okLayout = matchesLayout(item, currentLayoutFilter);
+      const okStyle = currentStyleFilter === "all" || item.styleFamily === currentStyleFilter;
+      return okLayout && okStyle;
+    }
+
+    function renderFilterControls() {
+      const layoutDefs = [
+        { key: "all", label: "Alle" },
+        { key: "huidig", label: "Huidige indeling" },
+        { key: "nieuw", label: "Nieuwe indeling" },
+        { key: "bad", label: "Met ligbad" },
+        { key: "alleen-douche", label: "Alleen inloopdouche" }
+      ];
+
+      filtersEl.innerHTML = '<span class="filter-label">Indeling</span>' + layoutDefs.map((def) => {
+        const count = alternatives.filter((item) => matchesLayout(item, def.key)).length;
+        const active = currentLayoutFilter === def.key ? " active" : "";
+        return `<button type="button" class="filter-btn${active}" data-layout="${def.key}">${def.label} (${count})</button>`;
+      }).join("");
+
+      const styles = ["Alle stijlen", ...Array.from(new Set(alternatives.map((a) => a.styleFamily)))];
+      styleFiltersEl.innerHTML = '<span class="filter-label">Stijl</span>' + styles.map((st) => {
+        const key = st === "Alle stijlen" ? "all" : st;
+        const active = currentStyleFilter === key ? " active" : "";
+        return `<button type="button" class="filter-btn style-chip${active}" data-style="${key}">${st}</button>`;
+      }).join("");
+    }
+
+    function getActiveImage(item) {
+      if (item.angles && item.angles.length) {
+        const idx = (item.activeAngle || 1) - 1;
+        return item.angles[idx] || item.angles[0];
+      }
+      return item.image;
+    }
+
+    function renderGrid() {
+      visibleItems = alternatives.filter(matchesAllFilters);
+      resultsCount.textContent = visibleItems.length === alternatives.length
+        ? `Alle ${alternatives.length} alternatieven weergegeven`
+        : `${visibleItems.length} van ${alternatives.length} alternatieven weergegeven`;
+
+      if (!visibleItems.length) {
+        grid.innerHTML = `<div class="empty-state">Geen alternatieven gevonden voor deze combinatie van filters. <button type="button" class="btn-secondary" id="resetFiltersBtn" style="margin-left:8px;">Wis filters</button></div>`;
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+          currentLayoutFilter = "all";
+          currentStyleFilter = "all";
+          renderFilterControls();
+          renderGrid();
+        });
+        return;
+      }
+
+      grid.innerHTML = visibleItems.map((item, idx) => {
+        const activeImg = getActiveImage(item);
+        const activeNum = item.activeAngle || 1;
+        return `
+        <article class="card">
+          <div class="thumb-wrap" data-lb-index="${idx}">
+            <img src="${activeImg}" alt="${item.title}" loading="lazy" />
+            ${item.angles && item.angles.length > 1 ? `
+              <div class="angle-switch">
+                ${item.angles.map((_, aIdx) => `
+                  <button type="button" class="angle-pill ${activeNum === aIdx + 1 ? "active" : ""}" data-angle="${aIdx + 1}" data-item-id="${item.id}">Hoek ${aIdx + 1}</button>
+                `).join("")}
+              </div>
+            ` : ""}
+            <span class="zoom-hint">${item.imageNote ? item.imageNote : "Klik voor groot beeld"}</span>
+          </div>
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ${item.layoutGroup === "huidig" ? "badge-h" : "badge-n"}">
+                ${item.code} &middot; ${item.layoutGroup === "huidig" ? "Huidige indeling" : "Nieuwe indeling"}
+              </span>
+              <span class="badge badge-style">${item.style}</span>
+            </div>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-summary">${item.summary}</p>
+            <div class="specs">
+              <div class="spec-row"><span class="spec-label">Bad / Douche</span><span>${item.bathShower}</span></div>
+              <div class="spec-row"><span class="spec-label">Lavabo</span><span>${item.vanity}</span></div>
+              <div class="spec-row"><span class="spec-label">Kranen</span><span>${item.hardware}</span></div>
+              <div class="spec-row"><span class="spec-label">Techniek</span><span>${item.heating}</span></div>
+            </div>
+            <ul class="highlights">
+              ${item.highlights.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+            <div class="card-footer">
+              <button type="button" class="btn-accent" data-fiche-id="${item.id}">Volledige fiche</button>
+              <button type="button" class="btn-secondary" data-lb-index="${idx}">Vergroot foto</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".angle-pill").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const item = alternatives.find((a) => a.id === btn.dataset.itemId);
+          if (!item) return;
+          item.activeAngle = Number(btn.dataset.angle);
+          renderGrid();
+        });
+      });
+
+      grid.querySelectorAll("[data-lb-index]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(Number(el.dataset.lbIndex)));
+      });
+
+      grid.querySelectorAll("[data-fiche-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = alternatives.find((a) => a.id === btn.dataset.ficheId);
+          if (item) openFicheModal(item);
+        });
+      });
+    }
+
+    function updateFicheHero(item) {
+      const activeNum = item.activeAngle || 1;
+      ficheModalImg.src = getActiveImage(item);
+      ficheModalImg.alt = `${item.title} (Hoek ${activeNum})`;
+      if (item.angles && item.angles.length > 1) {
+        ficheModalAngles.innerHTML = item.angles.map((_, aIdx) => `
+          <button type="button" class="btn-secondary ${activeNum === aIdx + 1 ? "active" : ""}" style="${activeNum === aIdx + 1 ? "background:var(--text);color:#fff;border-color:var(--text);" : ""}" data-fiche-angle="${aIdx + 1}">Hoek ${aIdx + 1}</button>
+        `).join("");
+        ficheModalAngles.querySelectorAll("[data-fiche-angle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            item.activeAngle = Number(btn.dataset.ficheAngle);
+            updateFicheHero(item);
+            renderGrid();
+          });
+        });
+      } else {
+        ficheModalAngles.innerHTML = "";
+      }
+    }
+
+    function openFicheModal(item) {
+      currentFicheItem = item;
+      ficheModalBadges.innerHTML = `
+        <span class="badge ${item.layoutGroup === "huidig" ? "badge-h" : "badge-n"}">${item.code} &middot; ${item.layoutGroup === "huidig" ? "Huidige indeling" : "Nieuwe indeling"}</span>
+        <span class="badge badge-style">${item.style}</span>
+      `;
+      ficheModalTitle.textContent = item.title;
+      ficheModalBody.innerHTML = item.ficheHtml;
+      updateFicheHero(item);
+      ficheModal.querySelector(".fiche-scroll").scrollTop = 0;
+      ficheModal.classList.add("open");
+      ficheModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFicheModal() {
+      ficheModal.classList.remove("open");
+      ficheModal.setAttribute("aria-hidden", "true");
+      if (!lightbox.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function updateLightboxContent(item) {
+      const activeNum = item.activeAngle || 1;
+      lbImg.src = getActiveImage(item);
+      lbImg.alt = item.angles && item.angles.length > 1 ? `${item.title} (Hoek ${activeNum})` : item.title;
+      lbTitle.textContent = `${item.title} (${item.code} — ${item.style})`;
+      lbDesc.textContent = item.summary;
+
+      if (item.angles && item.angles.length > 1) {
+        lbAngles.innerHTML = item.angles.map((_, aIdx) => `
+          <button type="button" class="lb-angle-btn ${activeNum === aIdx + 1 ? "active" : ""}" data-lb-angle="${aIdx + 1}">Hoek ${aIdx + 1}</button>
+        `).join("");
+        lbAngles.querySelectorAll(".lb-angle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            item.activeAngle = Number(btn.dataset.lbAngle);
+            updateLightboxContent(item);
+            if (currentFicheItem && currentFicheItem.id === item.id) {
+              updateFicheHero(item);
+            }
+            renderGrid();
+          });
+        });
+      } else {
+        lbAngles.innerHTML = "";
+      }
+    }
+
+    function openLightbox(idx) {
+      const clicked = visibleItems[idx];
+      if (!clicked) return;
+      currentIndex = idx;
+      updateLightboxContent(clicked);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      if (!ficheModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function stepLightbox(delta) {
+      if (!visibleItems.length) return;
+      currentIndex = (currentIndex + delta + visibleItems.length) % visibleItems.length;
+      updateLightboxContent(visibleItems[currentIndex]);
+    }
+
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-layout]");
+      if (!btn) return;
+      currentLayoutFilter = btn.dataset.layout;
+      renderFilterControls();
+      renderGrid();
+    });
+
+    styleFiltersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-style]");
+      if (!btn) return;
+      currentStyleFilter = btn.dataset.style;
+      renderFilterControls();
+      renderGrid();
+    });
+
+    document.getElementById("ficheClose").addEventListener("click", closeFicheModal);
+    document.getElementById("ficheCloseFooter").addEventListener("click", closeFicheModal);
+    ficheModal.addEventListener("click", (e) => {
+      if (e.target === ficheModal) closeFicheModal();
+    });
+    ficheOpenPhotoBtn.addEventListener("click", () => {
+      if (!currentFicheItem) return;
+      const idx = visibleItems.findIndex((i) => i.id === currentFicheItem.id);
+      if (idx >= 0) {
+        openLightbox(idx);
+      } else {
+        currentIndex = 0;
+        updateLightboxContent(currentFicheItem);
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+    });
+    ficheModalImg.addEventListener("click", () => ficheOpenPhotoBtn.click());
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      } else if (ficheModal.classList.contains("open") && e.key === "Escape") {
+        closeFicheModal();
+      }
+    });
+
+    renderFilterControls();
+    renderGrid();
+  </script>
+</body>
+</html>

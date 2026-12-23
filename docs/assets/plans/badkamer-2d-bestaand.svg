@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="100%" height="100%" style="background-color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <!-- Roosterpatroon voor vloertegels -->
+    <pattern id="floor-tile" width="27" height="27" patternUnits="userSpaceOnUse">
+      <path d="M 27 0 L 0 0 0 27" fill="none" stroke="#e2e8f0" stroke-width="0.8" />
+    </pattern>
+
+    <!-- Wandarcering -->
+    <pattern id="wall-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.5" />
+    </pattern>
+
+    <!-- Dakarcering -->
+    <pattern id="roof-hatch" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.2" />
+    </pattern>
+
+    <!-- Maatpijlen -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <style>
+    .dimension-line { stroke: #64748b; stroke-width: 1.2; marker-start: url(#arrow); marker-end: url(#arrow); }
+    .dimension-witness { stroke: #94a3b8; stroke-width: 0.8; stroke-dasharray: 3 2; }
+    .dim-label { font-size: 11px; fill: #475569; text-anchor: middle; font-weight: 600; }
+    .wall-label { font-size: 11px; fill: #1e293b; font-weight: bold; text-anchor: middle; letter-spacing: 0.5px; }
+    .room-label { font-size: 12px; fill: #0f172a; font-weight: 700; text-anchor: middle; }
+    .section-title { font-size: 13px; fill: #0f172a; font-weight: 700; letter-spacing: 0.6px; }
+    .equipment-label { font-size: 10px; fill: #334155; text-anchor: middle; font-weight: 500; }
+    .note-text { font-size: 10px; fill: #475569; font-weight: 500; }
+    .note-title { font-size: 11px; fill: #0f172a; font-weight: 700; }
+  </style>
+
+  <!-- TITELBLOK -->
+  <text x="400" y="28" class="section-title" font-size="15" text-anchor="middle">BADKAMER — PLATTEGROND &amp; ZIJ-AANZICHT</text>
+  <text x="400" y="44" class="equipment-label" fill="#64748b">Bestaande toestand • Alle maten in cm • Oppervlakte: 7,79 m² (324,5 × 240 cm)</text>
+
+  <!-- =================================================================== -->
+  <!-- DEEL 1: PLATTEGROND (BOVENAANZICHT)                                 -->
+  <!-- =================================================================== -->
+  <g id="plattegrond">
+    <!-- Vloeroppervlak -->
+    <rect x="181.0" y="215.0" width="438.1" height="324.0" fill="#ffffff" />
+    <rect x="181.0" y="215.0" width="438.1" height="324.0" fill="url(#floor-tile)" />
+
+    <!-- Vlak plafond grens & 200 cm stahoogte referentie -->
+    <line x1="181.0" y1="298.2" x2="619.1" y2="298.2" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4" />
+    <text x="189.0" y="294.2" class="equipment-label" fill="#64748b" font-size="9" text-anchor="start">einde vlak plafond (≈61,6 cm)</text>
+
+    <line x1="181.0" y1="356.8" x2="619.1" y2="356.8" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="4 3" />
+    <text x="189.0" y="352.8" class="equipment-label" fill="#0284c7" font-size="9" text-anchor="start">stahoogte 200 cm (≈105 cm)</text>
+
+    <!-- BAD & PLATEAU (Muur 3 rechts) -->
+    <g id="bad-en-plateau">
+      <!-- Bad 169 x 74 -->
+      <rect x="519.2" y="215.0" width="99.9" height="228.2" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+      <rect x="527.2" y="225.0" width="83.9" height="208.2" rx="18" fill="#e0f2fe" stroke="#64748b" stroke-width="1.2" />
+      <!-- Afvoer bad (zijde Muur 1) -->
+      <circle cx="569.1" cy="239.0" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+      <!-- Badkraan uit Muur 1 -->
+      <rect x="561.1" y="215.0" width="16" height="6" fill="#475569" />
+      <line x1="569.1" y1="221.0" x2="569.1" y2="231.0" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Regendouche (40 cm van Muur 3) -->
+      <circle cx="565.1" cy="261.0" r="11" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2" />
+      <circle cx="565.1" cy="261.0" r="2.5" fill="#0284c7" />
+      <text x="565.1" y="284.0" class="equipment-label" fill="#0369a1" font-size="9">Regendouche</text>
+      <text x="565.1" y="294.0" class="equipment-label" fill="#64748b" font-size="8.5">(40 cm v. Muur 3)</text>
+
+      <!-- Bad labels -->
+      <text x="569.1" y="347.0" class="equipment-label" font-weight="700" fill="#0f172a">BAD</text>
+      <text x="569.1" y="360.0" class="equipment-label" fill="#475569">169 × 74 cm</text>
+      <text x="569.1" y="372.0" class="equipment-label" fill="#64748b" font-size="9">(h = 50 cm)</text>
+
+      <!-- Verluchtingsrooster (hoek Muur 1 & Muur 3 rechtsboven) -->
+      <rect x="599.1" y="219.0" width="16" height="16" fill="#ffffff" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2" />
+      <line x1="602.1" y1="223.0" x2="612.1" y2="223.0" stroke="#64748b" stroke-width="1" />
+      <line x1="602.1" y1="227.0" x2="612.1" y2="227.0" stroke="#64748b" stroke-width="1" />
+      <line x1="602.1" y1="231.0" x2="612.1" y2="231.0" stroke="#64748b" stroke-width="1" />
+
+      <!-- Plateau 71 x 74 x 47 -->
+      <rect x="519.2" y="443.1" width="99.9" height="95.9" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+      <text x="569.1" y="487.1" class="equipment-label" font-weight="600">PLATEAU</text>
+      <text x="569.1" y="500.1" class="equipment-label" fill="#475569">71 × 74 cm</text>
+      <text x="569.1" y="512.1" class="equipment-label" fill="#64748b" font-size="9">(h = 47 cm)</text>
+    </g>
+
+    <!-- WASTAFEL + ONDERKAST + SPIEGELKAST (Muur 1) -->
+    <g id="wastafel">
+      <!-- Onderkast 120 x 46,5 -->
+      <rect x="334.9" y="215.0" width="162.0" height="62.8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+      <!-- Spiegelkast projectie (120 x 19) -->
+      <rect x="334.9" y="215.0" width="162.0" height="25.7" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3" />
+      <!-- 2 Lavabo's -->
+      <rect x="346.9" y="223.0" width="61.0" height="46.8" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.1" />
+      <circle cx="375.4" cy="228.0" r="2.5" fill="#64748b" />
+      <line x1="375.4" y1="228.0" x2="375.4" y2="236.0" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+      <circle cx="375.4" cy="249.0" r="3" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+
+      <rect x="423.9" y="223.0" width="61.0" height="46.8" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.1" />
+      <circle cx="456.4" cy="228.0" r="2.5" fill="#64748b" />
+      <line x1="456.4" y1="228.0" x2="456.4" y2="236.0" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+      <circle cx="456.4" cy="249.0" r="3" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+
+      <text x="415.9" y="291.8" class="equipment-label" font-weight="600">Wastafel + Spiegelkast</text>
+      <text x="415.9" y="302.8" class="equipment-label" fill="#64748b" font-size="9">120 × 46,5 cm (h = 86,5)</text>
+    </g>
+
+    <!-- KLEIN KASTJE + KACHELTJE (Muur 2 links) -->
+    <g id="kastje-muur2">
+      <rect x="181.0" y="368.9" width="54.0" height="108.0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+      <text x="208.0" y="417.9" class="equipment-label" font-weight="600">Kastje</text>
+      <text x="208.0" y="429.9" class="equipment-label" fill="#475569" font-size="9">80 × 40</text>
+      <text x="208.0" y="440.9" class="equipment-label" fill="#64748b" font-size="8.5">(indicatief)</text>
+
+      <!-- Klein elektrisch kacheltje ernaast -->
+      <rect x="187.0" y="486.9" width="26" height="32" rx="3" fill="#ffffff" stroke="#ef4444" stroke-width="1.3" />
+      <circle cx="200.0" cy="502.9" r="6" fill="#ef4444" opacity="0.5" />
+      <text x="219.0" y="505.9" class="equipment-label" fill="#b91c1c" font-size="9" text-anchor="start">Kacheltje</text>
+    </g>
+
+    <!-- VERWARMING & STOPCONTACT (Muur 4 vooraan) -->
+    <g id="verwarming-muur4">
+      <rect x="322.8" y="524.1" width="135.0" height="14.9" rx="2" fill="#f1f5f9" stroke="#334155" stroke-width="1.4" />
+      <line x1="328.8" y1="531.6" x2="451.8" y2="531.6" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="390.2" y="518.1" class="equipment-label" font-weight="600">Verwarming (100 × 11 × 51 cm)</text>
+
+      <!-- Stopcontact op Muur 4 naast verwarming (zijde Muur 2) -->
+      <circle cx="296.8" cy="533.0" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" />
+      <circle cx="295.1" cy="533.0" r="1" fill="#0f172a" />
+      <circle cx="298.4" cy="533.0" r="1" fill="#0f172a" />
+      <text x="296.8" y="524.0" class="equipment-label" font-size="8.5">Stopcontact</text>
+    </g>
+
+    <!-- KAMERLABEL -->
+    <text x="376.0" y="430.0" class="room-label">BADKAMER</text>
+    <text x="376.0" y="445.0" class="equipment-label" fill="#64748b">7,79 m² (324,5 × 240 cm)</text>
+
+    <!-- MUREN (Dikte 20 px) -->
+    <!-- Muur 1: Achterwand (rechts van deurkozijn) -->
+    <rect x="311.3" y="195.0" width="327.8" height="20.0" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="2" />
+    <!-- Kozijn links & rechts -->
+    <rect x="181.0" y="195.0" width="9.4" height="20.0" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5" />
+    <rect x="299.8" y="195.0" width="11.5" height="20.0" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5" />
+
+    <!-- Muur 2: Linkerwand (kastwand) -->
+    <rect x="161.0" y="195.0" width="20.0" height="344.0" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="2" />
+    <!-- Muur 3: Rechterwand (badwand) -->
+    <rect x="619.1" y="215.0" width="20.0" height="324.0" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="2" />
+    <!-- Muur 4: Voorwand -->
+    <rect x="161.0" y="539.0" width="478.1" height="20.0" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="2" />
+
+    <!-- DEUR MUUR 1 (links tegen Muur 2, draait naar buiten, scharnier aan zijde Muur 2) -->
+    <g id="deur-muur1">
+      <!-- Dorpel -->
+      <line x1="190.4" y1="195.0" x2="299.8" y2="195.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />
+      <line x1="190.4" y1="215.0" x2="299.8" y2="215.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />
+      <!-- Openstaande deur naar buiten -->
+      <line x1="190.4" y1="195.0" x2="190.4" y2="85.6" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Draaicirkelboog -->
+      <path d="M 299.8 195.0 A 109.4 109.4 0 0 0 190.4 85.6" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" />
+      <circle cx="190.4" cy="195.0" r="3" fill="#0f172a" />
+      <text x="245.4" y="136.3" class="equipment-label" text-anchor="middle">Deur 81×200</text>
+      <text x="245.4" y="148.3" class="equipment-label" fill="#64748b" font-size="9" text-anchor="middle">(naar buiten)</text>
+    </g>
+
+    <!-- Lichtschakelaar binnen naast deur (richting wastafel) -->
+    <circle cx="321.3" cy="218.0" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+    <text x="321.3" y="231.0" class="equipment-label" font-size="8.5" text-anchor="middle">Schak.</text>
+
+    <!-- MUURLABELS -->
+    <text x="469.1" y="155.0" class="wall-label">MUUR 1 (DEURWAND • H = 245)</text>
+    <text x="103.0" y="377.0" class="wall-label" transform="rotate(-90 103.0 377.0)">MUUR 2 (LINKS • KASTWAND)</text>
+    <text x="734.1" y="377.0" class="wall-label" transform="rotate(90 734.1 377.0)">MUUR 3 (RECHTS • BADWAND)</text>
+    <text x="400.0" y="617.0" class="wall-label">MUUR 4 (RAAMWAND • H = 60)</text>
+
+    <!-- MAATVOERING BOVEN (324,5 totaal + 228 tot deur) -->
+    <line x1="181.0" y1="215.0" x2="181.0" y2="61.0" class="dimension-witness" />
+    <line x1="619.1" y1="215.0" x2="619.1" y2="61.0" class="dimension-witness" />
+    <line x1="181.0" y1="69.0" x2="619.1" y2="69.0" class="dimension-line" />
+    <rect x="372.0" y="61.0" width="56" height="16" fill="#f8fafc" />
+    <text x="400.0" y="73.0" class="dim-label">324,5 cm</text>
+
+    <!-- Deelmaat 228 (rechts tot deurkozijn) -->
+    <line x1="311.3" y1="195.0" x2="311.3" y2="171.0" class="dimension-witness" />
+    <line x1="311.3" y1="179.0" x2="619.1" y2="179.0" class="dimension-line" />
+    <rect x="443.2" y="171.0" width="44" height="15" fill="#f8fafc" />
+    <text x="465.2" y="183.0" class="dim-label">228</text>
+
+    <!-- Afstand wastafel tot Muur 2 (114 cm) -->
+    <line x1="181.0" y1="265.0" x2="334.9" y2="265.0" class="dimension-line" />
+    <rect x="241.9" y="257.0" width="32" height="14" fill="#ffffff" />
+    <text x="257.9" y="268.0" class="dim-label">114</text>
+
+    <!-- MAATVOERING LINKS (Muur 2: 240 cm) -->
+    <line x1="181.0" y1="215.0" x2="121.0" y2="215.0" class="dimension-witness" />
+    <line x1="181.0" y1="539.0" x2="121.0" y2="539.0" class="dimension-witness" />
+    <line x1="133.0" y1="215.0" x2="133.0" y2="539.0" class="dimension-line" />
+    <rect x="111.0" y="369.0" width="44" height="16" fill="#f8fafc" />
+    <text x="133.0" y="381.0" class="dim-label" transform="rotate(-90 133.0 377.0)">240 cm</text>
+
+    <!-- MAATVOERING RECHTS (Muur 3: 240 totaal, 169 + 71) -->
+    <line x1="619.1" y1="215.0" x2="714.1" y2="215.0" class="dimension-witness" />
+    <line x1="619.1" y1="443.1" x2="684.1" y2="443.1" class="dimension-witness" />
+    <line x1="619.1" y1="539.0" x2="714.1" y2="539.0" class="dimension-witness" />
+
+    <line x1="671.1" y1="215.0" x2="671.1" y2="443.1" class="dimension-line" />
+    <rect x="655.1" y="322.1" width="32" height="14" fill="#f8fafc" />
+    <text x="671.1" y="333.1" class="dim-label">169</text>
+
+    <line x1="671.1" y1="443.1" x2="671.1" y2="539.0" class="dimension-line" />
+    <rect x="657.1" y="484.1" width="28" height="14" fill="#f8fafc" />
+    <text x="671.1" y="495.1" class="dim-label">71</text>
+
+    <line x1="704.1" y1="215.0" x2="704.1" y2="539.0" class="dimension-line" />
+    <rect x="682.1" y="369.0" width="44" height="16" fill="#f8fafc" />
+    <text x="704.1" y="381.0" class="dim-label" transform="rotate(90 704.1 377.0)">240 cm</text>
+
+    <!-- MAATVOERING ONDER (Verwarming: 105 v. Muur 2, 100 breedte) -->
+    <line x1="181.0" y1="539.0" x2="181.0" y2="597.0" class="dimension-witness" />
+    <line x1="322.8" y1="539.0" x2="322.8" y2="597.0" class="dimension-witness" />
+    <line x1="457.8" y1="539.0" x2="457.8" y2="597.0" class="dimension-witness" />
+
+    <line x1="181.0" y1="587.0" x2="322.8" y2="587.0" class="dimension-line" />
+    <rect x="233.9" y="579.0" width="36" height="15" fill="#f8fafc" />
+    <text x="251.9" y="590.0" class="dim-label">105</text>
+
+    <line x1="322.8" y1="587.0" x2="457.8" y2="587.0" class="dimension-line" />
+    <rect x="372.2" y="579.0" width="36" height="15" fill="#f8fafc" />
+    <text x="390.2" y="590.0" class="dim-label">100</text>
+  </g>
+
+  <!-- SCHEIDINGSLIJN -->
+  <line x1="40" y1="632" x2="760" y2="632" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- =================================================================== -->
+  <!-- DEEL 2: ZIJ-AANZICHT (MUUR 1 -> MUUR 4, BADZIJDE MUUR 3)            -->
+  <!-- =================================================================== -->
+  <g id="zijaanzicht">
+    <text x="50" y="654" class="section-title">ZIJ-AANZICHT / DOORSNEDE (MUUR 1 → MUUR 4, BADZIJDE MUUR 3)</text>
+
+    <!-- Binnenruimte profiel (polygoon) -->
+    <polygon points="100.0,1010.0 100.0,679.2 183.2,679.2 424.0,929.0 424.0,1010.0" fill="#ffffff" stroke="none" />
+
+    <!-- Dakconstructie / wand buitenlijn -->
+    <polygon points="86.0,1010.0 86.0,665.2 189.2,665.2 438.0,919.0 438.0,1010.0 424.0,1010.0 424.0,929.0 183.2,679.2 100.0,679.2 100.0,1010.0" fill="url(#roof-hatch)" stroke="#1e293b" stroke-width="1.8" />
+    <!-- Vloerlijn -->
+    <line x1="80.0" y1="1010.0" x2="444.0" y2="1010.0" stroke="#1e293b" stroke-width="2.5" />
+
+    <!-- Dakraam in schuin dakvlak (onderkant 153 cm, lengte 90 cm) -->
+    <line x1="218.6" y1="716.0" x2="302.9" y2="803.5" stroke="#0284c7" stroke-width="7" stroke-linecap="butt" />
+    <line x1="218.6" y1="716.0" x2="302.9" y2="803.5" stroke="#e0f2fe" stroke-width="3" />
+    <text x="272.8" y="747.7" class="equipment-label" fill="#0369a1" font-weight="600" text-anchor="start">Dakraam (≈90 cm)</text>
+
+    <!-- 200 cm Stahoogte referentielijn -->
+    <line x1="100.0" y1="740.0" x2="241.8" y2="740.0" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3" />
+    <line x1="241.8" y1="740.0" x2="241.8" y2="942.5" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="3 3" />
+    <text x="110.0" y="734.0" class="equipment-label" fill="#0284c7" font-size="9.5" text-anchor="start">Stahoogte ≥ 200 cm (≈ 105 cm)</text>
+
+    <!-- Bad (169 x 50) -->
+    <rect x="100.0" y="942.5" width="228.2" height="67.5" fill="#e0f2fe" stroke="#334155" stroke-width="1.5" />
+    <text x="214.1" y="980.2" class="equipment-label" font-weight="700" fill="#0f172a">BAD (169 × h 50 cm)</text>
+
+    <!-- Plateau (71 x 47) -->
+    <rect x="328.1" y="946.5" width="95.9" height="63.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+    <text x="376.1" y="982.3" class="equipment-label" font-weight="600">Plateau (71×47)</text>
+
+    <!-- Verwarming op Muur 4 (achtergrond projectie: 10 van vloer, h=51, d=11) -->
+    <rect x="409.1" y="927.6" width="14.9" height="68.9" fill="#f1f5f9" fill-opacity="0.7" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 2" />
+    <text x="403.1" y="934.4" class="equipment-label" fill="#64748b" font-size="9" text-anchor="end">Verwarming (achtergrond)</text>
+
+    <!-- Regendouche + Kraan op Muur 1 -->
+    <line x1="100.0" y1="908.8" x2="118.0" y2="908.8" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="108.0" y1="908.8" x2="108.0" y2="723.8" stroke="#334155" stroke-width="2" />
+    <line x1="108.0" y1="723.8" x2="144.0" y2="723.8" stroke="#334155" stroke-width="2" />
+    <line x1="136.0" y1="729.2" x2="152.0" y2="729.2" stroke="#0284c7" stroke-width="3" />
+
+    <!-- Verluchtingsrooster hoog in Muur 1 -->
+    <rect x="104.0" y="687.2" width="14" height="14" fill="#ffffff" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2" />
+
+    <!-- MAATVOERING ZIJ-AANZICHT -->
+    <!-- Hoogte Muur 1: 245 cm -->
+    <line x1="86.0" y1="679.2" x2="52.0" y2="679.2" class="dimension-witness" />
+    <line x1="86.0" y1="1010.0" x2="52.0" y2="1010.0" class="dimension-witness" />
+    <line x1="62.0" y1="679.2" x2="62.0" y2="1010.0" class="dimension-line" />
+    <rect x="42.0" y="836.6" width="40" height="16" fill="#f8fafc" />
+    <text x="62.0" y="848.6" class="dim-label" transform="rotate(-90 62.0 844.6)">245 cm</text>
+
+    <!-- Hoogte knieschot Muur 4: 60 cm -->
+    <line x1="438.0" y1="929.0" x2="464.0" y2="929.0" class="dimension-witness" />
+    <line x1="438.0" y1="1010.0" x2="496.0" y2="1010.0" class="dimension-witness" />
+    <line x1="454.0" y1="929.0" x2="454.0" y2="1010.0" class="dimension-line" />
+    <rect x="440.0" y="962.5" width="28" height="14" fill="#f8fafc" />
+    <text x="454.0" y="973.5" class="dim-label">60</text>
+
+    <!-- Onderkant dakraam: 153 cm -->
+    <line x1="302.9" y1="803.5" x2="496.0" y2="803.5" class="dimension-witness" />
+    <line x1="484.0" y1="803.5" x2="484.0" y2="1010.0" class="dimension-line" />
+    <rect x="468.0" y="899.7" width="32" height="14" fill="#f8fafc" />
+    <text x="484.0" y="910.7" class="dim-label">153</text>
+
+    <!-- Schuine wandlengte label -->
+    <text x="359.0" y="839.0" class="dim-label" transform="rotate(46 359.0 839.0)">Schuine wand: 257 cm</text>
+
+    <!-- Plafond verdeling boven (≈61,6 vlak) -->
+    <line x1="100.0" y1="665.2" x2="100.0" y2="639.2" class="dimension-witness" />
+    <line x1="183.2" y1="665.2" x2="183.2" y2="639.2" class="dimension-witness" />
+    <line x1="100.0" y1="647.2" x2="183.2" y2="647.2" class="dimension-line" />
+    <rect x="121.6" y="639.2" width="40" height="14" fill="#f8fafc" />
+    <text x="141.6" y="650.2" class="dim-label">≈61,6</text>
+
+    <!-- Onderkant zij-aanzicht: 169 + 71 en 240 totaal -->
+    <line x1="100.0" y1="1010.0" x2="100.0" y2="1074.0" class="dimension-witness" />
+    <line x1="328.1" y1="1010.0" x2="328.1" y2="1050.0" class="dimension-witness" />
+    <line x1="424.0" y1="1010.0" x2="424.0" y2="1074.0" class="dimension-witness" />
+
+    <line x1="100.0" y1="1040.0" x2="328.1" y2="1040.0" class="dimension-line" />
+    <rect x="196.1" y="1032.0" width="36" height="14" fill="#f8fafc" />
+    <text x="214.1" y="1043.0" class="dim-label">169</text>
+
+    <line x1="328.1" y1="1040.0" x2="424.0" y2="1040.0" class="dimension-line" />
+    <rect x="362.1" y="1032.0" width="28" height="14" fill="#f8fafc" />
+    <text x="376.1" y="1043.0" class="dim-label">71</text>
+
+    <line x1="100.0" y1="1066.0" x2="424.0" y2="1066.0" class="dimension-line" />
+    <rect x="238.0" y="1058.0" width="48" height="16" fill="#f8fafc" />
+    <text x="262.0" y="1070.0" class="dim-label">240 cm</text>
+
+    <!-- Muur labels onderaan zij-aanzicht -->
+    <text x="118.0" y="1026.0" class="wall-label" font-size="10" text-anchor="start">MUUR 1</text>
+    <text x="406.0" y="1026.0" class="wall-label" font-size="10" text-anchor="end">MUUR 4</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- DEEL 3: LEGENDA (RECHTSONDER)                                       -->
+  <!-- =================================================================== -->
+  <g id="legenda" transform="translate(514, 679)">
+    <rect x="0" y="0" width="246" height="128" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="16" y="24" class="note-title">LEGENDA</text>
+    <line x1="16" y1="32" x2="230" y2="32" stroke="#e2e8f0" stroke-width="1" />
+
+    <!-- Symbool legenda -->
+    <rect x="16" y="44" width="18" height="10" fill="url(#wall-hatch)" stroke="#1e293b" stroke-width="1.2" />
+    <text x="42" y="53" class="note-text">Bestaande wand / dakconstructie</text>
+
+    <rect x="16" y="64" width="18" height="10" fill="#e0f2fe" fill-opacity="0.5" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2" />
+    <text x="42" y="73" class="note-text">Spiegelkast (projectie) / dakraam</text>
+
+    <line x1="16" y1="88" x2="34" y2="88" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="42" y="92" class="note-text">Grens 200 cm stahoogte (≈105 cm)</text>
+
+    <line x1="16" y1="107" x2="34" y2="107" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="5 4" />
+    <text x="42" y="111" class="note-text">Grens vlak plafond (≈61,6 cm)</text>
+  </g>
+</svg>
